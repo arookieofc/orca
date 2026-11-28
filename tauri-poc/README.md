@@ -1,20 +1,20 @@
-# Orca Tauri desktop
+# Orca Tauri 2 Desktop
 
-This folder is the Tauri desktop migration slice. It hosts Orca's existing Web renderer without
-forking the UI and starts the existing `orcad` Node runtime as a Tauri-owned sidecar in development.
-It is not yet a release-ready replacement for Electron.
+This folder houses Orca's **Tauri 2** desktop shell (`src-tauri` + launcher scripts). Electron has been completely removed from the repository; Tauri 2 + the bundled Node 24 `orcad` sidecar runtime is now Orca's sole desktop architecture. See [`../ROADMAP.md`](../ROADMAP.md) for completed milestones and remaining platform hardening items.
 
 ## Run on Windows
 
-From the repository root, the default development launcher is Tauri:
+From the repository root, start the desktop app in development with:
 
 ```powershell
 pnpm run dev
 ```
 
-The explicit Tauri alias is also available as `pnpm run dev:tauri`. The legacy Electron launcher is
-kept as `pnpm run dev:electron` while the remaining production and release paths are migrated and
-validated.
+The explicit Tauri alias `pnpm run dev:tauri` runs the same flow. Build release desktop installers (Windows `.msi` and NSIS `-setup.exe` verified) via:
+
+```powershell
+pnpm run build:tauri
+```
 
 The command rebuilds the development `orcad` bundle before starting Tauri, so a fresh checkout does
 not require a hidden prerequisite. To iterate on the Rust shell without rebuilding the Node bundle,
@@ -186,7 +186,7 @@ first native slice covers the low-risk operations that the renderer already expe
   auri-poc/scripts/check-admin-status.mjs.
 - Feature-wall tour art through the same asset shapes Electron serves: the
   repo copy over Vite's /@fs route in dev, the staged resources bundle as a
-  ile:// URL when packaged. Proven live by
+  file:// URL when packaged. Proven live by
   auri-poc/scripts/check-feature-wall-assets.mjs.
 - floating terminal cwd, floating markdown directory, picker trust and markdown
   resolution through the owned orcad runtime (`host.floating.*`), reusing the same
@@ -330,7 +330,6 @@ first native slice covers the low-risk operations that the renderer already expe
   null, so the fresh uncached scan agrees with the cached read exactly like Electron's
   `pty:confirmForegroundProcess` IPC. SSH panes and ownerless ids stay fail-closed (null reads
   as "no new evidence"). Covered live by `tauri-poc/scripts/check-terminal-confirm.mjs`.
-- rich-markdown right-click menus on Tauri and the paired web client: a renderer-owned DOM menu
 - process-tree reaping on Windows pane close: killing a pane also reaps grandchildren
   started from its shell (the same per-PTY job-object behavior Electron relies on), so no
   orphaned processes linger after close. Covered live by
@@ -400,12 +399,12 @@ first native slice covers the low-risk operations that the renderer already expe
   unavailable rows until an SSH/runtime-owned scan RPC is added. Open/reuse, zoom seeding, analysis, progress, snapshot caching, and cancel behavior are proven live by `tauri-poc/scripts/check-space-scan.mjs`.
 
 The adapter is in `src/renderer/src/web/tauri-native-bridge.ts`. It is deliberately layered over
-the existing web API: a normal browser keeps the current fallbacks, Electron keeps its preload
-IPC, and Tauri only replaces the operations backed by Rust or Tauri plugins.
+the existing web API: a normal browser keeps browser fallbacks, while the Tauri desktop shell
+wires operations backed by Rust commands, Tauri plugins, and `orcad` RPC methods.
 
 ## Scope
 
-Validated by this migration slice:
+Validated on the Tauri 2 + `orcad` runtime (with Electron removed):
 
 - Tauri can host the existing Web renderer without forking the UI.
 - A Rust command can be called by the WebView and return host metadata.
@@ -428,9 +427,8 @@ Validated by this migration slice:
 - Crash report submission is also native. Development builds may point it at a test service with
   `ORCA_TAURI_FEEDBACK_ENDPOINT`; release builds require an HTTPS endpoint.
 
-Not migrated yet:
+## Remaining Platform Hardening & Known Limits
 
-- Electron main-process IPC and BrowserWindow behavior.
 - Paired-runtime client-hosted browser pages: the retained page registry mounts Tauri child
   WebViews through the renderer request bus, syncs bounds after insertion, releases pages after
   native close, and publishes hosted url/title over the host lease. Attach, session eval/detach,
@@ -469,7 +467,6 @@ Not migrated yet:
   signature into the report exactly like Electron attachMinidumpSignature (minidumpStatus,
   minidumpPath and minidumpBytes plus the flattened signature), proven live by
   `tauri-poc/scripts/check-crash-minidump.mjs` against the real WebView2 dump with the minidump
-  unit tests.
   unit tests. Dead guest renderers are recorded from Rust too: the WebView2 ProcessFailed hook
   writes the crash report on a worker thread (the dead renderer cannot report itself) and
   pairs the Crashpad dump inline through the same capture core, proven live by
@@ -616,5 +613,4 @@ Not migrated yet:
   `tauri-poc/scripts/check-browser-download-fallback.mjs`. Preview pages stay denied
   regardless through the grant-bound refuse path above.
 
-Those systems are the remaining high-risk parity work; Electron remains the production desktop
-until they have been migrated and verified on every supported host.
+See [`../ROADMAP.md`](../ROADMAP.md) for the tracked schedule covering macOS/Linux live-OS validation, code signing & updater endpoint configuration, Windows child-webview cookie isolation, and remote SSH workspace-space / directory-download parity.

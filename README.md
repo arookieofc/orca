@@ -17,7 +17,11 @@
 
 <p align="center">
   <strong>The AI Orchestrator for 100x builders.</strong><br/>
-  Run Claude Code, Codex, and any other coding agent in parallel, each in its own worktree. Chat or terminal, on your laptop or in the cloud, with diffs, a browser, and a CLI in one app.
+  Run Claude Code, Codex, and any other coding agent in parallel, each in its own worktree. Powered natively by <strong>Tauri 2 + <code>orcad</code></strong> (Electron-free), with chat, terminal, diffs, Web Bots, distributed node relay, a browser, and a CLI in one app.
+</p>
+
+<p align="center">
+  <a href="ROADMAP.md"><strong>Roadmap</strong></a> · <a href="tauri-poc/README.md"><strong>Tauri 2 Architecture</strong></a> · <a href="NIUBASH.md"><strong>Niubash Shell</strong></a>
 </p>
 
 <h3 align="center"><a href="https://orca.dev/download"><ins>Download Orca</ins></a></h3>
@@ -25,6 +29,15 @@
 <p align="center">
   <img src="docs/assets/readme-hero.jpg" alt="Orca desktop app with a coordinator agent running worker agents in parallel workspaces, and the Orca mobile app in the corner" width="960" />
 </p>
+
+## Fork Highlights (Tauri 2 + Distributed Orchestration)
+
+- **[Tauri 2 + `orcad` Native Desktop](tauri-poc/README.md)**: Electron has been completely removed from the codebase and lockfile. The desktop shell runs on Rust + Tauri 2 (WebView2/WKWebView/WebKitGTK) paired with the bundled Node 24 `orcad` runtime, with local file I/O, search, and Git inspection offloaded to Rust.
+- **Web Bots & Multi-Agent Rooms**: Host multiple AI web bot accounts alongside CLI agents, orchestrate them in group chat rooms with acceptance workflows, and offload prompts directly from terminal agents via `orca web-bot`.
+- **[Distributed Node Relay](src/main/runtime/node-relay/relay-orchestrator.ts)**: Run customizable multi-stage relay pipelines combining local Web Bots, remote MQ workers, and local verification steps with bounce-back rejection, hop caps, and async disk persistence.
+- **OpenIDEA DAP / LSP & Pipeline Workbench**: Integrated DAP debugging, LSP / structural code navigation fallback, GitHub/pipeline kanban workbench, and JetBrains-style file explorer ergonomics.
+- **[Niubash Native Shell](NIUBASH.md)**: First-class Windows and POSIX support for `niu` / `niu.exe` alongside Git Bash, PowerShell, WSL, zsh, and fish.
+- **[Project Roadmap](ROADMAP.md)**: Track completed Tauri 2 milestones, ongoing macOS/Linux hardening, and upcoming distributed orchestration work.
 
 ## Features
 
@@ -304,7 +317,15 @@ Pair with your desktop app to monitor and steer your agents from your phone.
 
 ## Developing
 
-Want to contribute or run locally? See our [CONTRIBUTING.md](.github/CONTRIBUTING.md) guide.
+See [ROADMAP.md](ROADMAP.md) for current architecture status, [tauri-poc/README.md](tauri-poc/README.md) for the Tauri 2 + Rust shell guide, and [CONTRIBUTING.md](.github/CONTRIBUTING.md) for general guidelines.
+
+```bash
+pnpm install
+pnpm -C mobile install --frozen-lockfile
+pnpm dev                                                # Launch Tauri 2 + orcad dev app
+pnpm run build:tauri                                    # Build desktop installers (MSI / NSIS / DMG / AppImage)
+cargo test --manifest-path tauri-poc/src-tauri/Cargo.toml
+```
 
 <a href="https://github.com/stablyai/orca/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=stablyai/orca&max=500&columns=30" alt="Orca contributors" />

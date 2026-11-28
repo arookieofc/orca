@@ -17,7 +17,11 @@
 
 <p align="center">
   <strong>面向 100x 构建者的 AI 编排器。</strong><br/>
-  并排运行 Codex、Claude Code、OpenCode 或 Pi — 每个都在自己的 worktree 中运行，并在一个地方统一跟踪。
+  并排运行 Codex、Claude Code、OpenCode 或 Pi — 每个都在自己的 worktree 中运行。桌面端现已彻底移除 Electron，全面基于 <strong>Tauri 2 + <code>orcad</code></strong> 运行，集成对话、终端、Diff 审阅、Web Bots、分布式节点接力、内置浏览器与 CLI。
+</p>
+
+<p align="center">
+  <a href="../../ROADMAP.md"><strong>项目路线图 (ROADMAP)</strong></a> · <a href="../../tauri-poc/README.md"><strong>Tauri 2 桌面架构</strong></a> · <a href="../../NIUBASH.md"><strong>Niubash Shell</strong></a>
 </p>
 
 <h3 align="center"><a href="https://orca.dev/download"><ins>下载 Orca</ins></a></h3>
@@ -25,6 +29,15 @@
 <p align="center">
   <img src="../assets/readme-hero.jpg" alt="Orca 桌面应用在并行 worktree 中运行智能体，角落里是 Orca 移动 companion 应用" width="960" />
 </p>
+
+## 本分支核心特性（Tauri 2 + 分布式编排）
+
+- **[Tauri 2 + `orcad` 原生桌面架构](../../tauri-poc/README.md)**：已彻底移除 Electron 主进程、Preload 与构建依赖；桌面端由 Rust + Tauri 2 驱动，配合内置 Node 24 `orcad` 运行时，并将本地文件 I/O、目录搜索与 Git 检视下沉至 Rust。
+- **Web Bots 与多智能体房间 (Rooms)**：同时编排多个网页端 AI Bot 与 CLI 智能体，支持群聊房间协作、验收门禁以及通过 `orca web-bot` CLI 从终端外包提问。
+- **[分布式节点接力 (Node Relay)](../../src/main/runtime/node-relay/relay-orchestrator.ts)**：支持自定义多阶段接力流水线（本地 Web Bot / 远端 MQ Worker / 本机验收），内置跳数熔断、退回打回与异步持久化。
+- **OpenIDEA 调试、代码导航与 Pipeline 看板**：集成 DAP 调试器、LSP 代码导航、GitHub/Pipeline 实时看板与 JetBrains 风格文件树体验。
+- **[Niubash 原生 Shell 支持](../../NIUBASH.md)**：在 Windows 与类 Unix 环境下原生支持 `niu` / `niu.exe`。
+- **[完整路线图](../../ROADMAP.md)**：查看已完成迁移里程碑、macOS/Linux 实机打磨事项及后续分布式编排规划。
 
 ## 特性
 
@@ -254,7 +267,15 @@ yay -S stably-orca-bin
 
 ## 开发
 
-想要贡献代码或在本地运行？请参阅我们的 [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) 指南。
+架构规划见 [ROADMAP.md](../../ROADMAP.md)，Tauri 2 桌面端细节见 [tauri-poc/README.md](../../tauri-poc/README.md)，通用贡献规范见 [CONTRIBUTING.md](../../.github/CONTRIBUTING.md)。
+
+```bash
+pnpm install
+pnpm -C mobile install --frozen-lockfile
+pnpm dev                                                # 启动 Tauri 2 + orcad 开发环境
+pnpm run build:tauri                                    # 构建桌面安装包（Windows MSI / NSIS 等）
+cargo test --manifest-path tauri-poc/src-tauri/Cargo.toml
+```
 
 <a href="https://github.com/stablyai/orca/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="Orca 贡献者" />

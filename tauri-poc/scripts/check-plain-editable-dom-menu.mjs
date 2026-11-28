@@ -108,11 +108,9 @@ try {
     items.map((text) => text.trim()),
     ['Cut', 'Copy', 'Paste', 'Paste as plain text', 'Select all']
   )
-  if (injected) {
-    await page.click('[data-testid="plain-editable-dom-context-menu"] [data-edit="select-all"]')
-  } else {
-    await page.keyboard.press('Escape')
-  }
+  await (injected
+    ? page.click('[data-testid="plain-editable-dom-context-menu"] [data-edit="select-all"]')
+    : page.keyboard.press('Escape'))
   await page.waitForSelector('[data-testid="plain-editable-dom-context-menu"]', {
     state: 'detached',
     timeout: 5000

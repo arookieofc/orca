@@ -1,0 +1,82 @@
+import type { ClaudeAccountService } from '../../../claude-accounts/service'
+import { hasAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
+import { getManagedDataAccountService } from '../../../managed-data-accounts/service'
+import type {
+  ClaudeRateLimitAccountsState,
+  CodexRateLimitAccountsState,
+  ManagedDataAccountsState
+} from '../../../../shared/agent-accounts/managed-account-types'
+import type { CodexAccountService } from '../../../codex-accounts/service'
+import type { CodexResetCreditRejectedBeforeProviderReason } from '../../../codex-accounts/account-management/codex-account-service-types'
+import type { RateLimitService } from '../../../rate-limits/service/rate-limit-service'
+import type {
+  CodexRateLimitResetOutcome,
+  RateLimitState
+} from '../../../../shared/agent-usage/rate-limits/rate-limit-types'
+import type { CodexResetCreditExpectedScope } from '../../../../shared/agent-accounts/codex/codex-reset-credit-scope'
+import {
+  getSelectedClaudeAccountIdForTarget,
+  type ClaudeAccountSelectionTarget
+} from '../../../claude-accounts/selection/runtime-selection'
+
+export type RuntimeAccountServices = {
+  claudeAccounts: ClaudeAccountService
+  codexAccounts: CodexAccountService
+  rateLimits: RateLimitService
+}
+
+export type AccountsSnapshot = {
+  opencode?: ManagedDataAccountsState
+  devin?: ManagedDataAccountsState
+  claude: ClaudeRateLimitAccountsState
+  codex: CodexRateLimitAccountsState
+  rateLimits: RateLimitState
+}
+
+export type CodexRateLimitResetRpcResult = {
+  scope: CodexResetCreditExpectedScope
+  snapshot: AccountsSnapshot
+} & (
+  | { outcome: CodexRateLimitResetOutcome }
+  | {
+      status: 'rejectedBeforeProvider'
+      retryDisposition: 'discardAttempt'
+      reason: CodexResetCreditRejectedBeforeProviderReason
+    }
+)
+
+export function readStreamDataAccountsSnapshot(): Pick<AccountsSnapshot, 'opencode' | 'devin'> {
+  const snapshot: Pick<AccountsSnapshot, 'opencode' | 'devin'> = {}
+  if (hasAppEnvironment()) {
+    const service = getManagedDataAccountService()
+    for (const provider of ['opencode', 'devin'] as const) {
+      try {
+        snapshot[provider] = service.list(provider)
+      } catch {
+        // Optional unavailable evidence must not swallow another provider's committed change.
+      }
+    }
+  }
+  return snapshot
+}
+
+export function readDataAccountsSnapshot(): Pick<AccountsSnapshot, 'opencode' | 'devin'> {
+  if (!hasAppEnvironment()) {
+    return {}
+  }
+  const service = getManagedDataAccountService()
+  return { opencode: service.list('opencode'), devin: service.list('devin') }
+}
+
+export function selectedClaudeAccountId(
+  state: ClaudeRateLimitAccountsState,
+  target: ClaudeAccountSelectionTarget
+): string | null {
+  return getSelectedClaudeAccountIdForTarget(
+    {
+      activeClaudeManagedAccountId: state.activeAccountId,
+      activeClaudeManagedAccountIdsByRuntime: state.activeAccountIdsByRuntime
+    },
+    target
+  )
+}

@@ -5587,8 +5587,5 @@
   },
   "components.native-chat.backgroundTasks.stop": {
     "ko": "중지"
-  },
-  "rendererRecovery.quit": {
-    "ko": "종료"
   }
 }

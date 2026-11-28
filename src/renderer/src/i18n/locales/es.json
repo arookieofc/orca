@@ -578,7 +578,6 @@
     "reportCrash": "Informar fallo...",
     "file": "Archivo",
     "exit": "Salir",
-    "quitApp": "Salir de {{appName}}",
     "edit": "Editar",
     "appearance": "Apariencia",
     "toggleLeftSidebar": "Alternar barra lateral izquierda",
@@ -591,7 +590,6 @@
     "view": "Vista",
     "reload": "Recargar",
     "forceReload": "Forzar recarga",
-    "toggleDevTools": "Alternar herramientas para desarrolladores",
     "resetSize": "Restablecer tamaño",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
@@ -600,9 +598,7 @@
     "help": "Ayuda",
     "paste": "Pegar",
     "copy": "Copiar",
-    "selectAll": "Seleccionar todo",
-    "quitAndStopAllSessions": "Salir por completo...",
-    "quitAndStopAllSessionsTooltip": "También detiene todas las sesiones de terminal, incluidos los agentes en ejecución. Salir sin más las mantiene activas para que Orca se vuelva a conectar en el próximo inicio."
+    "selectAll": "Seleccionar todo"
   },
   "tray": {
     "openOrca": "Abrir Orca",
@@ -18975,43 +18971,7 @@
           "insertColumnLeft": "Insertar columna a la izquierda",
           "insertColumnRight": "Insertar columna a la derecha",
           "deleteColumn": "Eliminar columna",
-          "deleteTable": "Eliminar tabla",
-          "addLink": "Añadir enlace",
-          "format": "Formato",
-          "bold": "Negrita",
-          "italic": "Cursiva",
-          "strike": "Tachado",
-          "inlineCode": "Código inline",
-          "codeBlock": "Bloque de código",
-          "quote": "Cita",
-          "paragraph": "Párrafo",
-          "bodyText": "Texto del cuerpo",
-          "heading1": "Título 1",
-          "heading2": "Título 2",
-          "heading3": "Título 3",
-          "heading4": "Título 4",
-          "heading5": "Título 5",
-          "bulletList": "Lista con viñetas",
-          "numberedList": "Lista numerada",
-          "checklist": "Lista de verificación",
-          "insert": "Insertar",
-          "link": "Enlace",
-          "image": "Imagen",
-          "divider": "Divisor",
-          "paste": "Pegar",
-          "pasteAsPlainText": "Pegar como texto sin formato",
-          "addToDictionary": "Añadir al diccionario"
-        }
-      },
-      "ipc": {
-        "diagnostics": {
-          "uploadConfirm": {
-            "send": "Enviar",
-            "cancel": "Cancelar",
-            "title": "¿Enviar este archivo a soporte?",
-            "message": "Se subirá el archivo de diagnóstico de la app, ya censurado, que revisaste.",
-            "detail": "ID de diagnóstico: {{id}}\nRegistros de diagnóstico: {{records}}\nTamaño: {{sizeKb}} KB"
-          }
+          "deleteTable": "Eliminar tabla"
         }
       }
     },
@@ -21361,22 +21321,6 @@
       }
     }
   },
-  "runtimeRpc": {
-    "startupFailure": {
-      "unknownCause": "No hubo detalles adicionales del error disponibles.",
-      "continueButton": "Continue without CLI",
-      "title": "Orca CLI unavailable",
-      "message": "Orca no pudo iniciar su transporte de comando local.",
-      "detail": "Orca seguirá funcionando, pero los comandos como orca status, orca terminal y las funciones de orquestación no estarán disponibles durante esta sesión.\n\n{{guidance}}\n\nCausa: {{cause}}",
-      "guidance": {
-        "permissionDenied": "Orca no pudo escribir su archivo de ejecución. Verifique los permisos en la carpeta de datos de Orca y luego reinicie.",
-        "storageUnavailable": "Su disco puede estar lleno o ser de sólo lectura. Libere espacio y luego reinicie Orca.",
-        "invalidPath": "Es posible que la carpeta de datos de Orca falte, se haya movido o se encuentre en una ruta demasiado larga. Restáurelo o use una ruta más corta, luego reinicie Orca.",
-        "addressInUse": "Otro proceso puede estar reteniendo el puerto. Reinicie Orca para intentarlo nuevamente.",
-        "unknown": "Reinicie Orca para intentarlo nuevamente."
-      }
-    }
-  },
   "agentsSidebarIntro": {
     "migrated": {
       "title": "Los agentes son más fáciles de encontrar",
@@ -21409,13 +21353,6 @@
     "taskComplete": {
       "title": "Tarea completada en {{worktree}}",
       "body": "Un agente de programación terminó de trabajar."
-    },
-    "permissionProbe": {
-      "body": "Orca te avisará cuando los agentes terminen o los terminales necesiten atención."
-    },
-    "startupRegistration": {
-      "title": "Orca está listo para enviarte notificaciones",
-      "body": "Permite las notificaciones para que Orca te avise cuando los agentes terminen o los terminales necesiten atención."
     }
   },
   "featureTips": {
@@ -21967,26 +21904,6 @@
       "existingWhy": "{{distro}} ya se ejecuta como host, así que Git, los archivos y las terminales se ejecutan de forma nativa en Linux en lugar de a través del recurso compartido de Windows.",
       "existingAccept": "Añadir en el host"
     }
-  },
-  "rendererRecovery": {
-    "reload": "Recargar",
-    "copyCommands": "Copiar comandos",
-    "quit": "Salir",
-    "stalledDetail": "Orca recargó la ventana tras un fallo, pero nunca terminó de cargar.",
-    "crashLoopDetail": "Orca intentó recuperarse {{recoveryCount}} veces seguidas sin éxito.",
-    "driverFallback": "Si eso no ayuda, la causa suele ser un controlador de gráficos.",
-    "genericDetail": "A menudo es un problema del controlador de gráficos o de la instalación. Recarga para reintentar, o sal y vuelve a iniciar Orca.",
-    "title": "Orca sigue sin poder cargarse",
-    "stalledMessage": "La ventana de la app dejó de responder mientras se recargaba tras un fallo.",
-    "crashLoopMessage": "La ventana de la app falló repetidamente y dejó de recargarse automáticamente.",
-    "lowCommitMessage": "Windows se quedó sin memoria.",
-    "lowCommitDetail": "Windows solo tiene {{availableMB}} MB de memoria disponible para las apps, así que la ventana se quedó sin memoria otra vez tras recargar.",
-    "lowCommitAdvice": "Libera memoria cerrando apps que no uses o espacios de trabajo de Orca, o aumenta el tamaño del archivo de paginación de Windows, luego haz clic en Recargar.",
-    "tryAgain": "Reintentar",
-    "launchFailedMessage": "Orca no pudo iniciar el proceso que dibuja su ventana.",
-    "launchFailedDetail": "Orca reintentó {{recoveryCount}} veces sin éxito.",
-    "processLimitDetail": "El sistema se negó a crear un nuevo proceso porque tu cuenta de usuario alcanzó su límite de procesos. A menudo lo causan terminales, servidores de desarrollo o agentes descontrolados. Cierra algunos y haz clic en Reintentar.",
-    "launchFailedGenericDetail": "El sistema se negó a iniciarlo. Libera memoria o cierra otras apps, luego haz clic en Reintentar. Si sigue ocurriendo, reinstala Orca."
   },
   "sessionSearch": {
     "panel": {
@@ -22983,8 +22900,6 @@
       "browserSummary": "El navegador de un servidor Orca en segundo plano todavía usa esta aplicación.",
       "browserGuidance": "Finaliza el proceso que aparece abajo y vuelve a intentarlo: su servidor seguirá funcionando sin navegador. Si otro equipo usa este Mac como host SSH, actualiza Orca en ese equipo para que el navegador pueda pausarse automáticamente durante las actualizaciones."
     },
-    "wslMoveInstallHeld": "Un proyecto se está moviendo a su host WSL. Instala la actualización cuando termine el movimiento.",
-    "wslMoveUndoInstallHeld": "Un proyecto está volviendo desde su host WSL. Instala la actualización cuando termine.",
     "failure": {
       "releaseNotReady": "Aún no hay una versión más reciente disponible para este dispositivo. Vuelve a comprobarlo más tarde.",
       "updateServerUnreachable": "No se pudo contactar con el servidor de actualizaciones. Vuelve a intentarlo en unos minutos.",
@@ -23193,16 +23108,8 @@
     "controlledByHost": "Controlada por {{host}}"
   },
   "quitAndStopAllSessions": {
-    "title": "Salir por completo",
-    "message": "¿Detener todas las sesiones de terminal y salir de Orca?",
-    "detail": "Orca cierra todas las pestañas de terminal y detiene sus sesiones, incluidos los agentes que se ejecutan en terminales, y luego se cierra. Salir sin más las mantiene activas para que Orca se vuelva a conectar en el próximo inicio. Las sesiones de terminal en hosts remotos pueden seguir ejecutándose allí. Se pierde el trabajo de terminal no guardado y las pestañas cerradas no vuelven en el próximo inicio. Esta acción no se puede deshacer.",
-    "confirm": "Detener sesiones y salir",
-    "cancel": "Cancelar",
     "failed": "No se pudieron detener todas las sesiones de terminal, así que Orca sigue abierto.",
-    "stopping": "Deteniendo las sesiones de terminal y saliendo…",
-    "ok": "Aceptar",
-    "unavailableMessage": "Orca no puede detener todas las sesiones de terminal en este momento.",
-    "unavailableDetail": "No se detuvo nada. Vuelve a intentarlo cuando se hayan abierto tus terminales. Si una terminal indica que se abrió en una versión más reciente de Orca, vuelve a abrirla primero. Si tus terminales ya están abiertas, cierra Orca, vuelve a abrirlo y vuelve a intentarlo."
+    "stopping": "Deteniendo las sesiones de terminal y saliendo…"
   },
   "keybindings": {
     "title": {
@@ -23320,69 +23227,7 @@
       "3492a954c8": "Paneles del terminal"
     }
   },
-  "gpuFallback": {
-    "recoveredLaunch": {
-      "keepSafeButton": "Mantener el modo de gráficos seguro",
-      "tryHardwareButton": "Probar la aceleración por hardware",
-      "title": "El modo de gráficos seguro está activo",
-      "message": "Orca se recuperó en el modo de gráficos seguro.",
-      "detail": "El modo de gráficos seguro se activó tras fallos gráficos repetidos. Mantenlo para mayor estabilidad, o reinicia y vuelve a probar la aceleración por hardware."
-    },
-    "restartPrompt": {
-      "restartButton": "Reiniciar en modo de gráficos seguro",
-      "keepRunningButton": "Seguir ejecutando",
-      "title": "¿Reiniciar Orca en modo de gráficos seguro?",
-      "message": "El proceso de gráficos de Orca ha fallado repetidamente.",
-      "detail": "El modo de gráficos seguro desactiva la aceleración por hardware y WebGL para esta versión de Orca. Los terminales y el contenido 3D pueden mostrarse más lentamente. Seguir ejecutando no cambia la configuración de gráficos."
-    }
-  },
   "profileState": {
-    "startupRecovery": {
-      "quitButton": "Salir",
-      "copyCommandButton": "Copiar comando de recuperación",
-      "copyCommandDetail": "Copia el comando de recuperación y ejecútalo cuando Orca se cierre.",
-      "quitDetail": "Sal de Orca y resuelve qué estado del perfil es el válido antes de volver a intentarlo.",
-      "title": "No se puede abrir el estado del perfil de Orca",
-      "message": "Orca no puede abrir este perfil de forma segura."
-    },
-    "copyChoice": {
-      "lastSaved": "Guardado por última vez: {{time}}.",
-      "useSqliteButton": "Usar SQLite (recomendado)",
-      "useJsonButton": "Usar JSON",
-      "quitButton": "Salir",
-      "title": "Elegir el estado del perfil",
-      "message": "Este perfil tiene dos copias guardadas que no coinciden.",
-      "cause": "Esto suele ocurrir después de abrir el perfil en una versión anterior de Orca.",
-      "sqliteOption": "SQLite: lo que guardó esta versión de Orca. Se descartan los cambios hechos en la versión anterior.",
-      "jsonOption": "JSON: incluye los cambios hechos en la versión anterior. Se descartan los cambios que esta versión guardó desde entonces.",
-      "archiveNote": "Orca archiva ambas copias antes de cambiar y luego se reinicia."
-    },
-    "repairChoice": {
-      "sectionStartsEmpty": "{{section}}: no hay ninguna copia de seguridad legible, así que empezará vacío.",
-      "sectionKeptCurrent": "{{section}}: se conservarán tus ejecuciones actuales",
-      "sectionRestored": "{{section}}: se restaura desde la copia de seguridad guardada el {{time}}.",
-      "projectsForgotten": "Orca olvidará tus proyectos y los detalles de sus espacios de trabajo. Los archivos en disco no se modifican.",
-      "newerProjectsRemoved": "Los proyectos añadidos después de esa copia de seguridad se quitarán de Orca, junto con los detalles de sus espacios de trabajo. Los archivos en disco no se modifican.",
-      "repairButton": "Reparar y reiniciar",
-      "quitButton": "Salir",
-      "title": "Reparar perfil",
-      "message": "Parte del estado guardado de este perfil está dañada.",
-      "restUnchanged": "Todo lo demás se queda como está.",
-      "damagedCopyKept": "Orca guarda una copia del archivo dañado en su carpeta de datos y luego se reinicia."
-    },
-    "recoveryNotApplied": {
-      "quitButton": "Salir",
-      "title": "Orca no pudo terminar de recuperar este perfil",
-      "message": "Orca no pudo aplicar el estado del perfil seleccionado.",
-      "reopenDetail": "Vuelve a abrir Orca para elegir de nuevo."
-    },
-    "writeFailure": {
-      "title": "Se detuvo el guardado",
-      "message": "Orca dejó de guardar este perfil.",
-      "indeterminateDetail": "Orca no pudo confirmar si se guardó tu cambio más reciente. Los cambios nuevos no se guardarán hasta que reinicies Orca.",
-      "safeDetail": "Los cambios guardados antes de este momento están a salvo. Los cambios nuevos no se guardarán hasta que reinicies Orca.",
-      "okButton": "Aceptar"
-    },
     "section": {
       "projects": "Proyectos",
       "projectGroups": "Grupos de proyectos",
@@ -23424,25 +23269,6 @@
       "publicationMoveData": "Cierra Orca y orcad antes de comprobar los permisos de la carpeta o mover todo el directorio de datos de Orca a un sistema de archivos local que permita la escritura y admita enlaces duros, como APFS, NTFS o ext4.",
       "publicationKeepFiles": "Conserva el directorio original y todos los archivos de recuperación."
     }
-  },
-  "startupFailure": {
-    "title": "Orca no pudo iniciarse",
-    "finishFailed": "Orca no pudo terminar de iniciarse: {{detail}}"
-  },
-  "localBuild": {
-    "chooseTitle": "Elegir una compilación local de Orca",
-    "chooseButton": "Elegir compilación",
-    "manifestFilter": "Manifiesto de actualización de Orca",
-    "sameVersionError": "Esta compilación tiene la misma versión que la aplicación en ejecución. Vuelve a ejecutar pn build:mac para crear una compilación con una versión única.",
-    "noLiveTerminals": "No hay terminales activos que deban volver a conectarse.",
-    "liveTerminals_one": "{{count}} terminal activo se volverá a conectar tras el reinicio.",
-    "liveTerminals_other": "{{count}} terminales activos se volverán a conectar tras el reinicio.",
-    "liveTerminals_many": "{{count}} terminales activos se volverán a conectar tras el reinicio.",
-    "confirmTitle": "¿Usar la compilación local de Orca?",
-    "schemaCompatibility": "Las tarjetas del espacio de trabajo y la configuración son compatibles con el esquema de estado {{schemaVersion}}.",
-    "signatureRequirement": "La compilación debe tener la misma firma de código válida que Orca; de lo contrario, la instalación se detendrá.",
-    "useButton": "Usar compilación local",
-    "cancelButton": "Cancelar"
   },
   "browserExtensions": {
     "permission": {
@@ -23536,36 +23362,6 @@
       "hostSaveFailed": "Orca verificó el host, pero no pudo guardarlo. Comprueba el almacenamiento local de ajustes y vuelve a intentarlo.",
       "repairSaveFailed": "Orca verificó el servidor, pero no pudo guardar el nuevo emparejamiento. Comprueba el almacenamiento local de ajustes y vuelve a intentarlo.",
       "repairCloudWorkspace": "Este servidor pertenece a un espacio de trabajo en la nube, que lo vuelve a emparejar al reanudarse."
-    }
-  },
-  "native": {
-    "about": {
-      "gpu": {
-        "unknownStatus": "Estado no disponible",
-        "enabled": "Activado",
-        "disabled": "Desactivado",
-        "unavailable": "No disponible",
-        "safeMode": "Desactivada (modo gráfico seguro)",
-        "software": "Renderizado por software",
-        "unknown": "Desconocido ({{status}})",
-        "summary": "Aceleración GPU: {{status}}"
-      }
-    },
-    "dialog": {
-      "importCookies": "Importar cookies",
-      "spaceTitle": "Espacio de Orca (beta)",
-      "dashboardTitle": "Panel de agentes de Orca",
-      "cookieFiles": "Archivos de cookies",
-      "allFiles": "Todos los archivos",
-      "importPetBundle": "Seleccionar un paquete .codex-pet",
-      "pickPet": "Seleccionar mascota",
-      "petImage": "Imagen de mascota",
-      "importWarpTheme": "Importar tema de Warp",
-      "warpThemeYaml": "YAML de tema de Warp",
-      "importWarpFolder": "Importar carpeta de temas de Warp",
-      "images": "Imágenes",
-      "repoIconImages": "Imágenes de icono del repositorio",
-      "audio": "Audio"
     }
   },
   "taskProviders": {
@@ -24213,13 +24009,6 @@
       "recipeExitedWithoutCode": "La receta finalizó con un código desconocido.",
       "destroyExitedWithoutCode": "La destrucción finalizó con un código desconocido."
     }
-  },
-  "installDirAcl": {
-    "cause": "Los permisos de Windows en la carpeta de instalación de Orca impiden que sus propios procesos en sandbox lean los archivos incluidos con la aplicación.",
-    "repaired": "Orca reparó los permisos. Recarga para aplicarlos.",
-    "repairing": "Orca está reparando los permisos.",
-    "repairFailed": "Orca no pudo repararlos, lo que normalmente significa que la carpeta requiere permisos de administrador.",
-    "runCommands": "Ejecuta estos comandos en un Símbolo del sistema abierto como administrador y luego vuelve a iniciar Orca:"
   },
   "pet": {
     "importErrors": {

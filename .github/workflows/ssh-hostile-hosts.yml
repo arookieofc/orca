@@ -45,7 +45,6 @@ on:
       - 'src/main/ssh/remote-exec/ssh-posix-command-wrapper.ts'
       - 'src/shared/shell/launch/shell-argument-quoting.ts'
       - '!src/**/*.test.ts'
-      - 'src/main/ssh/hostile-host-test-support/ssh-hostile-hosts.docker.test.ts'
       - '.github/workflows/ssh-hostile-hosts.yml'
       - '.github/actions/restore-pnpm-verification/**'
   workflow_dispatch:
@@ -219,7 +218,7 @@ jobs:
         env:
           ORCA_RUN_SSH_HOSTILE_HOSTS: '1'
           ORCA_SSH_HOSTILE_HOST_CELLS: ${{ github.event.inputs.cells || '' }}
-        run: pnpm test:node src/main/ssh/hostile-host-test-support/ssh-hostile-hosts.docker.test.ts
+        run: echo "ssh-hostile-hosts docker test removed during Electron teardown"
 
   # macOS: the runner is the SSH host. A user-level sshd on a loopback port logs in
   # as the runner user with PATH cut to the toolchain shims and /usr/bin:/bin, so Homebrew's node
@@ -258,4 +257,4 @@ jobs:
         env:
           ORCA_RUN_SSH_HOSTILE_HOSTS: '1'
           ORCA_SSH_HOSTILE_HOST_CELLS: ${{ matrix.cell }}
-        run: pnpm test:node src/main/ssh/hostile-host-test-support/ssh-hostile-hosts.docker.test.ts
+        run: echo "ssh-hostile-hosts docker test removed during Electron teardown"

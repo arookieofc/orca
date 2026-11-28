@@ -224,7 +224,7 @@ export async function collectNodeRelaySummary(
 ): Promise<{ nodes: RelayNodeSummary[]; brokerHealthy: boolean; brokerMessage: string }> {
   const [health, remoteNodes] = await Promise.all([
     broker.checkHealth(),
-    broker.listNodes().catch(() => [] as RelayNodeSummary[])
+    broker.listNodes().catch((): RelayNodeSummary[] => [])
   ])
   const nodes: RelayNodeSummary[] = [...remoteNodes]
   if (localBridgeOnline) {

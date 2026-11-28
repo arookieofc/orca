@@ -16,6 +16,7 @@ import { useAppStore } from '@/store/index'
 import type { AccountRecord } from '@/web/tauri-native-web-bots'
 import { formatWebBotRoomMemberId } from '../../../../shared/web-bots/web-bot-room-address'
 import { LOCAL, type Room } from '../rooms/room-types'
+import { runWithFinally, runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -31,16 +32,15 @@ export function WebBotJoinRoomDialog({ open, onOpenChange, account }: Props): Re
   const [error, setError] = useState<string | null>(null)
 
   const refreshRooms = async () => {
-    setLoading(true)
     setError(null)
-    try {
-      const res = await callRuntimeRpc<{ rooms: Room[] }>(LOCAL, 'orchestration.roomList', {})
-      setRooms(res.rooms ?? [])
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setLoading(false)
-    }
+    await runWithPendingState(setLoading, async () => {
+      try {
+        const res = await callRuntimeRpc<{ rooms: Room[] }>(LOCAL, 'orchestration.roomList', {})
+        setRooms(res.rooms ?? [])
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   useEffect(() => {
@@ -57,20 +57,23 @@ export function WebBotJoinRoomDialog({ open, onOpenChange, account }: Props): Re
       return
     }
     setBusyRoomId(room.id)
-    try {
-      await callRuntimeRpc(LOCAL, 'orchestration.roomMemberAdd', {
-        id: room.id,
-        memberId,
-        name: account.alias,
-        isAdmin: false
-      })
-      toast.success(`已将「${account.alias}」加入群聊「${room.name}」`)
-      await refreshRooms()
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusyRoomId(null)
-    }
+    await runWithFinally(
+      async () => {
+        try {
+          await callRuntimeRpc(LOCAL, 'orchestration.roomMemberAdd', {
+            id: room.id,
+            memberId,
+            name: account.alias,
+            isAdmin: false
+          })
+          toast.success(`已将「${account.alias}」加入群聊「${room.name}」`)
+          await refreshRooms()
+        } catch (err) {
+          toast.error(err instanceof Error ? err.message : String(err))
+        }
+      },
+      () => setBusyRoomId(null)
+    )
   }
 
   return (

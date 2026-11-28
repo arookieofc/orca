@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { addCustomWebBotProvider, type WebBotsSnapshot } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -56,27 +57,26 @@ export function WebBotProviderDialog({ open, onOpenChange, onUpdated }: Props): 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSaving(true)
     setError(null)
-    try {
-      const hosts = allowedHosts
-        .split(/[,\s]+/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-      const snapshot = await addCustomWebBotProvider({
-        name: name.trim(),
-        shortName: shortName.trim() || null,
-        entryUrl: entryUrl.trim(),
-        allowedHosts: hosts
-      })
-      onUpdated(snapshot)
-      onOpenChange(false)
-      toast.success('已添加自定义 Web Bot 站点')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSaving(false)
-    }
+    await runWithPendingState(setSaving, async () => {
+      try {
+        const hosts = allowedHosts
+          .split(/[,\s]+/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+        const snapshot = await addCustomWebBotProvider({
+          name: name.trim(),
+          shortName: shortName.trim() || null,
+          entryUrl: entryUrl.trim(),
+          allowedHosts: hosts
+        })
+        onUpdated(snapshot)
+        onOpenChange(false)
+        toast.success('已添加自定义 Web Bot 站点')
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

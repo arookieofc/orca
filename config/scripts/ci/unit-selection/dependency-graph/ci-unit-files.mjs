@@ -36,8 +36,6 @@ export const UNIT_EXCLUDE = [
   'src/main/pty/shell-startup/zsh-startup-hook-user-config-equivalence.live-shell.test.ts',
   'src/main/runtime/terminal/wait/tui-idle-zsh-preexec-hook-order.live-shell.test.ts',
   'src/main/runtime/agent-session/environment/structured-session-cli-login-shell.live-shell.test.ts',
-  'src/main/startup/shell-environment/shell-probe-terminal-detach.live-shell.test.ts',
-  'src/main/startup/shell-environment/shell-probe-lifetime.live-shell.test.ts',
   'src/shared/shell/wsl/fish-wsl-cwd-report.node-pty.test.ts',
   'src/main/wsl/filesystem/wsl-sh-cwd-report.node-pty.test.ts',
   'src/shared/terminal/pty/ingress/pty-reply-echo-shapes.node-pty.test.ts',

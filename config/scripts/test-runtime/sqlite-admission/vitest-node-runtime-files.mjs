@@ -6,8 +6,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/network/best-effort-socket-type-of-service.test.ts',
   // The Node host closes only its own copy of a shared socket; Bun's destroy shuts it down.
   'src/main/provider-process/hosted-provider-launch.integration.test.ts',
-  // Relays nested worker_threads through Node's serializer, as Electron's utility process does.
-  'src/main/utility-worker-host/utility-worker-host.test.ts',
   'config/scripts/ci/workflow-contracts/cloud-security-history-workflow.test.mjs',
   'src/main/ssh/legacy-relay/endpoints/ssh-relay-endpoint-incumbent-shell.integration.test.ts',
   'src/main/ssh/remote-exec/ssh-remote-commands.test.ts',
@@ -21,10 +19,7 @@ const NODE_RUNTIME_INCLUDE = [
   // Electron main bridges streams with Node's implementation.
   // The relay's backpressure rides on Node's fetch; Bun's fetch reads a body ahead of its reader.
   'src/main/bots/tool-relay/bot-tool-relay.test.ts',
-  'src/main/browser/extensions/native-messaging/browser-extension-native-host-process-backpressure.test.ts',
   'src/main/daemon/providers/lifecycle/testing/daemon-init-provider-installation.test.ts',
-  // A failed write must surface as Node's async stream 'error', as on Electron main's stdio.
-  'src/main/startup/process-failure/main-process-error-guards.test.ts',
   'src/renderer/src/components/terminal-pane/pty-transport/input/pty-input-write-queue.test.ts',
   // Asserts payloads are collected; Bun's GC scans the stack conservatively and may keep one alive.
   'src/shared/network/websocket/ws-inbound-message-queue.test.ts',
@@ -34,8 +29,6 @@ const NODE_RUNTIME_INCLUDE = [
   // These reach Node SQLite through a shared helper or a dynamic import, which the scan skips.
   'src/main/ai-vault/transcripts/session-document-consumer-replacement.test.ts',
   'src/main/runtime/rpc/server/orchestration-cli-subprocess.test.ts',
-  'src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-delivery.test.ts',
-  'src/main/runtime/orchestration/mailbox/routing/orchestration-mailbox-routing.test.ts',
 
   'src/main/pi/rpc/rpc-session-startup.test.ts',
   'src/main/native-chat/agent-session-wire/host/testing/structured-agent-session-clear-queued-command.test.ts',
@@ -44,7 +37,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/pi/rpc/rpc-turn-races.test.ts',
   'src/main/native-chat/agent-session-wire/host/testing/structured-agent-session-background-stop-unreadable.test.ts',
 
-  'src/main/runtime/construction/orca-runtime.test.ts',
   'src/main/runtime/client/settings/runtime-client-agent-launch-settings-durability.test.ts',
   'src/cli/**/*.test.ts',
   'src/main/persistence/**/*.test.ts',
@@ -52,7 +44,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/sqlite/**/*.test.ts',
   'src/main/orca-profiles/**/*.test.ts',
   'src/main/managed-data-accounts/**/*.test.ts',
-  'src/main/startup/quit/quit-path-durable-write-blocking.test.ts',
   'src/main/automations/automation-worker-durability.test.ts',
   'src/**/*.node-pty.test.ts',
   'src/**/node-pty-*.test.ts',
@@ -72,7 +63,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/plugins/workers/plugin-worker-typescript-entry.integration.test.ts',
   // Reconciliation loads the real native Parcel watcher; Bun can abort on Linux ARM.
   'src/main/plugins/plugin-service-reconciliation.test.ts',
-  'src/main/ipc/command-path/command-path-directory-worker.test.ts',
   // Asserts Node's spawn-failure close signal and that a dead worker closes its children's pipes.
   'src/main/worker-thread-child-process/worker-thread-child-process.test.ts',
   // The admitted-kill proof observes taskkill through Node's diagnostics_channel feed, which Bun never emits.
@@ -86,17 +76,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/rate-limits/providers/codex/codex-rpc-worker-backpressure.test.ts',
   'src/main/computer/macos-native/macos-native-provider-client.test.ts',
   'src/main/foreign-sqlite-readers/**/*.test.ts',
-  'src/main/browser/*cookie*.test.ts',
-  'src/main/browser/cookies/*cookie*.test.ts',
-  'src/main/browser/cookies/client-route/*cookie*.test.ts',
-  'src/main/browser/cookies/staging/browser-session-cookie-staging.scoped.test.ts',
-  'src/main/browser/cookies/chromium/chromium-cookie-snapshot.test.ts',
-  'src/main/browser/cookies/sources/browser-cookie-import-undecryptable.test.ts',
-  // Playwright's CDP transport needs Node's WebSocket implementation.
-  'src/main/browser/guest-lifecycle/popups/presentation/popup-origin-chrome.electron.test.ts',
-  'src/main/browser/guest-lifecycle/navigation/browser-link-materialization.electron.test.ts',
-  'src/main/browser/guest-lifecycle/popups/compatibility/browser-popup-native-compatibility.electron.test.ts',
-  'src/main/browser/guest-lifecycle/popups/compatibility/browser-popup-background-compatibility.electron.test.ts',
   'src/main/ai-vault/scanners/devin/session-scanner-devin-db.test.ts',
   'src/shared/workspace-session/workspace-session-salvage.test.ts',
   'src/main/git/repositories/discovery/repo-detection.test.ts',
@@ -113,10 +92,8 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/codex/configuration/shared-server/codex-shared-server-probe.test.ts',
   'src/main/opencode/model-launch/opencode-launch-model-context-supervision.test.ts',
   'src/main/hermes/hermes-config-remote-adapter.test.ts',
-  'src/main/ipc/profiles/orca-profiles-switch-persistence.test.ts',
   'src/shared/remote-runtime/control/remote-runtime-shared-control-connection.test.ts',
   'src/main/runtime/mobile-cloud-relay/control-channel/relay-control-client.test.ts',
-  'src/main/ipc/filesystem/watchers/filesystem-watcher-ignore-real.test.ts',
   'config/scripts/desktop-distribution/runtime-verification/process-host-dev-rebuild.test.ts',
   'config/scripts/test-runtime/node-worker/vitest-node-runtime-pool.test.ts',
   // Reopen WAL-backed row caches read-only, which Bun on macOS cannot.

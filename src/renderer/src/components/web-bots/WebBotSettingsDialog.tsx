@@ -18,6 +18,7 @@ import {
   type WebBotsSettings,
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -46,21 +47,20 @@ export function WebBotSettingsDialog({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSaving(true)
-    try {
-      const mins = Math.max(0, Math.min(120, Number.parseInt(syncInterval, 10) || 0))
-      const snapshot = await updateWebBotsSettings({
-        isolateSameProxyKeepAlive: isolateSameProxy,
-        silentSyncIntervalMins: mins
-      })
-      onUpdated(snapshot)
-      onOpenChange(false)
-      toast.success('Web Bots 设置已保存')
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSaving(false)
-    }
+    await runWithPendingState(setSaving, async () => {
+      try {
+        const mins = Math.max(0, Math.min(120, Number.parseInt(syncInterval, 10) || 0))
+        const snapshot = await updateWebBotsSettings({
+          isolateSameProxyKeepAlive: isolateSameProxy,
+          silentSyncIntervalMins: mins
+        })
+        onUpdated(snapshot)
+        onOpenChange(false)
+        toast.success('Web Bots 设置已保存')
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

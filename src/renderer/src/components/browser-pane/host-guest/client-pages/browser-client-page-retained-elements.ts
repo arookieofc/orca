@@ -70,6 +70,7 @@ export function createBrowserClientPageWebview(options: {
 }): BrowserWebviewElement {
   const webview =
     options.createWebview?.(options.identity) ??
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: document.createElement('webview') returns a BrowserWebviewElement host proxy.
     (options.document.createElement('webview') as BrowserWebviewElement)
   webview.setAttribute('partition', options.identity.partition)
   webview.setAttribute('allowpopups', '')

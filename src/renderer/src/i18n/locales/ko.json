@@ -572,7 +572,6 @@
     "reportCrash": "크래시 신고...",
     "file": "파일",
     "exit": "종료",
-    "quitApp": "{{appName}} 종료",
     "edit": "편집",
     "appearance": "모양",
     "toggleLeftSidebar": "왼쪽 사이드바 표시/숨기기",
@@ -585,7 +584,6 @@
     "view": "보기",
     "reload": "새로고침",
     "forceReload": "강제 새로고침",
-    "toggleDevTools": "개발자 도구 전환",
     "resetSize": "크기 재설정",
     "zoomIn": "확대",
     "zoomOut": "축소",
@@ -594,9 +592,7 @@
     "help": "도움말",
     "paste": "붙여넣기",
     "copy": "복사",
-    "selectAll": "모두 선택",
-    "quitAndStopAllSessions": "완전히 종료...",
-    "quitAndStopAllSessionsTooltip": "실행 중인 에이전트를 포함한 모든 터미널 세션도 중지합니다. 일반 종료는 세션을 계속 실행해 두어 다음 실행 시 Orca가 다시 연결합니다."
+    "selectAll": "모두 선택"
   },
   "tray": {
     "openOrca": "Orca 열기",
@@ -18502,43 +18498,7 @@
           "insertColumnLeft": "왼쪽에 열 삽입",
           "insertColumnRight": "오른쪽에 열 삽입",
           "deleteColumn": "열 삭제",
-          "deleteTable": "표 삭제",
-          "addLink": "링크 추가",
-          "format": "서식",
-          "bold": "굵게",
-          "italic": "기울임",
-          "strike": "취소선",
-          "inlineCode": "인라인 코드",
-          "codeBlock": "코드 블록",
-          "quote": "인용",
-          "paragraph": "단락",
-          "bodyText": "본문 텍스트",
-          "heading1": "제목 1",
-          "heading2": "제목 2",
-          "heading3": "제목 3",
-          "heading4": "제목 4",
-          "heading5": "제목 5",
-          "bulletList": "글머리 기호 목록",
-          "numberedList": "번호 매기기 목록",
-          "checklist": "체크리스트",
-          "insert": "삽입",
-          "link": "링크",
-          "image": "이미지",
-          "divider": "구분선",
-          "paste": "붙여넣기",
-          "pasteAsPlainText": "일반 텍스트로 붙여넣기",
-          "addToDictionary": "사전에 추가"
-        }
-      },
-      "ipc": {
-        "diagnostics": {
-          "uploadConfirm": {
-            "send": "보내기",
-            "cancel": "취소",
-            "title": "이 파일을 지원팀에 보낼까요?",
-            "message": "검토한 마스킹 처리된 앱 진단 파일을 업로드합니다.",
-            "detail": "진단 ID: {{id}}\n진단 기록: {{records}}\n크기: {{sizeKb}}KB"
-          }
+          "deleteTable": "표 삭제"
         }
       }
     },
@@ -20768,22 +20728,6 @@
       }
     }
   },
-  "runtimeRpc": {
-    "startupFailure": {
-      "unknownCause": "추가 오류 세부정보가 없습니다.",
-      "continueButton": "CLI 없이 계속",
-      "title": "Orca CLI를 사용할 수 없습니다",
-      "message": "Orca가 로컬 명령 전송 기능을 시작하지 못했습니다.",
-      "detail": "Orca는 계속 작동하지만 이번 세션에서는 orca status, orca terminal 등의 명령과 오케스트레이션 기능을 사용할 수 없습니다.\n\n{{guidance}}\n\n원인: {{cause}}",
-      "guidance": {
-        "permissionDenied": "Orca가 런타임 파일을 쓸 수 없습니다. Orca 데이터 폴더의 권한을 확인한 후 다시 시작하세요.",
-        "storageUnavailable": "디스크가 가득 찼거나 읽기 전용일 수 있습니다. 공간을 확보한 후 Orca를 다시 시작하세요.",
-        "invalidPath": "Orca 데이터 폴더가 없거나 이동되었거나 경로가 너무 길 수 있습니다. 폴더를 복원하거나 더 짧은 경로를 사용한 후 Orca를 다시 시작하세요.",
-        "addressInUse": "다른 프로세스가 포트를 사용 중일 수 있습니다. Orca를 다시 시작한 후 다시 시도하세요.",
-        "unknown": "Orca를 다시 시작한 후 다시 시도하세요."
-      }
-    }
-  },
   "agentsSidebarIntro": {
     "migrated": {
       "title": "에이전트를 더 쉽게 찾을 수 있습니다",
@@ -20816,13 +20760,6 @@
     "taskComplete": {
       "title": "{{worktree}}에서 작업 완료",
       "body": "코딩 에이전트가 작업을 마쳤습니다."
-    },
-    "permissionProbe": {
-      "body": "에이전트가 작업을 마치거나 터미널에서 확인이 필요하면 Orca가 알려 드립니다."
-    },
-    "startupRegistration": {
-      "title": "Orca 알림을 받을 준비가 되었습니다",
-      "body": "알림을 허용하면 에이전트가 작업을 마치거나 터미널에서 확인이 필요할 때 Orca가 알려 드립니다."
     }
   },
   "sidebar": {
@@ -21409,26 +21346,6 @@
       "thisComputer": "이 컴퓨터",
       "updateHost": "여기서 브랜치를 전환하려면 {{host}}의 Orca를 업데이트하세요."
     }
-  },
-  "rendererRecovery": {
-    "reload": "새로고침",
-    "copyCommands": "복사 명령",
-    "quit": "종료",
-    "stalledDetail": "Orca는 충돌 후 창을 다시 로드했지만 로드가 완료되지 않았습니다.",
-    "crashLoopDetail": "Orca는 {{recoveryCount}}회 연속 복구를 시도했지만 성공하지 못했습니다.",
-    "driverFallback": "그래도 도움이 되지 않으면 일반적으로 원인은 그래픽 드라이버입니다.",
-    "genericDetail": "이는 종종 그래픽 드라이버 또는 설치 문제입니다. 새로고침하여 다시 시도하거나 Orca를 종료하고 다시 시작하세요.",
-    "title": "Orca가 계속 로드되지 않습니다.",
-    "stalledMessage": "충돌 후 다시 로드하는 동안 앱 창이 응답을 멈췄습니다.",
-    "crashLoopMessage": "앱 창이 반복적으로 충돌하고 자동으로 다시 로드되지 않았습니다.",
-    "tryAgain": "다시 시도",
-    "launchFailedMessage": "Orca가 창을 그리는 프로세스를 시작하지 못했습니다.",
-    "launchFailedDetail": "Orca가 {{recoveryCount}}번 다시 시도했지만 성공하지 못했습니다.",
-    "processLimitDetail": "사용자 계정이 프로세스 수 한도에 도달하여 시스템이 새 프로세스 생성을 거부했습니다. 폭주한 터미널, 개발 서버 또는 에이전트가 원인인 경우가 많습니다. 일부를 종료한 다음 다시 시도를 클릭하세요.",
-    "launchFailedGenericDetail": "시스템이 시작을 거부했습니다. 메모리를 확보하거나 다른 앱을 종료한 다음 다시 시도를 클릭하세요. 계속 발생하면 Orca를 다시 설치하세요.",
-    "lowCommitMessage": "Windows의 메모리가 부족합니다.",
-    "lowCommitDetail": "Windows에는 앱용 메모리가 {{availableMB}} MB밖에 남아 있지 않으므로 다시 로드한 후 다시 메모리가 부족합니다.",
-    "lowCommitAdvice": "사용하지 않는 앱이나 ORCA 워크스페이스를 닫거나 Windows 페이지 파일 크기를 늘려 메모리를 확보한 다음 다시 로드 를 클릭합니다."
   },
   "sessionSearch": {
     "panel": {
@@ -22345,8 +22262,6 @@
       "browserSummary": "백그라운드 Orca 서버의 브라우저가 아직 이 앱을 사용하고 있습니다.",
       "browserGuidance": "아래 프로세스를 종료한 후 다시 시도하세요. 서버는 브라우저 없이 계속 실행됩니다. 다른 컴퓨터가 이 Mac을 SSH 호스트로 사용하는 경우 해당 컴퓨터의 Orca를 업데이트하면 업데이트 시 브라우저가 자동으로 일시 중지됩니다."
     },
-    "wslMoveInstallHeld": "프로젝트를 WSL 호스트로 옮기는 중입니다. 이동이 끝난 후 업데이트를 설치하세요.",
-    "wslMoveUndoInstallHeld": "프로젝트를 WSL 호스트에서 다시 가져오는 중입니다. 완료된 후 업데이트를 설치하세요.",
     "failure": {
       "releaseNotReady": "이 기기에서는 아직 새 릴리스를 사용할 수 없습니다. 나중에 다시 확인하세요.",
       "updateServerUnreachable": "업데이트 서버에 연결할 수 없습니다. 몇 분 후 다시 시도하세요.",
@@ -22507,16 +22422,8 @@
     "controlledByHost": "{{host}}에서 제어 중"
   },
   "quitAndStopAllSessions": {
-    "title": "완전히 종료",
-    "message": "모든 터미널 세션을 중지하고 Orca를 종료하시겠습니까?",
-    "detail": "Orca가 모든 터미널 탭을 닫고 터미널에서 실행 중인 에이전트를 포함한 세션을 중지한 뒤 종료합니다. 일반 종료는 세션을 계속 실행해 두어 다음 실행 시 Orca가 다시 연결합니다. 원격 호스트의 터미널 세션은 원격에서 계속 실행될 수 있습니다. 저장되지 않은 터미널 작업은 손실되며, 닫힌 탭은 다음 실행 시 복원되지 않습니다. 이 작업은 되돌릴 수 없습니다.",
-    "confirm": "세션 중지 후 종료",
-    "cancel": "취소",
     "failed": "터미널 세션을 모두 중지하지 못해 Orca가 종료되지 않았습니다.",
-    "stopping": "터미널 세션을 중지한 뒤 종료하는 중…",
-    "ok": "확인",
-    "unavailableMessage": "Orca가 지금은 모든 터미널 세션을 중지할 수 없습니다.",
-    "unavailableDetail": "아무것도 중지하지 않았습니다. 터미널이 열린 뒤 다시 시도하세요. 더 새로운 버전의 Orca에서 열렸다고 표시된 터미널이 있으면 먼저 다시 여세요. 터미널이 이미 열려 있다면 Orca를 종료했다가 다시 연 다음 다시 시도하세요."
+    "stopping": "터미널 세션을 중지한 뒤 종료하는 중…"
   },
   "keybindings": {
     "title": {
@@ -22634,69 +22541,7 @@
       "3492a954c8": "터미널 창"
     }
   },
-  "gpuFallback": {
-    "recoveredLaunch": {
-      "keepSafeButton": "안전 그래픽 모드 유지",
-      "tryHardwareButton": "하드웨어 가속 시도",
-      "title": "안전 그래픽 모드가 활성화됨",
-      "message": "Orca가 안전 그래픽 모드로 복구되었습니다.",
-      "detail": "그래픽 충돌이 반복되어 안전 그래픽 모드가 활성화되었습니다. 안정성을 위해 유지하거나, 다시 시작하여 하드웨어 가속을 다시 시도하세요."
-    },
-    "restartPrompt": {
-      "restartButton": "안전 그래픽 모드로 다시 시작",
-      "keepRunningButton": "계속 실행",
-      "title": "Orca를 안전 그래픽 모드로 다시 시작할까요?",
-      "message": "Orca의 그래픽 프로세스가 반복적으로 충돌했습니다.",
-      "detail": "안전 그래픽 모드는 이 Orca 버전에서 하드웨어 가속과 WebGL을 비활성화합니다. 터미널과 3D 콘텐츠가 더 느리게 렌더링될 수 있습니다. 계속 실행을 선택하면 그래픽 설정이 변경되지 않습니다."
-    }
-  },
   "profileState": {
-    "startupRecovery": {
-      "quitButton": "종료",
-      "copyCommandButton": "복구 명령 복사",
-      "copyCommandDetail": "복구 명령을 복사한 다음 Orca가 닫힌 후 실행하세요.",
-      "quitDetail": "Orca를 종료하고 어떤 프로필 상태를 기준으로 할지 정한 후 다시 시도하세요.",
-      "title": "Orca 프로필 상태를 열 수 없음",
-      "message": "Orca가 이 프로필을 안전하게 열 수 없습니다."
-    },
-    "copyChoice": {
-      "lastSaved": "마지막 저장: {{time}}.",
-      "useSqliteButton": "SQLite 사용(권장)",
-      "useJsonButton": "JSON 사용",
-      "quitButton": "종료",
-      "title": "프로필 상태 선택",
-      "message": "이 프로필에 서로 일치하지 않는 저장본이 두 개 있습니다.",
-      "cause": "이 문제는 보통 이전 버전의 Orca에서 프로필을 연 후에 발생합니다.",
-      "sqliteOption": "SQLite: 이 버전의 Orca가 저장한 내용입니다. 이전 버전에서 변경한 내용은 삭제됩니다.",
-      "jsonOption": "JSON: 이전 버전에서 변경한 내용이 포함됩니다. 그 이후 이 버전이 저장한 변경 내용은 삭제됩니다.",
-      "archiveNote": "Orca는 전환하기 전에 두 사본을 모두 보관한 다음 다시 시작합니다."
-    },
-    "repairChoice": {
-      "sectionStartsEmpty": "{{section}}: 읽을 수 있는 백업이 없어 빈 상태로 시작합니다.",
-      "sectionKeptCurrent": "{{section}}: 현재 실행 기록이 유지됩니다",
-      "sectionRestored": "{{section}}: {{time}}에 저장된 백업에서 복원됩니다.",
-      "projectsForgotten": "Orca가 프로젝트와 해당 워크스페이스 세부정보를 잊습니다. 디스크의 파일은 변경되지 않습니다.",
-      "newerProjectsRemoved": "해당 백업 이후에 추가한 프로젝트는 워크스페이스 세부정보와 함께 Orca에서 제거됩니다. 디스크의 파일은 변경되지 않습니다.",
-      "repairButton": "복구 후 다시 시작",
-      "quitButton": "종료",
-      "title": "프로필 복구",
-      "message": "이 프로필에 저장된 상태의 일부가 손상되었습니다.",
-      "restUnchanged": "나머지는 모두 현재 상태로 유지됩니다.",
-      "damagedCopyKept": "Orca는 손상된 파일의 사본을 데이터 폴더에 보관한 다음 다시 시작합니다."
-    },
-    "recoveryNotApplied": {
-      "quitButton": "종료",
-      "title": "Orca가 이 프로필 복구를 완료하지 못했습니다",
-      "message": "Orca가 선택한 프로필 상태를 적용할 수 없습니다.",
-      "reopenDetail": "Orca를 다시 열어 다시 선택하세요."
-    },
-    "writeFailure": {
-      "title": "저장이 중지됨",
-      "message": "Orca가 이 프로필 저장을 중지했습니다.",
-      "indeterminateDetail": "Orca가 가장 최근 변경 내용이 저장되었는지 확인할 수 없습니다. Orca를 다시 시작할 때까지 새 변경 내용은 저장되지 않습니다.",
-      "safeDetail": "이 시점 이전에 저장된 변경 내용은 안전합니다. Orca를 다시 시작할 때까지 새 변경 내용은 저장되지 않습니다.",
-      "okButton": "확인"
-    },
     "section": {
       "projects": "프로젝트",
       "projectGroups": "프로젝트 그룹",
@@ -22738,24 +22583,6 @@
       "publicationMoveData": "폴더 권한을 확인하거나 Orca 데이터 디렉터리 전체를 APFS, NTFS, ext4 등 하드 링크를 지원하고 쓰기 가능한 로컬 파일 시스템으로 이동하기 전에 Orca와 orcad를 종료하세요.",
       "publicationKeepFiles": "원본 디렉터리와 모든 복구 파일을 보관하세요."
     }
-  },
-  "startupFailure": {
-    "title": "Orca를 시작할 수 없음",
-    "finishFailed": "Orca가 시작을 완료하지 못했습니다: {{detail}}"
-  },
-  "localBuild": {
-    "chooseTitle": "로컬 Orca 빌드 선택",
-    "chooseButton": "빌드 선택",
-    "manifestFilter": "Orca 업데이트 매니페스트",
-    "sameVersionError": "이 빌드는 실행 중인 앱과 버전이 같습니다. pn build:mac을 다시 실행하여 고유한 버전의 빌드를 만드세요.",
-    "noLiveTerminals": "다시 연결해야 하는 실행 중인 터미널이 없습니다.",
-    "liveTerminals_one": "실행 중인 터미널 {{count}}개가 다시 시작 후 다시 연결됩니다.",
-    "liveTerminals_other": "실행 중인 터미널 {{count}}개가 다시 시작 후 다시 연결됩니다.",
-    "confirmTitle": "로컬 Orca 빌드를 사용할까요?",
-    "schemaCompatibility": "워크스페이스 카드와 설정은 상태 스키마 {{schemaVersion}}과(와) 호환됩니다.",
-    "signatureRequirement": "빌드에는 Orca와 동일한 유효한 코드 서명이 있어야 하며, 그렇지 않으면 설치가 중지됩니다.",
-    "useButton": "로컬 빌드 사용",
-    "cancelButton": "취소"
   },
   "browserExtensions": {
     "permission": {
@@ -22847,36 +22674,6 @@
       "hostSaveFailed": "Orca가 호스트를 확인했지만 저장하지 못했습니다. 로컬 설정 저장소를 확인한 후 다시 시도하세요.",
       "repairSaveFailed": "Orca가 서버를 확인했지만 새 페어링을 저장하지 못했습니다. 로컬 설정 저장소를 확인한 후 다시 시도하세요.",
       "repairCloudWorkspace": "이 서버는 클라우드 워크스페이스에 속해 있으며 워크스페이스가 재개되면 다시 페어링됩니다."
-    }
-  },
-  "native": {
-    "about": {
-      "gpu": {
-        "unknownStatus": "상태를 사용할 수 없음",
-        "enabled": "활성",
-        "disabled": "비활성",
-        "unavailable": "사용할 수 없음",
-        "safeMode": "비활성화됨(안전 그래픽 모드)",
-        "software": "소프트웨어 렌더링",
-        "unknown": "알 수 없음({{status}})",
-        "summary": "GPU 가속: {{status}}"
-      }
-    },
-    "dialog": {
-      "importCookies": "쿠키 가져오기",
-      "spaceTitle": "Orca 스페이스 베타",
-      "dashboardTitle": "Orca 에이전트 대시보드",
-      "cookieFiles": "쿠키 파일",
-      "allFiles": "모든 파일",
-      "importPetBundle": ".codex-pet 번들 선택",
-      "pickPet": "펫 선택",
-      "petImage": "펫 이미지",
-      "importWarpTheme": "Warp 테마 가져오기",
-      "warpThemeYaml": "Warp 테마 YAML",
-      "importWarpFolder": "Warp 테마 폴더 가져오기",
-      "images": "이미지",
-      "repoIconImages": "저장소 아이콘 이미지",
-      "audio": "오디오"
     }
   },
   "taskProviders": {
@@ -23516,13 +23313,6 @@
       "recipeExitedWithoutCode": "레시피가 알 수 없는 코드로 종료되었습니다.",
       "destroyExitedWithoutCode": "삭제 작업이 알 수 없는 코드로 종료되었습니다."
     }
-  },
-  "installDirAcl": {
-    "cause": "Orca 설치 폴더의 Windows 권한 때문에 Orca 자체 샌드박스 프로세스가 함께 배포된 파일을 읽지 못하고 있습니다.",
-    "repaired": "Orca가 권한을 복구했습니다. 적용하려면 새로고침하세요.",
-    "repairing": "Orca가 권한을 복구하고 있습니다.",
-    "repairFailed": "Orca가 권한을 복구하지 못했습니다. 일반적으로 해당 폴더에 관리자 권한이 필요하다는 뜻입니다.",
-    "runCommands": "관리자 권한으로 연 명령 프롬프트에서 다음 명령을 실행한 후 Orca를 다시 실행하세요:"
   },
   "pet": {
     "importErrors": {

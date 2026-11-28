@@ -10,6 +10,7 @@ import {
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
 import { parseWebBotRoomMemberId } from '../../../../shared/web-bots/web-bot-room-address'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { LOCAL } from './room-types'
 
 export const WEB_BOT_ROOM_CLAIM_EVENT = 'orca:web-bot-room-claim'
@@ -89,6 +90,93 @@ function toCatalogEntries(snap: WebBotsSnapshot) {
   ]
 }
 
+async function processWebBotRoomTurn(turn: ClaimedTurn, inFlightRooms: Set<string>): Promise<void> {
+  try {
+    const parsed = parseWebBotRoomMemberId(turn.memberId)
+    if (!parsed) {
+      throw new Error(`无效的 Web Bot 成员地址: ${turn.memberId}`)
+    }
+    const reply = await askWebBotMember({
+      providerId: parsed.providerId,
+      uuid: parsed.uuid,
+      prompt: turn.prompt,
+      roomId: turn.roomId
+    })
+    await callRuntimeRpc(LOCAL, 'orchestration.roomPost', {
+      id: turn.roomId,
+      memberId: turn.memberId,
+      text: reply
+    })
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error)
+    await callRuntimeRpc(LOCAL, 'orchestration.roomWebBotTurnFail', {
+      id: turn.roomId,
+      memberId: turn.memberId,
+      error: msg
+    }).catch(() => {})
+  } finally {
+    inFlightRooms.delete(turn.turnId)
+    notifyRoomUpdated(turn.roomId)
+  }
+}
+
+async function processWebBotCliRequest(
+  req: CliBridgeWork['cliRequests'][number],
+  inFlightCli: Set<string>
+): Promise<void> {
+  try {
+    const reply = await askWebBotMember({
+      providerId: req.providerId,
+      uuid: req.uuid,
+      prompt: req.prompt,
+      newChat: req.newChat
+    })
+    await callRuntimeRpc(LOCAL, 'webBots.bridgeComplete', {
+      requestId: req.requestId,
+      reply
+    })
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error)
+    await callRuntimeRpc(LOCAL, 'webBots.bridgeFail', {
+      requestId: req.requestId,
+      error: msg
+    }).catch(() => {})
+  } finally {
+    inFlightCli.delete(req.requestId)
+  }
+}
+
+async function processLocalVerifyJob(
+  job: LocalVerifyJob,
+  inFlightVerify: Set<string>
+): Promise<void> {
+  try {
+    const res = await runLocalWorkflowCommand({
+      workdir: job.workdir,
+      command: job.command,
+      shell: job.shell,
+      timeoutSecs: job.timeoutSecs
+    })
+    await callRuntimeRpc(LOCAL, 'nodeRelay.localVerifyComplete', {
+      jobId: job.jobId,
+      passed: res.passed,
+      exitCode: res.exitCode,
+      output: res.output
+    })
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error)
+    await callRuntimeRpc(LOCAL, 'nodeRelay.localVerifyComplete', {
+      jobId: job.jobId,
+      passed: false,
+      exitCode: -1,
+      output: '',
+      error: msg
+    }).catch(() => {})
+  } finally {
+    inFlightVerify.delete(job.jobId)
+  }
+}
+
 export function WebBotRoomBridge(): null {
   useEffect(() => {
     if (!isTauriNativeHost()) {
@@ -113,87 +201,6 @@ export function WebBotRoomBridge(): null {
       }
     }
 
-    const processRoomTurn = async (turn: ClaimedTurn) => {
-      try {
-        const parsed = parseWebBotRoomMemberId(turn.memberId)
-        if (!parsed) {
-          throw new Error(`无效的 Web Bot 成员地址: ${turn.memberId}`)
-        }
-        const reply = await askWebBotMember({
-          providerId: parsed.providerId,
-          uuid: parsed.uuid,
-          prompt: turn.prompt,
-          roomId: turn.roomId
-        })
-        await callRuntimeRpc(LOCAL, 'orchestration.roomPost', {
-          id: turn.roomId,
-          memberId: turn.memberId,
-          text: reply
-        })
-      } catch (error) {
-        const msg = error instanceof Error ? error.message : String(error)
-        await callRuntimeRpc(LOCAL, 'orchestration.roomWebBotTurnFail', {
-          id: turn.roomId,
-          memberId: turn.memberId,
-          error: msg
-        }).catch(() => {})
-      } finally {
-        inFlightRooms.delete(turn.turnId)
-        notifyRoomUpdated(turn.roomId)
-      }
-    }
-
-    const processCliRequest = async (req: CliBridgeWork['cliRequests'][number]) => {
-      try {
-        const reply = await askWebBotMember({
-          providerId: req.providerId,
-          uuid: req.uuid,
-          prompt: req.prompt,
-          newChat: req.newChat
-        })
-        await callRuntimeRpc(LOCAL, 'webBots.bridgeComplete', {
-          requestId: req.requestId,
-          reply
-        })
-      } catch (error) {
-        const msg = error instanceof Error ? error.message : String(error)
-        await callRuntimeRpc(LOCAL, 'webBots.bridgeFail', {
-          requestId: req.requestId,
-          error: msg
-        }).catch(() => {})
-      } finally {
-        inFlightCli.delete(req.requestId)
-      }
-    }
-
-    const processVerifyJob = async (job: LocalVerifyJob) => {
-      try {
-        const res = await runLocalWorkflowCommand({
-          workdir: job.workdir,
-          command: job.command,
-          shell: job.shell,
-          timeoutSecs: job.timeoutSecs
-        })
-        await callRuntimeRpc(LOCAL, 'nodeRelay.localVerifyComplete', {
-          jobId: job.jobId,
-          passed: res.passed,
-          exitCode: res.exitCode,
-          output: res.output
-        })
-      } catch (error) {
-        const msg = error instanceof Error ? error.message : String(error)
-        await callRuntimeRpc(LOCAL, 'nodeRelay.localVerifyComplete', {
-          jobId: job.jobId,
-          passed: false,
-          exitCode: -1,
-          output: '',
-          error: msg
-        }).catch(() => {})
-      } finally {
-        inFlightVerify.delete(job.jobId)
-      }
-    }
-
     const poll = async () => {
       if (!alive) {
         return
@@ -212,21 +219,21 @@ export function WebBotRoomBridge(): null {
             continue
           }
           inFlightCli.add(req.requestId)
-          void processCliRequest(req)
+          void processWebBotCliRequest(req, inFlightCli)
         }
         for (const job of verifyRes.jobs ?? []) {
           if (inFlightVerify.has(job.jobId)) {
             continue
           }
           inFlightVerify.add(job.jobId)
-          void processVerifyJob(job)
+          void processLocalVerifyJob(job, inFlightVerify)
         }
         for (const turn of roomRes.turns ?? []) {
           if (inFlightRooms.has(turn.turnId)) {
             continue
           }
           inFlightRooms.add(turn.turnId)
-          void processRoomTurn(turn)
+          void processWebBotRoomTurn(turn, inFlightRooms)
         }
       } catch {
         // Runtime may still be booting; next poll retries cleanly.
@@ -242,15 +249,18 @@ export function WebBotRoomBridge(): null {
       void poll()
     }
     window.addEventListener(WEB_BOT_ROOM_CLAIM_EVENT, onTrigger)
-    const timer = window.setInterval(() => {
-      void poll()
-    }, 2000)
+    const stopPoll = installWindowVisibilityInterval({
+      run: () => {
+        void poll()
+      },
+      intervalMs: 2000
+    })
 
     return () => {
       alive = false
       unsubscribe()
       window.removeEventListener(WEB_BOT_ROOM_CLAIM_EVENT, onTrigger)
-      window.clearInterval(timer)
+      stopPoll()
     }
   }, [])
 

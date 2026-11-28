@@ -38,6 +38,7 @@ import {
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
 import { WebBotGroupMessageCard } from './WebBotGroupMessageCard'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   group: GroupChatRecord
@@ -123,17 +124,16 @@ export function WebBotsGroupChat({
     if (!text || sending) {
       return
     }
-    setSending(true)
     setComposer('')
-    try {
-      const snapshot = await sendWebBotGroupMessage(group.id, text)
-      onUpdated(snapshot)
-    } catch (err) {
-      setComposer(text)
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSending(false)
-    }
+    await runWithPendingState(setSending, async () => {
+      try {
+        const snapshot = await sendWebBotGroupMessage(group.id, text)
+        onUpdated(snapshot)
+      } catch (err) {
+        setComposer(text)
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   const handleStop = async () => {
@@ -147,15 +147,14 @@ export function WebBotsGroupChat({
   }
 
   const handleRunAcceptance = async () => {
-    setVerifyBusy(true)
-    try {
-      const snapshot = await runWebBotGroupAcceptance(group.id)
-      onUpdated(snapshot)
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setVerifyBusy(false)
-    }
+    await runWithPendingState(setVerifyBusy, async () => {
+      try {
+        const snapshot = await runWebBotGroupAcceptance(group.id)
+        onUpdated(snapshot)
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   const handleRejectForFix = async () => {
@@ -169,16 +168,15 @@ export function WebBotsGroupChat({
   }
 
   const handleNewTopic = async () => {
-    setTopicBusy(true)
-    try {
-      const snapshot = await newWebBotGroupTopic(group.id)
-      onUpdated(snapshot)
-      toast.success('已开启新话题并重置网页会话绑定')
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setTopicBusy(false)
-    }
+    await runWithPendingState(setTopicBusy, async () => {
+      try {
+        const snapshot = await newWebBotGroupTopic(group.id)
+        onUpdated(snapshot)
+        toast.success('已开启新话题并重置网页会话绑定')
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   const handleClear = async () => {

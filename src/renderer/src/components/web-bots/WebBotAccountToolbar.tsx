@@ -23,6 +23,7 @@ import {
   type ProviderInfo,
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   activeAccount: AccountRecord | null
@@ -66,16 +67,15 @@ export function WebBotAccountToolbar({
   }
 
   const handleSync = async () => {
-    setSyncing(true)
-    try {
-      const snap = await syncWebBotAccount(activeAccount.providerId, activeAccount.uuid)
-      onSnapshot(snap)
-      toast.success('已同步当前账号登录态与额度')
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSyncing(false)
-    }
+    await runWithPendingState(setSyncing, async () => {
+      try {
+        const snap = await syncWebBotAccount(activeAccount.providerId, activeAccount.uuid)
+        onSnapshot(snap)
+        toast.success('已同步当前账号登录态与额度')
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

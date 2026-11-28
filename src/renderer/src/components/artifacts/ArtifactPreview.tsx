@@ -38,6 +38,7 @@ function attachArtifactWebview({
   onLoadStopped: () => void
   onLoadFailed: (event: BrowserWebviewDidFailLoadEvent) => void
 }): () => void {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: document.createElement('webview') creates a BrowserWebviewElement host proxy.
   const webview = document.createElement('webview') as BrowserWebviewElement
   webview.setAttribute('partition', partition)
   webview.setAttribute('webpreferences', ORCA_BROWSER_GUEST_WEB_PREFERENCES_ATTRIBUTE)

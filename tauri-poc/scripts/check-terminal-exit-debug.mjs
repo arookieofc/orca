@@ -1,6 +1,5 @@
 import { mkdir, mkdtemp } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { assertReadyHidden, connectDevelopmentRenderer } from './hidden-renderer-connection.mjs'
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)))
@@ -47,7 +46,7 @@ try {
   const exitPromise = waitExit(id)
   await page.evaluate((pid) => window.api.pty.writeAccepted(pid, 'exit 42\r', 'driving'), id)
   const exit = await exitPromise
-  console.log('RAW-EXIT-EVENT ' + JSON.stringify(exit))
+  console.log(`RAW-EXIT-EVENT ${JSON.stringify(exit)}`)
 } finally {
   await Promise.all([...connections].map((browser) => browser.close().catch(() => {})))
 }

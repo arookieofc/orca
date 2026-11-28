@@ -23,6 +23,7 @@ import {
   pollRemoteRelayChains
 } from './relay-chain-transitions'
 import { enqueueLocalVerifyJob, type LocalVerifyOutcome } from './relay-local-verify-queue'
+import { RelayRemotePoller } from './relay-remote-poller'
 import { dispatchRelayStageExecution } from './relay-stage-executor'
 import { normalizeBrokerConfig, RelayStateStore } from './relay-state-store'
 
@@ -47,7 +48,8 @@ export class NodeRelayOrchestrator {
   private readonly askWebBot: NonNullable<RelayOrchestratorDeps['askWebBot']>
   private readonly runLocalVerify: NonNullable<RelayOrchestratorDeps['runLocalVerify']>
   private readonly now: () => number
-  private pollTimer: ReturnType<typeof setInterval> | null = null
+  private readonly poller: RelayRemotePoller
+  private readyPromise: Promise<void> | null = null
   private ticking = false
 
   constructor(deps: RelayOrchestratorDeps) {
@@ -57,13 +59,25 @@ export class NodeRelayOrchestrator {
     this.askWebBot = deps.askWebBot ?? ((input) => enqueueWebBotCliAsk(input).then((r) => r.reply))
     this.runLocalVerify = deps.runLocalVerify ?? enqueueLocalVerifyJob
     this.now = deps.now ?? (() => Date.now())
-    if (this.store.state.config.mode === 'http-mq' && this.store.state.config.baseUrl) {
-      this.httpBroker = new HttpMqRelayBroker(
-        this.store.state.config.baseUrl,
-        this.store.state.config.token
-      )
-    }
-    this.ensurePollerIfActive()
+    this.poller = new RelayRemotePoller(
+      () => this.store.state.config.pollIntervalMs,
+      () => this.store.state.chains,
+      () => this.tick()
+    )
+  }
+
+  private ensureReady(): Promise<void> {
+    this.readyPromise ??= (async () => {
+      await this.store.ensureLoaded()
+      this.refreshHttpBroker()
+      this.poller.sync()
+    })()
+    return this.readyPromise
+  }
+
+  private refreshHttpBroker(): void {
+    const { mode, baseUrl, token } = this.store.state.config
+    this.httpBroker = mode === 'http-mq' && baseUrl ? new HttpMqRelayBroker(baseUrl, token) : null
   }
 
   getBroker(): RelayBrokerClient {
@@ -75,45 +89,34 @@ export class NodeRelayOrchestrator {
       : this.localMockBroker
   }
 
-  private ensurePollerIfActive(): void {
-    const active = this.store.state.chains.some((c) => {
-      const last = c.history.at(-1)
-      return c.status === 'running' && last?.status === 'running' && last.executor === 'remote-mq'
-    })
-    if (!active) {
-      if (this.pollTimer) {
-        clearInterval(this.pollTimer)
-        this.pollTimer = null
-      }
-      return
-    }
-    if (!this.pollTimer) {
-      this.pollTimer = setInterval(() => void this.tick(), this.store.state.config.pollIntervalMs)
-    }
+  async getActiveBroker(): Promise<RelayBrokerClient> {
+    await this.ensureReady()
+    return this.getBroker()
   }
 
-  updateConfig(config: RelayBrokerConfig): RelayBrokerConfig {
+  private async saveAndSync(): Promise<void> {
+    await this.store.save()
+    this.poller.sync()
+  }
+
+  async updateConfig(config: RelayBrokerConfig): Promise<RelayBrokerConfig> {
+    await this.ensureReady()
     this.store.state.config = normalizeBrokerConfig(config)
-    this.httpBroker =
-      this.store.state.config.mode === 'http-mq' && this.store.state.config.baseUrl
-        ? new HttpMqRelayBroker(this.store.state.config.baseUrl, this.store.state.config.token)
-        : null
-    this.store.save()
-    if (this.pollTimer) {
-      clearInterval(this.pollTimer)
-      this.pollTimer = null
-    }
-    this.ensurePollerIfActive()
+    this.refreshHttpBroker()
+    await this.store.save()
+    this.poller.reset()
     return this.store.state.config
   }
 
-  saveTemplate(
+  async saveTemplate(
     input: Omit<RelayTemplate, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }
-  ): RelayTemplate {
+  ): Promise<RelayTemplate> {
+    await this.ensureReady()
     return this.store.upsertTemplate(input, this.now())
   }
 
-  deleteTemplate(id: string): boolean {
+  async deleteTemplate(id: string): Promise<boolean> {
+    await this.ensureReady()
     return this.store.deleteTemplate(id)
   }
 
@@ -125,13 +128,14 @@ export class NodeRelayOrchestrator {
     maxHops?: number | null
     stages?: RelayStageDefinition[] | null
   }): Promise<RelayChainRun> {
+    await this.ensureReady()
     const chain = buildRelayChainRun({
       ...input,
       templates: this.store.state.templates,
       ts: this.now()
     })
     this.store.state.chains.unshift(chain)
-    this.store.save()
+    await this.store.save()
     await this.dispatchCurrentStage(chain, null)
     return this.getChain(chain.id)!
   }
@@ -150,8 +154,7 @@ export class NodeRelayOrchestrator {
     if (!stage) {
       chain.status = 'done'
       chain.updatedAt = ts
-      this.store.save()
-      this.ensurePollerIfActive()
+      await this.saveAndSync()
       return
     }
     chain.hopCount += 1
@@ -159,15 +162,14 @@ export class NodeRelayOrchestrator {
       chain.status = 'paused_human'
       chain.error = `已达到最大接力跳数上限（${chain.maxHops} 跳），暂停等待人工介入。`
       chain.updatedAt = ts
-      this.store.save()
-      this.ensurePollerIfActive()
+      await this.saveAndSync()
       return
     }
     const hop = createRunningHop(chain, stage, ts)
     chain.history.push(hop)
     chain.error = null
     chain.updatedAt = ts
-    this.store.save()
+    await this.store.save()
     await dispatchRelayStageExecution({
       chain,
       hop,
@@ -178,10 +180,7 @@ export class NodeRelayOrchestrator {
       runLocalVerify: this.runLocalVerify,
       onComplete: (c, h, s, o, a) => this.completeHop(c, h, s, o, a),
       onFail: (c, h, st, r) => this.failHop(c, h, st, r),
-      onSave: () => {
-        this.store.save()
-        this.ensurePollerIfActive()
-      }
+      onSave: () => void this.saveAndSync()
     })
   }
 
@@ -196,11 +195,11 @@ export class NodeRelayOrchestrator {
       return
     }
     const finished = applyHopCompletion(chain, hop, summary, output, artifacts, this.now())
-    this.store.save()
     if (finished) {
-      this.ensurePollerIfActive()
+      await this.saveAndSync()
       return
     }
+    await this.store.save()
     await this.dispatchCurrentStage(chain, null)
   }
 
@@ -214,15 +213,16 @@ export class NodeRelayOrchestrator {
       return
     }
     const retry = applyHopFailure(chain, hop, stage, reason, this.now())
-    this.store.save()
     if (retry) {
+      await this.store.save()
       await this.dispatchCurrentStage(chain, reason)
       return
     }
-    this.ensurePollerIfActive()
+    await this.saveAndSync()
   }
 
   async tick(): Promise<void> {
+    await this.ensureReady()
     if (this.ticking) {
       return
     }
@@ -234,23 +234,24 @@ export class NodeRelayOrchestrator {
         now: this.now,
         onComplete: (c, h, s, o, a) => this.completeHop(c, h, s, o, a),
         onFail: (c, h, st, r) => this.failHop(c, h, st, r),
-        onSave: () => this.store.save()
+        onSave: () => void this.store.save()
       })
-      this.ensurePollerIfActive()
+      this.poller.sync()
     } finally {
       this.ticking = false
     }
   }
 
   async cancelChain(chainId: string): Promise<RelayChainRun> {
+    await this.ensureReady()
     const chain = this.requireChain(chainId)
     await cancelRelayChainRun(chain, this.getBroker(), this.now())
-    this.store.save()
-    this.ensurePollerIfActive()
+    await this.saveAndSync()
     return structuredClone(chain)
   }
 
   async retryCurrentStage(chainId: string): Promise<RelayChainRun> {
+    await this.ensureReady()
     const chain = this.requireChain(chainId)
     if (chain.hopCount >= chain.maxHops) {
       chain.maxHops += 2
@@ -267,23 +268,24 @@ export class NodeRelayOrchestrator {
     output?: string
     nextStageIndex?: number
   }): Promise<RelayChainRun> {
+    await this.ensureReady()
     const chain = this.requireChain(input.chainId)
     const finished = applyManualRelayHandoff(chain, input, this.now())
-    this.store.save()
+    await this.store.save()
     if (!finished) {
       await this.dispatchCurrentStage(chain, null)
     }
     return structuredClone(chain)
   }
 
-  deleteChain(chainId: string): boolean {
+  async deleteChain(chainId: string): Promise<boolean> {
+    await this.ensureReady()
     const idx = this.store.state.chains.findIndex((c) => c.id === chainId)
     if (idx === -1) {
       return false
     }
     this.store.state.chains.splice(idx, 1)
-    this.store.save()
-    this.ensurePollerIfActive()
+    await this.saveAndSync()
     return true
   }
 

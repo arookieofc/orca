@@ -516,5 +516,2469 @@
     "text": "model",
     "dynamic": false,
     "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "返回",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "分布式接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-attribute:title",
+    "text": "Broker 设置",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-attribute:title",
+    "text": "刷新",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-expression",
+    "text": "外部 HTTP MQ",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-expression",
+    "text": "本地模拟 Broker",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "个节点",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-attribute:title",
+    "text": "· topics:",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "接力模板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "新建",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "个环节",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "接力记录",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "发起",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "定制化分布式多节点接力编排",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "自由串联远端云电脑/VPS（arookieofcMQ）、本机 Web Bots 与本机可信验收，每个节点只需交付分配给它的单步任务。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "发起第一条接力链",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "接力 Broker 配置已保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "接力 Broker 连接设置",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "本地开发可直接用模拟 Broker；当外部 arookieofcMQ 就绪后切换为 HTTP MQ（协议见 docs/distributed-nodes/mq-http-contract.md）。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Broker 模式",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "本地模拟 Broker（零外部依赖）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "外部 HTTP MQ（arookieofcMQ / Tailnet）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "HTTP MQ Base URL",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "http://100.x.y.z:8080",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Bearer Token（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "mq-producer-secret",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "轮询间隔（ms）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "跳数",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "中止",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "重试当前棒",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "棒 ·",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "进度：",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "复制交付内容",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "user-visible-call",
+    "text": "已复制交付内容",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "人工接管交棒",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "交棒下一环节：",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "直接完成并结束接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "重做当前环节：",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "打回至第",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "环节：",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "本阶段总结 / 人工结论（必填）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "详细补充说明或交付正文（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "提交并完成接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "提交并推给目标环节",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "请填写本次接力的总体目标",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已发起接力：",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "发起自定义接力任务",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "选择接力模板后，控制面将按步骤自动为各节点派发单步任务并传递上下文摘要。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "选择接力模板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "任务名称（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "自定义接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "总体目标",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "清晰说明最终要交付什么成果...",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "全局验收标准 / 命令（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 pnpm test --run 或需覆盖的边界场景",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "立即发起",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "请填写模板名称、至少一个环节以及各环节的指令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "接力模板已保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "编辑模板 ·",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "新建自定义接力模板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "自由编排每个环节由谁执行（远端 MQ 节点 / 本机 Web Bot / 本机可信命令验收），每个节点只关心自己的单步交付。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "模板名称",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "最大跳数 (1–20)",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "适用场景说明（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "模板适用场景说明（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "接力环节（按顺序接棒）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "添加环节",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "环节名",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "远端 MQ 节点",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "本机 Web Bot",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "本机可信验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "工作目录（默认 .）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "验收命令（如 pnpm test）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "目标（@muse / 账号别名）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "Topic（code / research / verify）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "定向节点（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "分配给该环节节点的清晰单步任务指令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "失败时打回上一步",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "失败时当前步重试",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "失败时暂停等人工介入",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "失败时直接终止接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "打回到前一环节",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "打回至：",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "保存模板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已打回并在房间发起修复回合",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已回贴验收结果到房间",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "运行本机可信验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "在当前可信本机执行测试/检查命令，并可一键回贴结果或 @ 指定成员打回修复。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "工作目录",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 D:\\code\\orca",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "验收命令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "pnpm test / cargo check",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Shell",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "默认",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "PowerShell",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Bash",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "CMD",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "执行验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "通过 (exit 0)",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "失败 (exit",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "(无控制台输出)",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "指定打回/通知成员（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "按房间默认路由（管理员/全员）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "关闭",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "回贴结果",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "打回修复",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomChatHeader.tsx",
+    "kind": "jsx-text",
+    "text": "停止本轮",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomChatHeader.tsx",
+    "kind": "jsx-text",
+    "text": "运行本机验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomsPage.tsx",
+    "kind": "user-visible-call",
+    "text": "已中止本轮进行中的协作",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomsPage.tsx",
+    "kind": "user-visible-call",
+    "text": "中止失败:",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomWebBotPickerSection.tsx",
+    "kind": "jsx-text",
+    "text": "Web Bots / 外部 Agent",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomWebBotPickerSection.tsx",
+    "kind": "jsx-text",
+    "text": "没有可加入的 Web Bot 账号，请先在左侧 Web Bots 中添加账号。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomWebBotPickerSection.tsx",
+    "kind": "jsx-text",
+    "text": "加入",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomWebBotPickerSection.tsx",
+    "kind": "jsx-text",
+    "text": "管理员",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/sidebar/chrome/SidebarNav.tsx",
+    "kind": "jsx-text",
+    "text": "分布式接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "账号设置已更新",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已创建隔离账号",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "编辑账号 ·",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "新增",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "账号",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-text",
+    "text": "每个账号使用独立的持久化浏览器数据目录与独立代理配置。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-text",
+    "text": "账号别名",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "输入别名",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "留空将自动编号，如 Muse #1",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-text",
+    "text": "独立代理（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "http://127.0.0.1:7890 或 socks5://127.0.0.1:1080",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-text",
+    "text": "测试连接",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-text",
+    "text": "时区备注（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 Asia/Shanghai",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-text",
+    "text": "关联 SSH 纯算力节点（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 bot1@100.64.0.21（可在 Orca 添加为 ssh:* 节点）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-text",
+    "text": "初始 Cookie（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "支持粘贴 JSON 数组、Netscape cookies.txt 或 HTTP Cookie: 请求头",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "创建",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-expression",
+    "text": "Web Bots",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "user-visible-call",
+    "text": "已同步当前账号登录态与额度",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "后退",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "前进",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "主页",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-text",
+    "text": "已用",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "user-visible-call",
+    "text": "已复制",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "user-visible-call",
+    "text": "（可在 Orca 主界面添加为 ssh:* 纯算力主机）",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-text",
+    "text": "SSH 算力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-text",
+    "text": "加入 Bots 群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-text",
+    "text": "同步状态",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-text",
+    "text": "Cookie",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-text",
+    "text": "刷新",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-text",
+    "text": "退出清空",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotAccountToolbar.tsx",
+    "kind": "jsx-text",
+    "text": "设置",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "Cookie 已导入并刷新页面",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已导出当前账号 Cookie 并复制到剪贴板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Cookie 管理 ·",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "jsx-text",
+    "text": "支持 JSON 数组、Netscape cookies.txt 或 HTTP Cookie: 请求头。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Cookie 内容",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "jsx-text",
+    "text": "读取并复制当前 Cookie",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "[{\"name\":\"...\",\"value\":\"...\",\"domain\":\"...\"}] 或 Cookie: a=1; b=2",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotCookieDialog.tsx",
+    "kind": "jsx-text",
+    "text": "导入并应用",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "外部 Agent 已更新",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已添加外部 Agent",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "编辑外部 Agent",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "添加外部 API / CLI Agent",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "可加入多账号群聊，与网页版 Bot 混合协作。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "类型",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "OpenAI 兼容 API",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "本地 CLI 工具",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "显示名称",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 DeepSeek",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 Claude Code",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Base URL",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "https://api.deepseek.com/v1",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "模型名",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "deepseek-chat",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "API Key（可选，本机服务可留空）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "sk-...",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "可执行命令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "claude / codex",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "参数（用",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "{prompt}",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "占位或留空走 stdin）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "-p {prompt}",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "工作目录（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "D:\\code\\project",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotExternalAgentDialog.tsx",
+    "kind": "jsx-text",
+    "text": "保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "本机可信验收（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "在当前本机环境运行测试并回贴结果",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "工作目录",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 D:\\code\\project",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "验收命令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 pnpm test",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "Shell",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "默认",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "PowerShell",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "Bash",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "CMD",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "超时秒数",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "自动打回上限 (1–5)",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupAcceptanceFields.tsx",
+    "kind": "jsx-text",
+    "text": "成员回复完成后自动运行验收（失败时自动打回并复验）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "群聊配置已更新",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "群聊已创建",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "编辑群聊 ·",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "新建多账号群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "混合编排网页 Bot 与外部 API/CLI Agent，支持并行讨论、评审流和 A2A 接力。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "群聊名称",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 架构评审组",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "协作模式",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "并行讨论",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "顺序评审流",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "A2A @接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "最大接力跳数（1–6）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "选择成员与角色设定",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "暂无可用账号或外部 Agent，请先添加成员。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "角色设定（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "共享上下文（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "每次群聊都会附带这段背景说明",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "共享技能（Skills）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "添加技能",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "技能名称",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "技能提示词内容",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "创建",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupMessageCard.tsx",
+    "kind": "object-property:error",
+    "text": "失败",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupMessageCard.tsx",
+    "kind": "jsx-text",
+    "text": "打回重做",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupMessageCard.tsx",
+    "kind": "jsx-text",
+    "text": "沉淀结论",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupMessageCard.tsx",
+    "kind": "jsx-text",
+    "text": "重试",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotGroupMessageCard.tsx",
+    "kind": "jsx-text",
+    "text": "等待节点响应…",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已将「",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "」加入群聊「",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "jsx-text",
+    "text": "加入 Orca Bots 群聊 ·",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "jsx-text",
+    "text": "加入后可在 Orca 左侧「Bots」群聊中直接 @ 该账号，与 Codex、Claude 等原生 Bot 协同对话。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "jsx-text",
+    "text": "正在读取 Orca 群聊列表…",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "jsx-text",
+    "text": "暂无 Orca 群聊，请先前往「Bots」页面创建一个群聊。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "已加入",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "加入该群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "jsx-text",
+    "text": "关闭",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotJoinRoomDialog.tsx",
+    "kind": "jsx-text",
+    "text": "前往 Orca Bots",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已添加自定义 Web Bot 站点",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-text",
+    "text": "添加自定义 Web Bot 站点",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-text",
+    "text": "支持接入任意网页版 Bot（如 Cue、Dots 或自建站点）。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-text",
+    "text": "站点名称",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 Cue",
+    "dynamic": false,
+    "count": 2
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-text",
+    "text": "简称（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-text",
+    "text": "入口 URL",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "https://example.com/",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-text",
+    "text": "附加允许域名（可选，逗号或空格分隔）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "auth.example.com",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotProviderDialog.tsx",
+    "kind": "jsx-text",
+    "text": "添加站点",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSettingsDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "Web Bots 设置已保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSettingsDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Web Bots 运行设置",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSettingsDialog.tsx",
+    "kind": "jsx-text",
+    "text": "控制同代理账号保活隔离与后台巡检间隔。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSettingsDialog.tsx",
+    "kind": "jsx-text",
+    "text": "同代理仅保活当前账号",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSettingsDialog.tsx",
+    "kind": "jsx-text",
+    "text": "未配独立代理或共享同一代理的同平台账号切换时，自动释放旧窗口以防限流。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSettingsDialog.tsx",
+    "kind": "jsx-text",
+    "text": "后台保活 / 巡检间隔（分钟，0–120，0 为仅手动）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSettingsDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSettingsDialog.tsx",
+    "kind": "jsx-text",
+    "text": "保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "user-visible-call",
+    "text": "已中止当前群聊进行中的请求",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "user-visible-call",
+    "text": "已附带验收输出打回重做",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "user-visible-call",
+    "text": "已开启新话题并重置网页会话绑定",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "user-visible-call",
+    "text": "已切换为「",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "user-visible-call",
+    "text": "已沉淀到群聊共享上下文",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "user-visible-call",
+    "text": "已复制群聊 Markdown 记录到剪贴板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "并行讨论",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "评审流",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "A2A 接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "位成员",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "停止",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "运行验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "导出 MD",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "新话题",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "清空消息",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "编辑群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "在群聊中协同多个 Web Bot 与外部 Agent",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "输入内容即可同时派发给所有成员；使用 @成员名、@渠道名（如 @muse）或 @all 可精准路由。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "发送消息给群成员（支持 @成员名 / @muse / @all，Enter 发送，Shift+Enter 换行）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsGroupChat.tsx",
+    "kind": "jsx-text",
+    "text": "发送",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "站点适配器配置已保存并热生效",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已恢复内置站点适配器",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "jsx-text",
+    "text": "站点选择器适配器（热覆盖）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "jsx-text",
+    "text": "控制网页 Bot 的输入框、发送按钮、停止状态和回复 DOM 选择器。目标站点改版时可在此直接覆盖。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "jsx-text",
+    "text": "覆盖文件：",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "jsx-text",
+    "text": "适配器 JSON 数组",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "jsx-text",
+    "text": "恢复内置默认",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSiteAdaptersDialog.tsx",
+    "kind": "jsx-text",
+    "text": "校验并保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsPage.tsx",
+    "kind": "jsx-text",
+    "text": "Web Bots 仅在 Tauri 桌面端可用",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsPage.tsx",
+    "kind": "jsx-text",
+    "text": "请使用 Orca Tauri 桌面端运行以启用原生 WebView 多账号容器隔离与群聊编排。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsPage.tsx",
+    "kind": "jsx-text",
+    "text": "当前站点暂无选中账号，添加一个独立隔离容器开始使用",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsPage.tsx",
+    "kind": "jsx-text",
+    "text": "新增",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsPage.tsx",
+    "kind": "jsx-text",
+    "text": "账号",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsPage.tsx",
+    "kind": "jsx-text",
+    "text": "尚未创建多账号协作群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsPage.tsx",
+    "kind": "jsx-text",
+    "text": "新建群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "返回",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "Web Bots",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "账号",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "站点渠道",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "添加自定义站点",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "删除",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "外部 API / CLI Agent",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "新增外部 Agent",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-expression",
+    "text": "API",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-expression",
+    "text": "CLI",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "多账号群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "新建群聊",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "备份",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "适配器",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebar.tsx",
+    "kind": "jsx-text",
+    "text": "设置",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "user-visible-call",
+    "text": "已完成保活账号状态与额度同步",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-expression",
+    "text": "账号",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-expression",
+    "text": "账号",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "全部同步",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "新增账号",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-text",
+    "text": "暂无账号，点击右上角 + 新增",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-text",
+    "text": "保活",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "上移",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "下移",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "管理 Cookie",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "编辑账号",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "删除账号",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已导出",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "个账号（含",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "个 Cookie 会话）",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "导入完成：新增",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "/ 更新",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "账号，恢复",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "份 Cookie，合并",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "个群聊",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "加密备份与 .maam 增量同步",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "使用 AES-256-GCM（PBKDF2-SHA256）加密导出账号、代理、群聊与 Cookie；导入采用只增不删的增量合并。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "导出加密备份",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "导入 .maam 备份",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "加密口令（至少 4 个字符）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "用于解密恢复的口令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "包含 Cookie 登录态",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "从当前保活或已加载的 WebView 导出登录凭证，跨机恢复免重新扫码。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "复制密文",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "导出 .maam 文件",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "选择 .maam 文件或粘贴密文",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "{\"magic\":\"MAAM_SYNC\",\"version\":1,...}",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "解密口令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "输入导出时设置的口令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotSyncDialog.tsx",
+    "kind": "jsx-text",
+    "text": "解密并增量合并",
+    "dynamic": false,
+    "count": 1
   }
 ]

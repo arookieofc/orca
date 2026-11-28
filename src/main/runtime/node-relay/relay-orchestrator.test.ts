@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { LocalMockRelayBroker } from './local-mock-relay-broker'
 import { NodeRelayOrchestrator } from './relay-orchestrator'
 
@@ -28,40 +28,47 @@ describe('relay-orchestrator', () => {
     })
 
     // Stage 1 (local-web-bot) resolves async promise -> Stage 2 (remote-mq) published.
-    await new Promise((r) => setTimeout(r, 20))
-    const pulled1 = await broker.pullTask({ nodeId: 'vps-code', topics: ['code'] })
-    expect(pulled1).not.toBeNull()
-    expect((pulled1?.payload.handoff_from_previous as { summary?: string })?.summary).toContain(
-      '设计方案'
-    )
+    const pulled1 = await vi.waitFor(async () => {
+      const pulled = await broker.pullTask({ nodeId: 'vps-code', topics: ['code'] })
+      expect(pulled).not.toBeNull()
+      return pulled!
+    })
+    const handoff = pulled1.payload.handoff_from_previous
+    expect(
+      handoff && typeof handoff === 'object' && 'summary' in handoff ? String(handoff.summary) : ''
+    ).toContain('设计方案')
     await broker.ackTask({
-      taskId: pulled1!.id,
+      taskId: pulled1.id,
       nodeId: 'vps-code',
-      attempt: pulled1!.attempts,
+      attempt: pulled1.attempts,
       summary: '初版代码已提交',
       output: 'changed export.ts'
     })
 
     // Tick picks up done Stage 2 -> dispatches Stage 3 (local-verify), fails first -> rejects to Stage 2.
     await orch.tick()
-    await new Promise((r) => setTimeout(r, 20))
-    const pulled2 = await broker.pullTask({ nodeId: 'vps-code', topics: ['code'] })
-    expect(pulled2).not.toBeNull()
-    expect(String(pulled2?.payload.rejection_reason)).toContain('FAIL export.test.ts')
+    const pulled2 = await vi.waitFor(async () => {
+      const pulled = await broker.pullTask({ nodeId: 'vps-code', topics: ['code'] })
+      expect(pulled).not.toBeNull()
+      return pulled!
+    })
+    expect(String(pulled2.payload.rejection_reason)).toContain('FAIL export.test.ts')
     await broker.ackTask({
-      taskId: pulled2!.id,
+      taskId: pulled2.id,
       nodeId: 'vps-code',
-      attempt: pulled2!.attempts,
+      attempt: pulled2.attempts,
       summary: '已修复测试边界',
       output: 'fixed export.ts'
     })
 
     // Second verify passes -> chain done.
     await orch.tick()
-    await new Promise((r) => setTimeout(r, 20))
-    const done = orch.getChain(chain.id)
-    expect(done?.status).toBe('done')
-    expect(done?.hopCount).toBe(5)
+    const done = await vi.waitFor(() => {
+      const current = orch.getChain(chain.id)
+      expect(current?.status).toBe('done')
+      return current!
+    })
+    expect(done.hopCount).toBe(5)
   })
 
   it('pauses the chain when maxHops budget is exceeded', async () => {
@@ -89,10 +96,12 @@ describe('relay-orchestrator', () => {
       ]
     })
 
-    await new Promise((r) => setTimeout(r, 20))
-    const updated = orch.getChain(chain.id)
-    expect(updated?.status).toBe('paused_human')
-    expect(updated?.error).toContain('上限')
+    const updated = await vi.waitFor(() => {
+      const current = orch.getChain(chain.id)
+      expect(current?.status).toBe('paused_human')
+      return current!
+    })
+    expect(updated.error).toContain('上限')
   })
 
   it('retains lastWorker on rejected remote-mq hops', async () => {

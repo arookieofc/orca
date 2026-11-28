@@ -45,7 +45,7 @@ describe('web-bot-bridge-store', () => {
         kind: 'web',
         authState: 'authenticated',
         quotaPercent: 10,
-        cooldownUntilMs: Date.now() + 60_000
+        cooldownUntilMs: 9_999_999_999_999
       }
     ])
 

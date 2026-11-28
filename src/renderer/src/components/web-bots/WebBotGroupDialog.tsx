@@ -35,6 +35,7 @@ import {
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
 import { WebBotGroupAcceptanceFields } from './WebBotGroupAcceptanceFields'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -166,39 +167,38 @@ export function WebBotGroupDialog({
       }
     }
 
-    setSaving(true)
     setError(null)
-    try {
-      const snapshot = editingGroup
-        ? await updateWebBotGroup({
-            groupId: editingGroup.id,
-            name: name.trim(),
-            members,
-            workflowMode,
-            maxRelayHops: hops,
-            sharedContext: sharedContext.trim() || null,
-            sharedSkills: skills.filter((s) => s.name.trim() && s.content.trim()),
-            memberRoles,
-            acceptance
-          })
-        : await createWebBotGroup({
-            name: name.trim(),
-            members,
-            workflowMode,
-            maxRelayHops: hops,
-            sharedContext: sharedContext.trim() || null,
-            sharedSkills: skills.filter((s) => s.name.trim() && s.content.trim()),
-            memberRoles,
-            acceptance
-          })
-      onUpdated(snapshot)
-      onOpenChange(false)
-      toast.success(editingGroup ? '群聊配置已更新' : '群聊已创建')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSaving(false)
-    }
+    await runWithPendingState(setSaving, async () => {
+      try {
+        const snapshot = editingGroup
+          ? await updateWebBotGroup({
+              groupId: editingGroup.id,
+              name: name.trim(),
+              members,
+              workflowMode,
+              maxRelayHops: hops,
+              sharedContext: sharedContext.trim() || null,
+              sharedSkills: skills.filter((s) => s.name.trim() && s.content.trim()),
+              memberRoles,
+              acceptance
+            })
+          : await createWebBotGroup({
+              name: name.trim(),
+              members,
+              workflowMode,
+              maxRelayHops: hops,
+              sharedContext: sharedContext.trim() || null,
+              sharedSkills: skills.filter((s) => s.name.trim() && s.content.trim()),
+              memberRoles,
+              acceptance
+            })
+        onUpdated(snapshot)
+        onOpenChange(false)
+        toast.success(editingGroup ? '群聊配置已更新' : '群聊已创建')
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

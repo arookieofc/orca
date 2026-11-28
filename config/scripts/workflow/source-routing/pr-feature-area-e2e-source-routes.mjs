@@ -46,7 +46,6 @@ export const PR_FEATURE_AREA_E2E_SOURCE_ROUTES = [
       `${COMPONENTS}task-page/linear/`,
       'src/renderer/src/store/slices/linear/',
       'src/main/linear/',
-      'src/main/ipc/linear/',
       'src/shared/linear/'
     ]
   ),

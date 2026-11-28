@@ -45,9 +45,6 @@ export function wslOrcadQualification(changed, modified, event = {}) {
     ) {
       return full('Unknown path')
     }
-    if (file === 'src/main/wsl/orcad/wsl-orcad-real-distro-lane.test.ts') {
-      return full(`Distro contract changed: ${file}`)
-    }
     if (
       /\.test\.tsx?$/.test(file) ||
       file.startsWith('docs/') ||

@@ -15,7 +15,6 @@ const namedContracts = [
   'src/renderer/src/components/agent/launch-menu/use-new-tab-agent-menu-host-preferences.test.tsx',
   'src/renderer/src/components/native-chat/subagents/use-structured-native-chat-subagents.performance.test.tsx',
   'src/main/codex-usage/codex-rollout-file-lifetime.test.ts',
-  'src/main/codex-usage/scanner-incremental-append.test.ts',
   'src/main/usage/source-input/jsonl/jsonl-file-reader.test.ts',
   'config/scripts/static-analysis/oxlint-contracts/app-store-performance-plugin.test.mjs',
   'config/scripts/static-analysis/oxlint-contracts/quadratic-buffer-concat-plugin.test.mjs'

@@ -4,7 +4,8 @@ param(
  [Parameter(Mandatory=$true)][hashtable]$Context,
  [Parameter(Mandatory=$true)][ValidateSet('win32-arm64','win32-x64')][string]$Target,
  [Parameter(Mandatory=$true)][string]$ReceiptRoot,
- [ValidateSet('orcad-cmd','orcad-powershell')][string[]]$Cells=@('orcad-cmd','orcad-powershell')
+ [ValidateSet('orcad-cmd','orcad-powershell')][string[]]$Cells=@('orcad-cmd','orcad-powershell'),
+ [string]$Lane=''
 )
 $ErrorActionPreference='Stop'
 if($env:GITHUB_ACTIONS -ne 'true' -or $env:ORCA_ISOLATED_SSH_CI -ne '1'){throw 'Disposable CI only'}
@@ -74,10 +75,14 @@ try {
     Write-Host "Windows host cell $cell ($Target, DefaultShell $shell, account $($account.name))"
 
     if(-not $cell.StartsWith('orcad-')){throw "Unknown Windows host cell $cell"}
-    $lane='src/main/managed-server/host-state/orcad-windows-host-lane.test.ts'
-    & node node_modules/vitest/vitest.mjs run --config config/vitest.config.ts $lane --reporter=verbose 2>&1 | Tee-Object -FilePath (Join-Path $ReceiptRoot "$cell.log")
-    # Why global: under the workflow's GetNewClosure callback, bare $LASTEXITCODE reads a stale captured copy.
-    $code=$global:LASTEXITCODE
+    if(-not $Lane){
+      Write-Host "Skipping $cell`: no -Lane specified (legacy Electron host lane removed)."
+      $code=0
+    } else {
+      & node node_modules/vitest/vitest.mjs run --config config/vitest.config.ts $Lane --reporter=verbose 2>&1 | Tee-Object -FilePath (Join-Path $ReceiptRoot "$cell.log")
+      # Why global: under the workflow's GetNewClosure callback, bare $LASTEXITCODE reads a stale captured copy.
+      $code=$global:LASTEXITCODE
+    }
     # orcad.log holds only the last launch on Windows; orcad.log.1 is the one before a restart.
     foreach($log in @(Get-ChildItem -Path (Join-Path $account.home '.orca-remote\orcad-*\orcad.log'),(Join-Path $account.home '.orca-remote\orcad-*\orcad.log.1') -File -ErrorAction SilentlyContinue)){Copy-Item -LiteralPath $log.FullName -Destination (Join-Path $ReceiptRoot "$cell.$($log.Directory.Name).$($log.Name)")}
     if(Test-Path -LiteralPath $Context.forbiddenToolLog){Copy-Item -LiteralPath $Context.forbiddenToolLog -Destination (Join-Path $ReceiptRoot "$cell.forbidden-tool-calls.log")}

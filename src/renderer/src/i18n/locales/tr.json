@@ -1197,7 +1197,6 @@
     "reportCrash": "Çökme Bildir...",
     "file": "Dosya",
     "exit": "Çıkış",
-    "quitApp": "{{appName}} uygulamasından çık",
     "edit": "Düzenle",
     "appearance": "Görünüm",
     "toggleLeftSidebar": "Sol Kenar Çubuğunu Aç/Kapat",
@@ -1210,7 +1209,6 @@
     "view": "Görünüm",
     "reload": "Yenile",
     "forceReload": "Zorla Yenile",
-    "toggleDevTools": "Geliştirici Araçlarını Aç/Kapat",
     "resetSize": "Boyutu Sıfırla",
     "zoomIn": "Yakınlaştır",
     "zoomOut": "Uzaklaştır",
@@ -1219,9 +1217,7 @@
     "help": "Yardım",
     "paste": "Yapıştır",
     "copy": "Kopyala",
-    "selectAll": "Tümünü Seç",
-    "quitAndStopAllSessions": "Tamamen çık…",
-    "quitAndStopAllSessionsTooltip": "Çalışan ajanlar da dahil olmak üzere tüm terminal oturumlarını da durdurur. Çık komutu bunları çalışır durumda tutar; böylece Orca bir sonraki açılışta yeniden bağlanır."
+    "selectAll": "Tümünü Seç"
   },
   "tray": {
     "openOrca": "Orca'yı Aç",
@@ -19361,43 +19357,7 @@
           "insertColumnLeft": "Soluna sütun ekle",
           "insertColumnRight": "Sağına sütun ekle",
           "deleteColumn": "Sütunu sil",
-          "deleteTable": "Tabloyu sil",
-          "addLink": "Bağlantı ekle",
-          "format": "Biçim",
-          "bold": "Kalın",
-          "italic": "İtalik",
-          "strike": "Üstü çizili",
-          "inlineCode": "Satır içi kod",
-          "codeBlock": "Kod bloğu",
-          "quote": "Alıntı",
-          "paragraph": "Paragraf",
-          "bodyText": "Gövde metni",
-          "heading1": "Başlık 1",
-          "heading2": "Başlık 2",
-          "heading3": "Başlık 3",
-          "heading4": "Başlık 4",
-          "heading5": "Başlık 5",
-          "bulletList": "Madde işaretli liste",
-          "numberedList": "Numaralı liste",
-          "checklist": "Kontrol listesi",
-          "insert": "Ekle",
-          "link": "Bağlantı",
-          "image": "Resim",
-          "divider": "Ayırıcı",
-          "paste": "Yapıştır",
-          "pasteAsPlainText": "Düz metin olarak yapıştır",
-          "addToDictionary": "Sözlüğe ekle"
-        }
-      },
-      "ipc": {
-        "diagnostics": {
-          "uploadConfirm": {
-            "send": "Gönder",
-            "cancel": "İptal",
-            "title": "Bu dosya destek ekibine gönderilsin mi?",
-            "message": "Bu işlem, incelediğiniz ve hassas bilgileri gizlenmiş uygulama tanılama dosyasını yükler.",
-            "detail": "Tanılama kimliği: {{id}}\nTanılama kayıtları: {{records}}\nBoyut: {{sizeKb}} KB"
-          }
+          "deleteTable": "Tabloyu sil"
         }
       }
     },
@@ -21401,22 +21361,6 @@
       "workspaces": "Çalışma alanları"
     }
   },
-  "runtimeRpc": {
-    "startupFailure": {
-      "unknownCause": "Ek hata ayrıntısı bulunamadı.",
-      "continueButton": "CLI olmadan devam et",
-      "title": "Orca CLI kullanılamıyor",
-      "message": "Orca, yerel komut taşımasını başlatamadı.",
-      "detail": "Orca çalışmaya devam edecek, ancak orca status, orca terminal ve orchestration gibi komutlar bu oturum için kullanılamıyor.\n\n{{guidance}}\n\nNeden: {{cause}}",
-      "guidance": {
-        "permissionDenied": "Orca, çalışma zamanı dosyasına yazamadı. Orca'nın veri klasöründeki izinleri kontrol edin, ardından yeniden başlatın.",
-        "storageUnavailable": "Diskiniz dolu veya salt okunur olabilir. Yer açın, ardından Orca'yı yeniden başlatın.",
-        "invalidPath": "Orca'nın veri klasörü eksik, taşınmış veya çok uzun bir yolda olabilir. Klasörü geri yükleyin veya daha kısa bir yol kullanın, ardından Orca'yı yeniden başlatın.",
-        "addressInUse": "Başka bir işlem portu tutuyor olabilir. Tekrar denemek için Orca'yı yeniden başlatın.",
-        "unknown": "Tekrar denemek için Orca'yı yeniden başlatın."
-      }
-    }
-  },
   "featureTips": {
     "voice": {
       "demoPrompt": "Bu diff'i uç durumlar için inceleyin ve bulduğunuz her şey için test ekleyin.",
@@ -21823,26 +21767,6 @@
       "dismiss": "Anladım"
     }
   },
-  "rendererRecovery": {
-    "reload": "Yeniden yükle",
-    "copyCommands": "Komutları Kopyala",
-    "quit": "Çık",
-    "stalledDetail": "Orca, bir çökmeden sonra pencereyi yeniden yükledi ancak yükleme hiç tamamlanmadı.",
-    "crashLoopDetail": "Orca art arda {{recoveryCount}} kez kurtarma denedi ama başarılı olamadı.",
-    "driverFallback": "Bu yardımcı olmazsa, nedeni genellikle bir ekran kartı sürücüsüdür.",
-    "genericDetail": "Bu genellikle bir ekran kartı sürücüsü veya kurulum sorunudur. Tekrar denemek için yeniden yükleyin veya çıkıp Orca'yı yeniden başlatın.",
-    "title": "Orca yüklenmeyi sürekli başaramıyor",
-    "stalledMessage": "Uygulama penceresi, bir çökmeden sonra yeniden yüklenirken yanıt vermeyi durdurdu.",
-    "crashLoopMessage": "Uygulama penceresi tekrar tekrar çöktü ve otomatik olarak yeniden yüklenmeyi durdurdu.",
-    "lowCommitMessage": "Windows'un belleği tükendi.",
-    "lowCommitDetail": "Windows'ta uygulamalar için yalnızca {{availableMB}} MB bellek kaldığından, pencere yeniden yüklendikten sonra tekrar bellek yetersizliği oluştu.",
-    "lowCommitAdvice": "Kullanmadığınız uygulamaları veya Orca çalışma alanlarını kapatarak bellek boşaltın ya da Windows disk belleği dosyasının boyutunu artırın, ardından Yeniden Yükle'ye tıklayın.",
-    "tryAgain": "Tekrar Dene",
-    "launchFailedMessage": "Orca penceresini çizen süreci başlatamadı.",
-    "launchFailedDetail": "Orca {{recoveryCount}} kez denedi ancak başarılı olamadı.",
-    "processLimitDetail": "Kullanıcı hesabınız süreç sınırına ulaştığı için sistem yeni bir süreç oluşturmayı reddetti. Buna genellikle denetimsiz çoğalan terminaller, geliştirme sunucuları veya ajanlar neden olur. Bazılarını kapatın, ardından Tekrar Dene'ye tıklayın.",
-    "launchFailedGenericDetail": "Sistem süreci başlatmayı reddetti. Bellek boşaltın veya diğer uygulamaları kapatın, ardından Tekrar Dene'ye tıklayın. Bu durum sürerse Orca'yı yeniden yükleyin."
-  },
   "notifications": {
     "agentStatus": {
       "needsInput": "girdi gerekiyor",
@@ -21868,13 +21792,6 @@
     "taskComplete": {
       "title": "{{worktree}} içinde görev tamamlandı",
       "body": "Bir kodlama ajanı çalışmasını tamamladı."
-    },
-    "permissionProbe": {
-      "body": "Orca, ajanlar işini bitirdiğinde veya terminallerle ilgilenmeniz gerektiğinde sizi uyaracak."
-    },
-    "startupRegistration": {
-      "title": "Orca size bildirim göndermeye hazır",
-      "body": "Ajanlar işini bitirdiğinde veya terminallerle ilgilenmeniz gerektiğinde Orca'nın sizi uyarabilmesi için bildirimlere izin verin."
     }
   },
   "sessionSearch": {
@@ -22643,8 +22560,6 @@
       "preparingLabel": "Güncelleme hazırlanıyor",
       "preparingAriaLabel": "Güncelleme hazırlanıyor. Genişletmek için tıklayın."
     },
-    "wslMoveInstallHeld": "Bir proje WSL ana makinesine taşınıyor. Taşıma bittiğinde güncellemeyi yükleyin.",
-    "wslMoveUndoInstallHeld": "Bir proje WSL ana makinesinden geri getiriliyor. Bu bittiğinde güncellemeyi yükleyin.",
     "failure": {
       "releaseNotReady": "Bu cihaz için daha yeni bir sürüm henüz kullanıma sunulmadı. Daha sonra tekrar kontrol edin.",
       "updateServerUnreachable": "Güncelleme sunucusuna ulaşılamadı. Birkaç dakika sonra tekrar deneyin.",
@@ -22956,16 +22871,8 @@
     }
   },
   "quitAndStopAllSessions": {
-    "confirm": "Oturumları durdur ve çık",
-    "cancel": "İptal",
-    "title": "Tamamen çık",
-    "message": "Tüm terminal oturumları durdurulup Orca'dan çıkılsın mı?",
-    "detail": "Orca tüm terminal sekmelerini kapatır, bu oturumları ve terminallerde çalışan ajanları durdurur, ardından çıkar. Yalnızca Çık seçildiğinde oturumlar çalışmaya devam eder ve Orca bir sonraki açılışta yeniden bağlanır. Uzak sunuculardaki terminal oturumları orada çalışmaya devam edebilir. Terminaldeki kaydedilmemiş çalışmalar kaybolur ve kapatılan sekmeler bir sonraki açılışta geri gelmez. Bu işlem geri alınamaz.",
     "failed": "Tüm terminal oturumları durdurulamadığı için Orca açık kaldı.",
-    "stopping": "Terminal oturumları durduruluyor, ardından çıkılacak…",
-    "ok": "Tamam",
-    "unavailableMessage": "Orca'da şu anda tüm terminal oturumları durdurulamıyor.",
-    "unavailableDetail": "Hiçbir oturum durdurulmadı. Terminalleriniz açıldıktan sonra yeniden deneyin. Bir terminal Orca'nın daha yeni bir sürümünde açıldığını belirtiyorsa önce terminali yeniden açın. Terminalleriniz zaten açıksa Orca'dan çıkıp yeniden açın, ardından yeniden deneyin."
+    "stopping": "Terminal oturumları durduruluyor, ardından çıkılacak…"
   },
   "keybindings": {
     "title": {
@@ -23083,83 +22990,7 @@
       "3492a954c8": "Terminal bölmeleri"
     }
   },
-  "gpuFallback": {
-    "recoveredLaunch": {
-      "keepSafeButton": "Güvenli grafik modunu koru",
-      "tryHardwareButton": "Donanım hızlandırmayı dene",
-      "title": "Güvenli grafik modu etkin",
-      "message": "Orca güvenli grafik modunda yeniden açıldı.",
-      "detail": "Tekrarlanan grafik çökmelerinin ardından güvenli grafik modu etkinleştirildi. Kararlılık için bu modu kullanmaya devam edin veya yeniden başlatıp donanım hızlandırmayı tekrar deneyin."
-    },
-    "restartPrompt": {
-      "restartButton": "Güvenli grafik modunda yeniden başlat",
-      "keepRunningButton": "Çalışmaya devam et",
-      "title": "Orca güvenli grafik modunda yeniden başlatılsın mı?",
-      "message": "Orca'nın grafik işlemi art arda çöktü.",
-      "detail": "Güvenli grafik modu, Orca'nın bu sürümünde donanım hızlandırmayı ve WebGL'yi devre dışı bırakır. Terminaller ve 3B içerik daha yavaş görüntülenebilir. Çalışmaya devam et seçeneği grafik ayarlarını değiştirmez."
-    }
-  },
-  "localBuild": {
-    "chooseTitle": "Yerel Orca derlemesi seçin",
-    "chooseButton": "Derleme seç",
-    "manifestFilter": "Orca güncelleme manifesti",
-    "sameVersionError": "Bu derleme, çalışan uygulamayla aynı sürüme sahip. Benzersiz sürüm numarasına sahip bir derleme oluşturmak için pn build:mac komutunu yeniden çalıştırın.",
-    "noLiveTerminals": "Yeniden bağlanması gereken etkin terminal yok.",
-    "liveTerminals_one": "{{count}} etkin terminal yeniden başlatmanın ardından yeniden bağlanacak.",
-    "liveTerminals_other": "{{count}} etkin terminal yeniden başlatmanın ardından yeniden bağlanacak.",
-    "confirmTitle": "Yerel Orca derlemesi kullanılsın mı?",
-    "schemaCompatibility": "Çalışma alanı kartları ve ayarlar, durum şemasının {{schemaVersion}} sürümüyle uyumludur.",
-    "signatureRequirement": "Derlemenin Orca ile aynı geçerli kod imzasına sahip olması gerekir; aksi takdirde kurulum durdurulur.",
-    "useButton": "Yerel derlemeyi kullan",
-    "cancelButton": "İptal"
-  },
   "profileState": {
-    "startupRecovery": {
-      "quitButton": "Çık",
-      "copyCommandButton": "Kurtarma komutunu kopyala",
-      "copyCommandDetail": "Kurtarma komutunu kopyalayın, ardından Orca kapandıktan sonra çalıştırın.",
-      "quitDetail": "Orca'dan çıkın ve yeniden denemeden önce profil durumunun esas alınacak kaynağını belirleyin.",
-      "title": "Orca profil durumu açılamadı",
-      "message": "Bu profil Orca'da güvenli bir şekilde açılamadı."
-    },
-    "copyChoice": {
-      "lastSaved": "En son {{time}} kaydedildi.",
-      "useSqliteButton": "SQLite kullan (önerilen)",
-      "useJsonButton": "JSON kullan",
-      "quitButton": "Çık",
-      "title": "Profil durumunu seçin",
-      "message": "Bu profilin birbiriyle uyuşmayan iki kayıtlı kopyası var.",
-      "cause": "Bu durum genellikle profilin Orca'nın eski bir sürümünde açılmasından sonra ortaya çıkar.",
-      "sqliteOption": "SQLite: Orca'nın bu sürümünün kaydettiği durum. Eski sürümde yapılan değişiklikler iptal edilir.",
-      "jsonOption": "JSON: eski sürümde yapılan değişiklikleri içerir. Bu sürümün o zamandan beri kaydettiği değişiklikler iptal edilir.",
-      "archiveNote": "Orca geçiş yapmadan önce her iki kopyayı arşivler, ardından yeniden başlar."
-    },
-    "repairChoice": {
-      "sectionStartsEmpty": "{{section}}: okunabilir yedek yok, bu yüzden boş başlayacak.",
-      "sectionKeptCurrent": "{{section}}: mevcut çalıştırmalarınız korunacak",
-      "sectionRestored": "{{section}}: {{time}} kaydedilen yedekten geri yüklendi.",
-      "projectsForgotten": "Orca projelerinizi ve çalışma alanı ayrıntılarını unutacak. Diskteki dosyalara dokunulmaz.",
-      "newerProjectsRemoved": "Bu yedekten sonra eklenen projeler, çalışma alanı ayrıntılarıyla birlikte Orca'dan kaldırılacak. Diskteki dosyalara dokunulmaz.",
-      "repairButton": "Onar ve yeniden başlat",
-      "quitButton": "Çık",
-      "title": "Profil onarımı",
-      "message": "Bu profilin kayıtlı durumunun bir bölümü hasarlı.",
-      "restUnchanged": "Diğer her şey şu an olduğu gibi kalır.",
-      "damagedCopyKept": "Orca hasarlı dosyanın bir kopyasını veri klasöründe saklar, ardından yeniden başlar."
-    },
-    "recoveryNotApplied": {
-      "quitButton": "Çık",
-      "title": "Orca'da bu profilin kurtarılması tamamlanamadı",
-      "message": "Seçilen profil durumu Orca'da uygulanamadı.",
-      "reopenDetail": "Yeniden seçim yapmak için Orca'yı tekrar açın."
-    },
-    "writeFailure": {
-      "title": "Kaydetme durduruldu",
-      "message": "Orca bu profili kaydetmeyi durdurdu.",
-      "indeterminateDetail": "Son değişikliğinizin kaydedilip kaydedilmediği doğrulanamadı. Orca'yı yeniden başlatana kadar yeni değişiklikler kaydedilmeyecek.",
-      "safeDetail": "Bu noktadan önce kaydedilen değişiklikler güvende. Orca'yı yeniden başlatana kadar yeni değişiklikler kaydedilmeyecek.",
-      "okButton": "Tamam"
-    },
     "section": {
       "projects": "Projeler",
       "projectGroups": "Proje grupları",
@@ -23200,40 +23031,6 @@
       "publicationNeedsHardLinks": "Bu konum sabit bağlantıları desteklemeli ve Orca'nın bunları oluşturma izni olmalıdır.",
       "publicationMoveData": "Klasör izinlerini kontrol etmeden veya Orca veri dizininin tamamını APFS, NTFS ya da ext4 gibi sabit bağlantıları destekleyen yazılabilir bir yerel dosya sistemine taşımadan önce Orca ve orcad uygulamalarını kapatın.",
       "publicationKeepFiles": "Özgün dizini ve tüm kurtarma dosyalarını saklayın."
-    }
-  },
-  "startupFailure": {
-    "title": "Orca başlatılamadı",
-    "finishFailed": "Orca'nın başlatılması tamamlanamadı: {{detail}}"
-  },
-  "native": {
-    "about": {
-      "gpu": {
-        "disabled": "Devre dışı",
-        "enabled": "Etkin",
-        "safeMode": "Devre dışı (Güvenli Grafik Modu)",
-        "software": "Yazılımsal işleme",
-        "summary": "GPU hızlandırması: {{status}}",
-        "unavailable": "Kullanılamıyor",
-        "unknown": "Bilinmiyor ({{status}})",
-        "unknownStatus": "Durum bilgisi kullanılamıyor"
-      }
-    },
-    "dialog": {
-      "allFiles": "Tüm Dosyalar",
-      "audio": "Ses",
-      "cookieFiles": "Çerez Dosyaları",
-      "dashboardTitle": "Orca Ajan Panosu",
-      "images": "Görseller",
-      "importCookies": "Çerezleri İçe Aktar",
-      "importPetBundle": "Bir .codex-pet paketi seçin",
-      "importWarpFolder": "Warp Tema Klasörünü İçe Aktar",
-      "importWarpTheme": "Warp Temasını İçe Aktar",
-      "petImage": "Evcil hayvan görseli",
-      "pickPet": "Evcil hayvan seçin",
-      "repoIconImages": "Repo simgesi görselleri",
-      "spaceTitle": "Orca Space Beta",
-      "warpThemeYaml": "Warp teması YAML dosyası"
     }
   },
   "runtime": {
@@ -23887,13 +23684,6 @@
       "recipeExitedWithoutCode": "Tarif bilinmeyen bir kodla sonlandı.",
       "destroyExitedWithoutCode": "Yok etme işlemi bilinmeyen bir kodla sonlandı."
     }
-  },
-  "installDirAcl": {
-    "cause": "Orca'nın kurulum klasöründeki Windows izinleri, kendi korumalı alan süreçlerinin uygulamayla birlikte gelen dosyaları okumasını engelliyor.",
-    "repaired": "Orca izinleri onardı. Uygulamak için yenileyin.",
-    "repairing": "Orca şu anda izinleri onarıyor.",
-    "repairFailed": "İzinler Orca tarafından onarılamadı. Bu genellikle klasör için yönetici yetkisi gerektiği anlamına gelir.",
-    "runCommands": "Yönetici olarak açılan Komut İstemi penceresinde bu komutları çalıştırın, ardından Orca'yı yeniden başlatın:"
   },
   "pet": {
     "importErrors": {

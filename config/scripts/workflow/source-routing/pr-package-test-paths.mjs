@@ -127,18 +127,7 @@ export const WINDOWS_PACKAGE_PREFIXES = [
 ]
 
 export const LINUX_PACKAGE_TESTS = [
-  'src/main/browser/cookies/browser-google-cookie-clear.electron.test.ts',
-  'config/scripts/desktop-distribution/runtime-verification/packaged-repository-input-exclusion.test.mjs',
-  'src/main/browser/guest-lifecycle/popups/presentation/popup-origin-chrome.electron.test.ts',
-  'src/main/browser/guest-lifecycle/navigation/browser-link-materialization.electron.test.ts',
-  'src/main/browser/client-pages/renderer/browser-client-page-renderer-lifecycle.electron.test.ts',
-  'src/main/browser/guest-lifecycle/popups/compatibility/browser-popup-native-compatibility.electron.test.ts',
-  'src/main/browser/guest-lifecycle/popups/compatibility/browser-popup-background-compatibility.electron.test.ts',
-  'src/main/browser/extensions/api-runtime/browser-extension-api.electron.test.ts',
-  'src/main/browser/extensions/profile-storage/browser-extension-persistence.electron.test.ts',
-  'src/main/browser/extensions/profile-sessions/browser-extension-lifecycle.electron.test.ts',
-  'src/main/browser/extensions/actions/browser-extension-toolbar.electron.test.ts',
-  'src/main/browser/extensions/native-messaging/browser-extension-native-messaging.electron.test.ts'
+  'config/scripts/desktop-distribution/runtime-verification/packaged-repository-input-exclusion.test.mjs'
 ]
 
 // Cloud-only code must run check-test-file-runners: cloud is neither linted nor format-checked, and any source can register tests.
@@ -161,7 +150,6 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/shared/secure-storage/windows-security-addon.win32.test.ts',
   'config/scripts/desktop-distribution/runtime-verification/package-electron-runtime-contract.test.mjs',
   'config/scripts/desktop-distribution/runtime-verification/electron-builder-runtime-resources.test.mjs',
-  'src/main/browser/client-pages/renderer/browser-client-page-renderer-lifecycle.electron.test.ts',
   'src/shared/__tests__/process-host/windows-command-line.win32.test.ts',
   'src/shared/__tests__/process-host/windows-cmd-shim-resolution.test.ts',
   'src/shared/__tests__/process-host/windows-cmd-shim-resolution.win32.test.ts',
@@ -171,8 +159,6 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/main/jcode/hook-gate-script.test.ts',
   'src/main/agent-hooks/installation/commands/windows-native-hook-exe-hosts.test.ts',
   'src/main/agent-hooks/installation/commands/windows-batch-hook-launcher.test.ts',
-  'src/main/codex/hooks/installation/windows-hook-command.test.ts',
-  'src/main/codex/hooks/installation/hook-service-managed-install.test.ts',
   'src/main/windows/windows-pty-job.win32.test.ts',
   'src/main/filesystem/rolling-file-backup.win32.test.ts',
   'src/main/windows/windows-msys-job.win32.test.ts',
@@ -187,19 +173,12 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/main/daemon/pty-subprocess/testing/node-pty-windows-output-error.win32.test.ts',
   'src/main/persistence/profile-state/access/profile-state-access-windows-native.win32.test.ts',
   'src/main/pty/process-retirement/windows-live-tree-kill.win32.test.ts',
-  'src/main/claude-accounts/profiles/setup/claude-profile-history-windows.test.ts',
   'src/shared/source-scan/source-tree-scan.test.ts',
   'src/main/cli/wsl/wsl-cli-powershell-boundary.test.ts',
   'src/main/cursor/hook-service.test.ts',
   'src/main/orca-profiles/profile-index-store.test.ts',
-  'src/main/startup/windows-install-permissions/windows-install-dir-acl-repair.win32.test.ts',
-  'src/main/startup/windows-startup/windows-std-handle-inheritance.win32.test.ts',
-  'src/main/startup/windows-startup/windows-isolated-spawner.win32.test.ts',
-  'src/main/runtime/workspaces/catalog/worktree-scan-admin-fingerprint-gate.test.ts',
   'src/shared/secure-storage/secure-path-windows-acl.win32.test.ts',
   'src/main/runtime/rpc/server/pairing/unreadable-secret-store-preservation.win32.test.ts',
-  'src/main/ipc/preflight/preflight-provider-command-selection.test.ts',
-  'src/main/ipc/preflight/preflight-runnable-local-cli.test.ts',
   'src/main/managed-server/install/remote-node-runtime-store-windows.test.ts',
   'src/main/skills/bundled-skill-install/bundled-skill-plan-selection.test.ts'
 ]

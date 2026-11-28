@@ -1,6 +1,3 @@
-import type { ClaudeAccountService } from '../../../claude-accounts/service'
-import { hasAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
-import { getManagedDataAccountService } from '../../../managed-data-accounts/service'
 import type {
   ClaudeAccountSelectedHandler,
   ClaudeAccountSelectResult,
@@ -11,8 +8,7 @@ import type {
   ManagedDataAccountProvider,
   ManagedDataAccountsState
 } from '../../../../shared/agent-accounts/managed-account-types'
-import type { CodexAccountService } from '../../../codex-accounts/service'
-import type { CodexResetCreditRejectedBeforeProviderReason } from '../../../codex-accounts/account-management/codex-account-service-types'
+import { getManagedDataAccountService } from '../../../managed-data-accounts/service'
 import type { CodexAccountSelectionTarget } from '../../../../shared/agent-accounts/codex/codex-selection-lane'
 import type { RateLimitService } from '../../../rate-limits/service/rate-limit-service'
 import type {
@@ -20,15 +16,10 @@ import type {
   HostAccountSignInProvider,
   HostAccountSignInStatus
 } from '../../../../shared/agent-accounts/host-account-sign-in-types'
-import type {
-  CodexRateLimitResetOutcome,
-  RateLimitState
-} from '../../../../shared/agent-usage/rate-limits/rate-limit-types'
 import type { CodexResetCreditExpectedScope } from '../../../../shared/agent-accounts/codex/codex-reset-credit-scope'
 import type { CommitMessageAgentEnvironmentResolvers } from '../../../text-generation/execution/commit-message-agent-environment'
 import {
   getClaudeSelectionTargetForAccount,
-  getSelectedClaudeAccountIdForTarget,
   type ClaudeAccountSelectionTarget
 } from '../../../claude-accounts/selection/runtime-selection'
 import {
@@ -39,32 +30,20 @@ import type { HostClaudeProfileRefresh } from './host-claude-profile-refresh'
 import { HostAccountLaunchEnvState } from './host-account-launch-env-state'
 import { subscribeRuntimeAccountChanges } from './runtime-account-change-subscription'
 import type { ManagedAccountNameProvider } from '../../../../shared/agent-accounts/managed-account-display-names'
+import {
+  readDataAccountsSnapshot,
+  readStreamDataAccountsSnapshot,
+  selectedClaudeAccountId,
+  type AccountsSnapshot,
+  type CodexRateLimitResetRpcResult,
+  type RuntimeAccountServices
+} from './runtime-account-snapshots'
 
-export type RuntimeAccountServices = {
-  claudeAccounts: ClaudeAccountService
-  codexAccounts: CodexAccountService
-  rateLimits: RateLimitService
-}
-
-export type AccountsSnapshot = {
-  opencode?: ManagedDataAccountsState
-  devin?: ManagedDataAccountsState
-  claude: ClaudeRateLimitAccountsState
-  codex: CodexRateLimitAccountsState
-  rateLimits: RateLimitState
-}
-
-export type CodexRateLimitResetRpcResult = {
-  scope: CodexResetCreditExpectedScope
-  snapshot: AccountsSnapshot
-} & (
-  | { outcome: CodexRateLimitResetOutcome }
-  | {
-      status: 'rejectedBeforeProvider'
-      retryDisposition: 'discardAttempt'
-      reason: CodexResetCreditRejectedBeforeProviderReason
-    }
-)
+export type {
+  AccountsSnapshot,
+  CodexRateLimitResetRpcResult,
+  RuntimeAccountServices
+} from './runtime-account-snapshots'
 
 export class RuntimeAccountController {
   private services: RuntimeAccountServices | null = null
@@ -138,34 +117,15 @@ export class RuntimeAccountController {
   getStreamSnapshot(): AccountsSnapshot {
     const { claudeAccounts, codexAccounts, rateLimits } = this.requireServices()
     return {
-      ...this.streamDataAccountsSnapshot(),
+      ...readStreamDataAccountsSnapshot(),
       claude: claudeAccounts.listAccounts(),
       codex: codexAccounts.listAccounts(),
       rateLimits: rateLimits.getState()
     }
   }
 
-  private streamDataAccountsSnapshot(): Pick<AccountsSnapshot, 'opencode' | 'devin'> {
-    const snapshot: Pick<AccountsSnapshot, 'opencode' | 'devin'> = {}
-    if (hasAppEnvironment()) {
-      const service = getManagedDataAccountService()
-      for (const provider of ['opencode', 'devin'] as const) {
-        try {
-          snapshot[provider] = service.list(provider)
-        } catch {
-          // Optional unavailable evidence must not swallow another provider's committed change.
-        }
-      }
-    }
-    return snapshot
-  }
-
   dataAccountsSnapshot(): Pick<AccountsSnapshot, 'opencode' | 'devin'> {
-    if (!hasAppEnvironment()) {
-      return {}
-    }
-    const service = getManagedDataAccountService()
-    return { opencode: service.list('opencode'), devin: service.list('devin') }
+    return readDataAccountsSnapshot()
   }
 
   addDataFromHome(
@@ -357,7 +317,7 @@ export class RuntimeAccountController {
       this.requireServices(),
       {
         stream: () => this.getStreamSnapshot(),
-        dataAccounts: () => this.streamDataAccountsSnapshot()
+        dataAccounts: () => readStreamDataAccountsSnapshot()
       },
       listener
     )
@@ -377,17 +337,4 @@ export class RuntimeAccountController {
   getRateLimits(): RateLimitService {
     return this.requireServices().rateLimits
   }
-}
-
-function selectedClaudeAccountId(
-  state: ClaudeRateLimitAccountsState,
-  target: ClaudeAccountSelectionTarget
-): string | null {
-  return getSelectedClaudeAccountIdForTarget(
-    {
-      activeClaudeManagedAccountId: state.activeAccountId,
-      activeClaudeManagedAccountIdsByRuntime: state.activeAccountIdsByRuntime
-    },
-    target
-  )
 }

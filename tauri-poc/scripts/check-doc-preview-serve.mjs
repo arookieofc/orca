@@ -20,8 +20,8 @@ const endpoint = process.env.ORCA_TAURI_CDP_ENDPOINT ?? 'http://127.0.0.1:9224'
 const HOST = '127.0.0.1'
 const PORT = 19241
 const STAMP = Date.now().toString(36)
-const BASE_PAGE_ID = 'e2e-doc-serve-base-' + STAMP
-const PAGE_ID = 'e2e-doc-serve-' + STAMP
+const BASE_PAGE_ID = `e2e-doc-serve-base-${STAMP}`
+const PAGE_ID = `e2e-doc-serve-${STAMP}`
 const HTTP_MARKER = 'DOC-SERVE-HTTP-BASELINE'
 const DOC_MARKER = 'DOC-SERVE-CACHED-ENTRY'
 const FRAG_MARKER = 'DOC-SERVE-FRAG-TARGET'
@@ -102,7 +102,9 @@ try {
   await page.evaluate(() => {
     window.__docServePageEvents = []
     window.__docServeExtEvents = []
-    if (window.__docServeListenersInstalled) return
+    if (window.__docServeListenersInstalled) {
+      return
+    }
     window.__docServeListenersInstalled = true
     window.__TAURI__.event
       .listen('browser:page-event', (incident) => {
@@ -134,7 +136,9 @@ try {
     httpText =
       (await childEvaluate(page, BASE_PAGE_ID, 'location.href + "|" + document.body.innerText')) ??
       ''
-    if (httpText.includes(HTTP_MARKER)) break
+    if (httpText.includes(HTTP_MARKER)) {
+      break
+    }
     await delay(100)
   }
   assert.ok(httpText.includes(HTTP_MARKER), `guest baseline never rendered: ${httpText}`)
@@ -202,7 +206,9 @@ try {
   for (let attempt = 0; attempt < 100; attempt++) {
     docText =
       (await childEvaluate(page, PAGE_ID, 'location.href + "|" + document.body.innerText')) ?? ''
-    if (docText.includes(DOC_MARKER)) break
+    if (docText.includes(DOC_MARKER)) {
+      break
+    }
     await delay(100)
   }
   assert.ok(docText.includes(DOC_MARKER), `grant never served: ${docText}`)
@@ -225,7 +231,9 @@ try {
   let ext = []
   for (let attempt = 0; attempt < 100; attempt++) {
     ext = await page.evaluate(() => window.__docServeExtEvents || [])
-    if (ext.length > 0) break
+    if (ext.length > 0) {
+      break
+    }
     await delay(100)
   }
   assert.equal(ext.length, 1, `external link signal missing: ${JSON.stringify(ext).slice(0, 200)}`)
@@ -247,7 +255,9 @@ try {
         PAGE_ID,
         'location.href + "|" + window.scrollY + "|" + document.body.innerText'
       )) ?? ''
-    if (Number(fragState.split(`|`)[1] ?? `0`) > 0) break
+    if (Number(fragState.split(`|`)[1] ?? `0`) > 0) {
+      break
+    }
     await delay(100)
   }
   assert.ok(
@@ -271,7 +281,9 @@ try {
   for (let attempt = 0; attempt < 100; attempt++) {
     sibText =
       (await childEvaluate(page, PAGE_ID, 'location.href + "|" + document.body.innerText')) ?? ''
-    if (sibText.includes(SIB_MARKER)) break
+    if (sibText.includes(SIB_MARKER)) {
+      break
+    }
     await delay(100)
   }
   assert.ok(sibText.includes(SIB_MARKER), `sibling never served: ${sibText.slice(0, 160)}`)
@@ -287,7 +299,9 @@ try {
   for (let attempt = 0; attempt < 100; attempt++) {
     reloaded =
       (await childEvaluate(page, PAGE_ID, 'location.href + "|" + document.body.innerText')) ?? ''
-    if (reloaded.includes(SIB_MARKER)) break
+    if (reloaded.includes(SIB_MARKER)) {
+      break
+    }
     await delay(100)
   }
   assert.ok(

@@ -25,6 +25,7 @@ import {
   type ExternalAgentRecord,
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -67,32 +68,31 @@ export function WebBotExternalAgentDialog({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSaving(true)
     setError(null)
-    try {
-      const args = argsText
-        .split(/\s+/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-      const snapshot = await upsertWebBotExternalAgent({
-        id: editingAgent?.id ?? null,
-        kind,
-        name: name.trim(),
-        baseUrl: baseUrl.trim(),
-        apiKey: apiKey.trim(),
-        model: model.trim(),
-        command: command.trim(),
-        args,
-        workdir: workdir.trim() || null
-      })
-      onUpdated(snapshot)
-      onOpenChange(false)
-      toast.success(editingAgent ? '外部 Agent 已更新' : '已添加外部 Agent')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSaving(false)
-    }
+    await runWithPendingState(setSaving, async () => {
+      try {
+        const args = argsText
+          .split(/\s+/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+        const snapshot = await upsertWebBotExternalAgent({
+          id: editingAgent?.id ?? null,
+          kind,
+          name: name.trim(),
+          baseUrl: baseUrl.trim(),
+          apiKey: apiKey.trim(),
+          model: model.trim(),
+          command: command.trim(),
+          args,
+          workdir: workdir.trim() || null
+        })
+        onUpdated(snapshot)
+        onOpenChange(false)
+        toast.success(editingAgent ? '外部 Agent 已更新' : '已添加外部 Agent')
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

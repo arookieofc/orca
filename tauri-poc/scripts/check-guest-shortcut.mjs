@@ -11,7 +11,7 @@ const root = resolve(fileURLToPath(new URL('../..', import.meta.url)))
 const endpoint = process.env.ORCA_TAURI_CDP_ENDPOINT ?? 'http://127.0.0.1:9224'
 const HOST = '127.0.0.1'
 const PORT = 19231
-const PAGE_ID = 'e2e-guest-shortcut-' + Date.now().toString(36)
+const PAGE_ID = `e2e-guest-shortcut-${Date.now().toString(36)}`
 const connections = new Set()
 
 const guestHtml = `<!doctype html><html><body><button id="focus">guest</button><script>document.getElementById("focus").focus();</script></body></html>`
@@ -216,10 +216,9 @@ try {
   }
 
   console.log(
-    '[guest-shortcut-check] guest counters: ' +
-      JSON.stringify(
-        await childEvaluate(page, '({seenDown: window.__seenDown, seenUp: window.__seenUp})')
-      )
+    `[guest-shortcut-check] guest counters: ${JSON.stringify(
+      await childEvaluate(page, '({seenDown: window.__seenDown, seenUp: window.__seenUp})')
+    )}`
   )
   let native = []
   let dispatched = []
@@ -235,8 +234,8 @@ try {
     }
     await delay(100)
   }
-  console.log('[guest-shortcut-check] native payloads: ' + JSON.stringify(native))
-  console.log('[guest-shortcut-check] dispatched: ' + JSON.stringify(dispatched))
+  console.log(`[guest-shortcut-check] native payloads: ${JSON.stringify(native)}`)
+  console.log(`[guest-shortcut-check] dispatched: ${JSON.stringify(dispatched)}`)
   const nativeChords = native.map((entry) => [
     entry.eventType,
     entry.key,
@@ -255,8 +254,8 @@ try {
     ),
     'No guest keyup reached the main window.'
   )
-  console.log('[guest-shortcut-check] native payloads: ' + JSON.stringify(native))
-  console.log('[guest-shortcut-check] dispatched: ' + JSON.stringify(dispatched))
+  console.log(`[guest-shortcut-check] native payloads: ${JSON.stringify(native)}`)
+  console.log(`[guest-shortcut-check] dispatched: ${JSON.stringify(dispatched)}`)
   step('native bridge event received')
   const redispatched = dispatched
     .filter((entry) => entry.key === 'b')

@@ -20,6 +20,7 @@ import {
   importWebBotsSyncBundle,
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -47,30 +48,29 @@ export function WebBotSyncDialog({ open, onOpenChange, onUpdated }: Props): Reac
   }, [open])
 
   const handleExport = async (downloadFile: boolean) => {
-    setBusy(true)
     setError(null)
-    try {
-      const res = await exportWebBotsSyncBundle(passphrase, includeCookies)
-      setExportedText(res.bundleJson)
-      if (downloadFile) {
-        const blob = new Blob([res.bundleJson], { type: 'application/json' })
-        const url = URL.createObjectURL(blob)
-        const anchor = document.createElement('a')
-        anchor.href = url
-        anchor.download = res.filename
-        anchor.click()
-        URL.revokeObjectURL(url)
-      } else {
-        await navigator.clipboard.writeText(res.bundleJson)
+    await runWithPendingState(setBusy, async () => {
+      try {
+        const res = await exportWebBotsSyncBundle(passphrase, includeCookies)
+        setExportedText(res.bundleJson)
+        if (downloadFile) {
+          const blob = new Blob([res.bundleJson], { type: 'application/json' })
+          const url = URL.createObjectURL(blob)
+          const anchor = document.createElement('a')
+          anchor.href = url
+          anchor.download = res.filename
+          anchor.click()
+          URL.revokeObjectURL(url)
+        } else {
+          await navigator.clipboard.writeText(res.bundleJson)
+        }
+        toast.success(
+          `已导出 ${res.accountCount} 个账号（含 ${res.cookieAccountCount} 个 Cookie 会话）`
+        )
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
       }
-      toast.success(
-        `已导出 ${res.accountCount} 个账号（含 ${res.cookieAccountCount} 个 Cookie 会话）`
-      )
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusy(false)
-    }
+    })
   }
 
   const handleFilePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -84,20 +84,19 @@ export function WebBotSyncDialog({ open, onOpenChange, onUpdated }: Props): Reac
 
   const handleImport = async (e: React.FormEvent) => {
     e.preventDefault()
-    setBusy(true)
     setError(null)
-    try {
-      const res = await importWebBotsSyncBundle(importText, passphrase)
-      onUpdated(res.snapshot)
-      toast.success(
-        `导入完成：新增 ${res.summary.addedAccounts} / 更新 ${res.summary.updatedAccounts} 账号，恢复 ${res.summary.importedCookieAccounts} 份 Cookie，合并 ${res.summary.mergedGroups} 个群聊`
-      )
-      onOpenChange(false)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusy(false)
-    }
+    await runWithPendingState(setBusy, async () => {
+      try {
+        const res = await importWebBotsSyncBundle(importText, passphrase)
+        onUpdated(res.snapshot)
+        toast.success(
+          `导入完成：新增 ${res.summary.addedAccounts} / 更新 ${res.summary.updatedAccounts} 账号，恢复 ${res.summary.importedCookieAccounts} 份 Cookie，合并 ${res.summary.mergedGroups} 个群聊`
+        )
+        onOpenChange(false)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

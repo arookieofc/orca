@@ -50,6 +50,7 @@ export function ensureBrowserPageWebview({
     return { container: activeContainer, created, webview }
   }
 
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: document.createElement('webview') returns a BrowserWebviewElement host proxy.
   webview = document.createElement('webview') as BrowserWebviewElement
   webview.setAttribute('partition', webviewPartition)
   webview.setAttribute('allowpopups', '')

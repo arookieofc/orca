@@ -25,6 +25,7 @@ import type {
   RelayBrokerMode
 } from '../../../../shared/node-relay/node-relay-types'
 import { LOCAL } from '../rooms/room-types'
+import { runWithPendingState } from '../web-bots/web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -60,25 +61,24 @@ export function RelayBrokerConfigDialog({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSaving(true)
-    try {
-      await callRuntimeRpc(LOCAL, 'nodeRelay.updateConfig', {
-        mode,
-        baseUrl: baseUrl.trim(),
-        token: token.trim(),
-        pollIntervalMs: Math.max(
-          1000,
-          Math.min(15_000, Number.parseInt(pollIntervalMs, 10) || 2000)
-        )
-      })
-      onSaved()
-      onOpenChange(false)
-      toast.success('接力 Broker 配置已保存')
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSaving(false)
-    }
+    await runWithPendingState(setSaving, async () => {
+      try {
+        await callRuntimeRpc(LOCAL, 'nodeRelay.updateConfig', {
+          mode,
+          baseUrl: baseUrl.trim(),
+          token: token.trim(),
+          pollIntervalMs: Math.max(
+            1000,
+            Math.min(15_000, Number.parseInt(pollIntervalMs, 10) || 2000)
+          )
+        })
+        onSaved()
+        onOpenChange(false)
+        toast.success('接力 Broker 配置已保存')
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (
@@ -94,7 +94,14 @@ export function RelayBrokerConfigDialog({
         <form onSubmit={handleSave} className="flex flex-col gap-3">
           <div className="flex flex-col gap-1.5">
             <Label>Broker 模式</Label>
-            <Select value={mode} onValueChange={(v) => setMode(v as RelayBrokerMode)}>
+            <Select
+              value={mode}
+              onValueChange={(v) => {
+                if (v === 'local-mock' || v === 'http-mq') {
+                  setMode(v)
+                }
+              }}
+            >
               <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>

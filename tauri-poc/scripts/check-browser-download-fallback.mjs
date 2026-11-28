@@ -21,7 +21,7 @@ const HOST = '127.0.0.1'
 const PORT = 19261
 const SIZE = Number(process.env.ORCA_DL_FALLBACK_BYTES ?? 3 * 1024 * 1024)
 const STAMP = Date.now().toString(36)
-const PAGE_ID = 'e2e-dl-fallback-' + STAMP
+const PAGE_ID = `e2e-dl-fallback-${STAMP}`
 const connections = new Set()
 
 function serve(handler) {

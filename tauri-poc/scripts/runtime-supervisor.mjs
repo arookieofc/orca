@@ -1,7 +1,6 @@
 import { spawnProcess } from '@orca/process-host'
 import { realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
 
 // Reuse orcad's launcher-disconnect contract; never terminate the persistent PTY daemon.
 export function superviseRuntime({ entry, input, owner = process, spawn = spawnProcess }) {

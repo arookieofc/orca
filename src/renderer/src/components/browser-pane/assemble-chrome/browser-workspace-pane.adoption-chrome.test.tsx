@@ -171,6 +171,7 @@ function flushFrames(cycles = 8): void {
 }
 
 function createWebview(): BrowserWebviewElement & { loadURL: ReturnType<typeof vi.fn> } {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: <webview> host element augmented with test stubs immediately below.
   const webview = document.createElement('webview') as unknown as BrowserWebviewElement & {
     loadURL: ReturnType<typeof vi.fn>
   }

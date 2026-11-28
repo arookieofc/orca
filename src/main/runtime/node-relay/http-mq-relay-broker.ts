@@ -88,7 +88,10 @@ export class HttpMqRelayBroker implements RelayBrokerClient {
     }
     const resp = await fetch(`${this.baseUrl}${path}`, {
       ...init,
-      headers: { ...headers, ...(init?.headers as Record<string, string> | undefined) },
+      headers:
+        init?.headers && !Array.isArray(init.headers) && !(init.headers instanceof Headers)
+          ? { ...headers, ...init.headers }
+          : headers,
       signal: AbortSignal.timeout(10_000)
     })
     if (resp.status === 204) {
@@ -98,6 +101,7 @@ export class HttpMqRelayBroker implements RelayBrokerClient {
       const text = await resp.text().catch(() => '')
       throw new Error(`HTTP MQ ${resp.status}: ${text || resp.statusText}`)
     }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: caller T reflects the HTTP MQ endpoint JSON schema.
     return (await resp.json()) as T
   }
 

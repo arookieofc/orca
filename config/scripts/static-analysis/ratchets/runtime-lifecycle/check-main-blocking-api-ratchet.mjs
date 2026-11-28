@@ -76,7 +76,7 @@ export function countBlockingApis(sources) {
     let ipc = 0
     function visit(node) {
       if (
-        (file.startsWith('src/preload/') || file.startsWith('src/shared/')) &&
+        /^src\/(?:preload|shared)\//.test(file) &&
         ts.isCallExpression(node) &&
         (ts.isPropertyAccessExpression(node.expression) ||
           ts.isElementAccessExpression(node.expression)) &&

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
   CheckCircle2,
   CircleDot,
@@ -78,11 +78,14 @@ export function RelayChainDetailPane({
 }: RelayChainDetailPaneProps): React.JSX.Element {
   const [handoffSummary, setHandoffSummary] = useState('')
   const [handoffOutput, setHandoffOutput] = useState('')
-  const [handoffTarget, setHandoffTarget] = useState('next')
-
-  useEffect(() => {
-    setHandoffTarget('next')
-  }, [chain.id, chain.currentStageIndex])
+  const targetStageKey = `${chain.id}:${chain.currentStageIndex}`
+  const [handoffTargetState, setHandoffTargetState] = useState({
+    key: targetStageKey,
+    value: 'next'
+  })
+  const handoffTarget =
+    handoffTargetState.key === targetStageKey ? handoffTargetState.value : 'next'
+  const setHandoffTarget = (value: string) => setHandoffTargetState({ key: targetStageKey, value })
 
   const nextIndex = chain.currentStageIndex + 1
   const nextStage = chain.stages[nextIndex]
@@ -167,9 +170,7 @@ export function RelayChainDetailPane({
                 <CircleDot className="size-3.5 text-muted-foreground" />
               )}
               <span className={isCurr ? 'font-semibold' : 'text-muted-foreground'}>{st.name}</span>
-              <Badge variant="outline" className="text-3xs">
-                {st.topic}
-              </Badge>
+              <Badge variant="outline">{st.topic}</Badge>
               {idx < chain.stages.length - 1 ? (
                 <span className="text-muted-foreground">→</span>
               ) : null}
@@ -201,9 +202,7 @@ export function RelayChainDetailPane({
                     <span className="text-xs font-semibold">
                       第 {hop.hopIndex} 棒 · {hop.stageName}
                     </span>
-                    <Badge variant="outline" className="text-3xs">
-                      {hop.assignedNode ?? hop.topic}
-                    </Badge>
+                    <Badge variant="outline">{hop.assignedNode ?? hop.topic}</Badge>
                     {hop.brokerTaskId ? (
                       <span className="font-mono text-3xs text-muted-foreground">
                         {hop.brokerTaskId}
@@ -231,10 +230,10 @@ export function RelayChainDetailPane({
                   <div className="relative mt-2">
                     <Button
                       type="button"
-                      variant="ghost"
+                      variant="muted-field-icon"
                       size="icon-xs"
                       aria-label="复制交付内容"
-                      className="absolute top-1.5 right-1.5 opacity-70 hover:opacity-100"
+                      className="absolute top-1.5 right-1.5"
                       onClick={() => {
                         void navigator.clipboard?.writeText(hop.output ?? '')
                         toast.success('已复制交付内容')
@@ -257,7 +256,7 @@ export function RelayChainDetailPane({
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-semibold">人工接管交棒</p>
                 <Select value={handoffTarget} onValueChange={setHandoffTarget}>
-                  <SelectTrigger size="sm" density="compact" className="h-7 w-64 text-xs">
+                  <SelectTrigger size="sm" density="compact" className="h-7 w-64">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -280,14 +279,12 @@ export function RelayChainDetailPane({
                 value={handoffSummary}
                 onChange={(e) => setHandoffSummary(e.target.value)}
                 placeholder="本阶段总结 / 人工结论（必填）"
-                className="text-xs"
               />
               <Textarea
                 rows={2}
                 value={handoffOutput}
                 onChange={(e) => setHandoffOutput(e.target.value)}
                 placeholder="详细补充说明或交付正文（可选）"
-                className="text-xs"
               />
               <div className="flex justify-end">
                 <Button

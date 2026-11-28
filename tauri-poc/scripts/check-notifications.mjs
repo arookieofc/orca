@@ -1,4 +1,3 @@
-import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -22,7 +21,7 @@ try {
   page = await connectDevelopmentRenderer(endpoint, connections)
   await assertReadyHidden(page, root)
   const granted = await invoke('plugin:notification|is_permission_granted', {})
-  console.log('PERMISSION ' + JSON.stringify(granted))
+  console.log(`PERMISSION ${JSON.stringify(granted)}`)
   const probeId = 424242
   await invoke('plugin:notification|notify', {
     options: { id: probeId, title: 'Orca POC probe', body: 'notification registration check' }

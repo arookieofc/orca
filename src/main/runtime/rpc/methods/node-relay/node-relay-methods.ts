@@ -32,21 +32,21 @@ export const NODE_RELAY_METHODS = [
     name: 'nodeRelay.updateConfig',
     permission: 'workspace',
     params: NodeRelayUpdateConfigParams,
-    handler: (params) => ({ config: getNodeRelayOrchestrator().updateConfig(params) })
+    handler: async (params) => ({ config: await getNodeRelayOrchestrator().updateConfig(params) })
   }),
 
   defineMethod({
     name: 'nodeRelay.saveTemplate',
     permission: 'workspace',
     params: NodeRelaySaveTemplateParams,
-    handler: (params) => ({ template: getNodeRelayOrchestrator().saveTemplate(params) })
+    handler: async (params) => ({ template: await getNodeRelayOrchestrator().saveTemplate(params) })
   }),
 
   defineMethod({
     name: 'nodeRelay.deleteTemplate',
     permission: 'workspace',
     params: NodeRelayDeleteTemplateParams,
-    handler: (params) => ({ ok: getNodeRelayOrchestrator().deleteTemplate(params.id) })
+    handler: async (params) => ({ ok: await getNodeRelayOrchestrator().deleteTemplate(params.id) })
   }),
 
   defineMethod({
@@ -83,7 +83,7 @@ export const NODE_RELAY_METHODS = [
     name: 'nodeRelay.deleteChain',
     permission: 'workspace',
     params: NodeRelayChainIdParams,
-    handler: (params) => ({ ok: getNodeRelayOrchestrator().deleteChain(params.id) })
+    handler: async (params) => ({ ok: await getNodeRelayOrchestrator().deleteChain(params.id) })
   }),
 
   defineMethod({
@@ -91,7 +91,7 @@ export const NODE_RELAY_METHODS = [
     permission: 'workspace',
     params: NodeRelayWorkerPullParams,
     handler: async (params) => ({
-      task: await getNodeRelayOrchestrator().getBroker().pullTask(params)
+      task: await (await getNodeRelayOrchestrator().getActiveBroker()).pullTask(params)
     })
   }),
 
@@ -100,7 +100,7 @@ export const NODE_RELAY_METHODS = [
     permission: 'workspace',
     params: NodeRelayWorkerHeartbeatParams,
     handler: async (params) => ({
-      task: await getNodeRelayOrchestrator().getBroker().heartbeatTask(params)
+      task: await (await getNodeRelayOrchestrator().getActiveBroker()).heartbeatTask(params)
     })
   }),
 
@@ -110,7 +110,9 @@ export const NODE_RELAY_METHODS = [
     params: NodeRelayWorkerAckParams,
     handler: async (params) => {
       const orch = getNodeRelayOrchestrator()
-      const task = await orch.getBroker().ackTask({
+      const task = await (
+        await orch.getActiveBroker()
+      ).ackTask({
         ...params,
         artifacts: (params.artifacts ?? []).map((a) => ({
           ...a,
@@ -128,7 +130,7 @@ export const NODE_RELAY_METHODS = [
     params: NodeRelayWorkerNackParams,
     handler: async (params) => {
       const orch = getNodeRelayOrchestrator()
-      const task = await orch.getBroker().nackTask(params)
+      const task = await (await orch.getActiveBroker()).nackTask(params)
       await orch.tick()
       return { task }
     }

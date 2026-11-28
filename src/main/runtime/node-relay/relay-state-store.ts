@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type {
   RelayBrokerConfig,
@@ -44,29 +44,40 @@ export function mergeWithBuiltinTemplates(custom: RelayTemplate[]): RelayTemplat
 export class RelayStateStore {
   private readonly filePath: string | null
   state: RelayPersistedState
+  private loadPromise: Promise<void> | null = null
+  private writeChain: Promise<void> = Promise.resolve()
 
   constructor(stateDir: string | null) {
     this.filePath = stateDir ? join(stateDir, 'relay-state.json') : null
-    this.state = this.load()
+    this.state = {
+      config: { ...DEFAULT_BROKER_CONFIG },
+      templates: [...BUILTIN_RELAY_TEMPLATES],
+      chains: []
+    }
   }
 
-  private load(): RelayPersistedState {
-    if (!this.filePath || !existsSync(this.filePath)) {
-      return {
-        config: { ...DEFAULT_BROKER_CONFIG },
-        templates: [...BUILTIN_RELAY_TEMPLATES],
-        chains: []
-      }
+  ensureLoaded(): Promise<void> {
+    if (!this.filePath) {
+      return Promise.resolve()
+    }
+    this.loadPromise ??= this.loadFromDisk()
+    return this.loadPromise
+  }
+
+  private async loadFromDisk(): Promise<void> {
+    if (!this.filePath) {
+      return
     }
     try {
-      const raw = JSON.parse(readFileSync(this.filePath, 'utf8')) as Partial<RelayPersistedState>
-      return {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: validated field-by-field immediately below with defaults and Array.isArray checks.
+      const raw = JSON.parse(await readFile(this.filePath, 'utf8')) as Partial<RelayPersistedState>
+      this.state = {
         config: normalizeBrokerConfig({ ...DEFAULT_BROKER_CONFIG, ...raw.config }),
         templates: mergeWithBuiltinTemplates(Array.isArray(raw.templates) ? raw.templates : []),
         chains: Array.isArray(raw.chains) ? raw.chains : []
       }
     } catch {
-      return {
+      this.state = {
         config: { ...DEFAULT_BROKER_CONFIG },
         templates: [...BUILTIN_RELAY_TEMPLATES],
         chains: []
@@ -74,10 +85,11 @@ export class RelayStateStore {
     }
   }
 
-  upsertTemplate(
+  async upsertTemplate(
     input: Omit<RelayTemplate, 'id' | 'createdAt' | 'updatedAt'> & { id?: string },
     ts: number
-  ): RelayTemplate {
+  ): Promise<RelayTemplate> {
+    await this.ensureLoaded()
     const id = input.id?.trim() || `tpl-${randomUUID().slice(0, 8)}`
     const existing = this.state.templates.find((t) => t.id === id)
     const tpl: RelayTemplate = {
@@ -95,27 +107,33 @@ export class RelayStateStore {
     } else {
       this.state.templates.push(tpl)
     }
-    this.save()
+    await this.save()
     return tpl
   }
 
-  deleteTemplate(id: string): boolean {
+  async deleteTemplate(id: string): Promise<boolean> {
+    await this.ensureLoaded()
     const idx = this.state.templates.findIndex((t) => t.id === id)
     if (idx === -1 || this.state.templates[idx]?.builtin) {
       return false
     }
     this.state.templates.splice(idx, 1)
-    this.save()
+    await this.save()
     return true
   }
 
-  save(): void {
-    if (!this.filePath) {
-      return
+  save(): Promise<void> {
+    const filePath = this.filePath
+    if (!filePath) {
+      return Promise.resolve()
     }
-    mkdirSync(dirname(this.filePath), { recursive: true })
-    const tmp = `${this.filePath}.tmp`
-    writeFileSync(tmp, JSON.stringify(this.state, null, 2), 'utf8')
-    renameSync(tmp, this.filePath)
+    const snapshot = JSON.stringify(this.state, null, 2)
+    this.writeChain = this.writeChain.then(async () => {
+      await mkdir(dirname(filePath), { recursive: true })
+      const tmp = `${filePath}.${randomUUID().slice(0, 8)}.tmp`
+      await writeFile(tmp, snapshot, 'utf8')
+      await rename(tmp, filePath)
+    })
+    return this.writeChain
   }
 }

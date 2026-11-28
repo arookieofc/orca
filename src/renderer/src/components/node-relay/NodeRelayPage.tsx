@@ -5,11 +5,13 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { useAppStore } from '@/store/index'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import type {
   NodeRelayStateSnapshot,
   RelayTemplate
 } from '../../../../shared/node-relay/node-relay-types'
 import { LOCAL } from '../rooms/room-types'
+import { runWithPendingState } from '../web-bots/web-bot-async-action'
 import { RelayBrokerConfigDialog } from './RelayBrokerConfigDialog'
 import { CHAIN_STATUS_LABELS, RelayChainDetailPane } from './RelayChainDetailPane'
 import { RelayStartDialog } from './RelayStartDialog'
@@ -36,24 +38,26 @@ export default function NodeRelayPage(): React.JSX.Element {
   }, [])
 
   useEffect(() => {
-    void refresh()
-    const timer = window.setInterval(() => void refresh(), 2500)
-    return () => window.clearInterval(timer)
+    return installWindowVisibilityInterval({
+      run: () => {
+        void refresh()
+      },
+      intervalMs: 2500
+    })
   }, [refresh])
 
   const selectedChain =
     state?.chains.find((c) => c.id === selectedChainId) ?? state?.chains[0] ?? null
 
   const runAction = async (fn: () => Promise<void>) => {
-    setBusy(true)
-    try {
-      await fn()
-      await refresh()
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusy(false)
-    }
+    await runWithPendingState(setBusy, async () => {
+      try {
+        await fn()
+        await refresh()
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (
@@ -89,10 +93,7 @@ export default function NodeRelayPage(): React.JSX.Element {
 
         <div className="border-b border-border px-3 py-2 text-xs">
           <div className="flex items-center justify-between">
-            <Badge
-              variant={state?.brokerHealthy ? 'secondary' : 'destructive'}
-              className="text-3xs"
-            >
+            <Badge variant={state?.brokerHealthy ? 'secondary' : 'destructive'}>
               {state?.config.mode === 'http-mq' ? '外部 HTTP MQ' : '本地模拟 Broker'}
             </Badge>
             <span className="text-muted-foreground">{state?.nodes.length ?? 0} 个节点</span>
@@ -103,7 +104,6 @@ export default function NodeRelayPage(): React.JSX.Element {
                 <Badge
                   key={n.nodeId}
                   variant="outline"
-                  className="text-3xs"
                   title={`${n.nodeId} · topics: ${n.topics.join(', ') || '-'} · ${n.online ? '在线' : '离线'}`}
                 >
                   <Server className="size-2.5" />
@@ -193,10 +193,7 @@ export default function NodeRelayPage(): React.JSX.Element {
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="truncate text-xs font-medium">{chain.name}</span>
-                  <Badge
-                    variant={chain.status === 'failed' ? 'destructive' : 'secondary'}
-                    className="text-3xs"
-                  >
+                  <Badge variant={chain.status === 'failed' ? 'destructive' : 'secondary'}>
                     {CHAIN_STATUS_LABELS[chain.status]}
                   </Badge>
                 </div>

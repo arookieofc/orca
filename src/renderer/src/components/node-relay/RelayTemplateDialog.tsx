@@ -22,12 +22,11 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import type {
-  RelayExecutorKind,
-  RelayOnFailAction,
   RelayStageDefinition,
   RelayTemplate
 } from '../../../../shared/node-relay/node-relay-types'
 import { LOCAL } from '../rooms/room-types'
+import { runWithPendingState } from '../web-bots/web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -99,29 +98,28 @@ export function RelayTemplateDialog({
       toast.error('请填写模板名称、至少一个环节以及各环节的指令')
       return
     }
-    setSaving(true)
-    try {
-      await callRuntimeRpc(LOCAL, 'nodeRelay.saveTemplate', {
-        ...(editing ? { id: editing.id } : {}),
-        name: name.trim(),
-        description: description.trim(),
-        maxHops: Math.max(1, Math.min(20, Number.parseInt(maxHops, 10) || 6)),
-        stages: stages.map((s) => ({
-          ...s,
-          topic: s.topic.trim() || (s.executor === 'local-verify' ? 'local-verify' : 'code'),
-          targetNode: s.targetNode?.trim() || null,
-          command: s.command?.trim() || null,
-          workdir: s.workdir?.trim() || null
-        }))
-      })
-      onSaved()
-      onOpenChange(false)
-      toast.success('接力模板已保存')
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSaving(false)
-    }
+    await runWithPendingState(setSaving, async () => {
+      try {
+        await callRuntimeRpc(LOCAL, 'nodeRelay.saveTemplate', {
+          ...(editing ? { id: editing.id } : {}),
+          name: name.trim(),
+          description: description.trim(),
+          maxHops: Math.max(1, Math.min(20, Number.parseInt(maxHops, 10) || 6)),
+          stages: stages.map((s) => ({
+            ...s,
+            topic: s.topic.trim() || (s.executor === 'local-verify' ? 'local-verify' : 'code'),
+            targetNode: s.targetNode?.trim() || null,
+            command: s.command?.trim() || null,
+            workdir: s.workdir?.trim() || null
+          }))
+        })
+        onSaved()
+        onOpenChange(false)
+        toast.success('接力模板已保存')
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (
@@ -161,7 +159,6 @@ export function RelayTemplateDialog({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="模板适用场景说明（可选）"
-                className="text-xs"
               />
             </div>
 
@@ -189,13 +186,17 @@ export function RelayTemplateDialog({
                       value={stage.name}
                       onChange={(e) => patchStage(idx, { name: e.target.value })}
                       placeholder="环节名"
-                      className="h-7 flex-1 text-xs font-medium"
+                      className="h-7 flex-1"
                     />
                     <Select
                       value={stage.executor}
-                      onValueChange={(v) => patchStage(idx, { executor: v as RelayExecutorKind })}
+                      onValueChange={(v) => {
+                        if (v === 'remote-mq' || v === 'local-web-bot' || v === 'local-verify') {
+                          patchStage(idx, { executor: v })
+                        }
+                      }}
                     >
-                      <SelectTrigger size="sm" density="compact" className="h-7 w-36 text-xs">
+                      <SelectTrigger size="sm" density="compact" className="h-7 w-36">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -275,15 +276,23 @@ export function RelayTemplateDialog({
                     value={stage.instruction}
                     onChange={(e) => patchStage(idx, { instruction: e.target.value })}
                     placeholder="分配给该环节节点的清晰单步任务指令"
-                    className="text-xs"
                   />
 
                   <div className="grid grid-cols-2 gap-2">
                     <Select
                       value={stage.onFail}
-                      onValueChange={(v) => patchStage(idx, { onFail: v as RelayOnFailAction })}
+                      onValueChange={(v) => {
+                        if (
+                          v === 'reject_to_step' ||
+                          v === 'retry_self' ||
+                          v === 'pause_for_human' ||
+                          v === 'fail_chain'
+                        ) {
+                          patchStage(idx, { onFail: v })
+                        }
+                      }}
                     >
-                      <SelectTrigger size="sm" density="compact" className="h-7 text-xs">
+                      <SelectTrigger size="sm" density="compact" className="h-7">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -321,7 +330,7 @@ export function RelayTemplateDialog({
             </div>
           </div>
 
-          <DialogFooter className="border-t border-border pt-3">
+          <DialogFooter>
             <Button type="button" variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
               取消
             </Button>

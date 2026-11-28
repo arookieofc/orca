@@ -17,12 +17,12 @@ try {
   const cwd = await page.evaluate(() => window.api.app.getFloatingTerminalCwd({}))
   assert.ok(
     typeof cwd === 'string' && cwd.length > 0,
-    'floating terminal cwd must be a real path, got: ' + JSON.stringify(cwd)
+    `floating terminal cwd must be a real path, got: ${JSON.stringify(cwd)}`
   )
   const directory = await page.evaluate(() => window.api.app.getFloatingMarkdownDirectory())
   assert.ok(
     typeof directory === 'string' && directory.length > 0,
-    'floating markdown directory must be a real path, got: ' + JSON.stringify(directory)
+    `floating markdown directory must be a real path, got: ${JSON.stringify(directory)}`
   )
   const trusted = await page.evaluate(() =>
     window.api.app.getFloatingTerminalCwd({ requireTrusted: true })
@@ -30,8 +30,7 @@ try {
   assert.strictEqual(
     trusted,
     directory,
-    'trusted cwd without a configured path must be the app-owned workspace: ' +
-      JSON.stringify(trusted)
+    `trusted cwd without a configured path must be the app-owned workspace: ${JSON.stringify(trusted)}`
   )
   const fallback = await page.evaluate(() =>
     window.api.app.getFloatingTerminalCwd({ path: '/definitely/not/here-orca-floating-probe' })
@@ -39,8 +38,7 @@ try {
   assert.strictEqual(
     fallback,
     directory,
-    'an unreachable configured path must fall back to the app-owned workspace: ' +
-      JSON.stringify(fallback)
+    `an unreachable configured path must fall back to the app-owned workspace: ${JSON.stringify(fallback)}`
   )
   await assertReadyHidden(page, root)
   console.log(JSON.stringify({ ok: true, cwd, directory, at: new Date().toISOString() }))

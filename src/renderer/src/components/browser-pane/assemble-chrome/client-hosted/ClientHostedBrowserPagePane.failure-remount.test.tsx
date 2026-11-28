@@ -494,6 +494,7 @@ function certificateFailure(): BrowserCertificateFailure {
 }
 
 function createWebview(): BrowserWebviewElement & { getURL: ReturnType<typeof vi.fn> } {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: <webview> host element augmented with test stubs immediately below.
   const element = document.createElement('webview') as unknown as BrowserWebviewElement & {
     getURL: ReturnType<typeof vi.fn>
   }

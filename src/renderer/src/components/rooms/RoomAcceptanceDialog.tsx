@@ -21,6 +21,7 @@ import {
   SelectValue
 } from '@/components/ui/select'
 import { runLocalWorkflowCommand, type WorkflowCommandResult } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from '../web-bots/web-bot-async-action'
 import type { RoomMember } from './room-types'
 
 type Props = {
@@ -64,22 +65,21 @@ export function RoomAcceptanceDialog({
       setError('请填写工作目录与验收命令')
       return
     }
-    setRunning(true)
     setError(null)
     setResult(null)
-    try {
-      const res = await runLocalWorkflowCommand({
-        workdir: workdir.trim(),
-        command: command.trim(),
-        shell: shell === 'auto' ? null : shell,
-        timeoutSecs: 300
-      })
-      setResult(res)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setRunning(false)
-    }
+    await runWithPendingState(setRunning, async () => {
+      try {
+        const res = await runLocalWorkflowCommand({
+          workdir: workdir.trim(),
+          command: command.trim(),
+          shell: shell === 'auto' ? null : shell,
+          timeoutSecs: 300
+        })
+        setResult(res)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   const handlePostResult = async (rejectForFix: boolean) => {
@@ -93,16 +93,15 @@ export function RoomAcceptanceDialog({
     const message = rejectForFix
       ? `${statusText}，请按以下验收日志修复并重做：\`${command.trim()}\`${outputBlock}`
       : `${statusText}：\`${command.trim()}\`${outputBlock}`
-    setPosting(true)
-    try {
-      await onPostToRoom(message, targetMemberId === 'auto' ? undefined : targetMemberId)
-      onOpenChange(false)
-      toast.success(rejectForFix ? '已打回并在房间发起修复回合' : '已回贴验收结果到房间')
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setPosting(false)
-    }
+    await runWithPendingState(setPosting, async () => {
+      try {
+        await onPostToRoom(message, targetMemberId === 'auto' ? undefined : targetMemberId)
+        onOpenChange(false)
+        toast.success(rejectForFix ? '已打回并在房间发起修复回合' : '已回贴验收结果到房间')
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

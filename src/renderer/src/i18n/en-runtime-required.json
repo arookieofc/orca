@@ -2840,20 +2840,32 @@
     "pluginsDisabledCount_one": "{{count}} community translation needs plugins turned on.",
     "pluginsDisabledCount_other": "{{count}} community translations need plugins turned on."
   },
-  "localBuild": {
-    "liveTerminals_one": "{{count}} live terminal will reconnect after restart.",
-    "liveTerminals_other": "{{count}} live terminals will reconnect after restart."
-  },
   "menu": {
-    "about": "About Orca",
-    "hide": "Hide Orca",
-    "hideOthers": "Hide Others",
-    "minimize": "Minimize",
-    "quitApp": "Quit {{appName}}",
-    "services": "Services",
-    "toggleFullScreen": "Toggle Full Screen",
-    "unhide": "Show All",
-    "zoom": "Zoom"
+    "appearance": "Appearance",
+    "edit": "Edit",
+    "exit": "Exit",
+    "exploreOrca": "Explore Orca",
+    "file": "File",
+    "forceReload": "Force Reload",
+    "gettingStarted": "Getting Started with Orca",
+    "help": "Help",
+    "openWorktreePalette": "Open Worktree Palette",
+    "paste": "Paste",
+    "reload": "Reload",
+    "reportCrash": "Report Crash...",
+    "resetSize": "Reset Size",
+    "selectAll": "Select All",
+    "showAutomationsButton": "Show Automations Button",
+    "showMobileButton": "Show Orca Mobile Button",
+    "showStatusBar": "Show Status Bar",
+    "showTasksButton": "Show Tasks Button",
+    "showTitlebarAppName": "Show Titlebar App Name",
+    "toggleLeftSidebar": "Toggle Left Sidebar",
+    "toggleRightSidebar": "Toggle Right Sidebar",
+    "view": "View",
+    "window": "Window",
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out"
   },
   "pet": {
     "defaultLabels": {
@@ -2921,17 +2933,6 @@
       "selfPairingCode": "This pairing code is for this Orca itself. Generate the code on the other computer instead.",
       "sshAccessChangePending": "This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
       "sshAccessLinked": "Unlink this server's SSH access under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it."
-    }
-  },
-  "runtimeRpc": {
-    "startupFailure": {
-      "guidance": {
-        "addressInUse": "Another process may be holding the port. Restart Orca to try again.",
-        "invalidPath": "Orca's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart Orca.",
-        "permissionDenied": "Orca couldn't write its runtime file. Check permissions on Orca's data folder, then restart.",
-        "storageUnavailable": "Your disk may be full or read-only. Free up space, then restart Orca.",
-        "unknown": "Restart Orca to try again."
-      }
     }
   },
   "sessionSearch": {

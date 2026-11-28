@@ -48,7 +48,6 @@ on:
       - 'config/scripts/native-build/windows/windows-process-tree-gyp-rebuild.mjs'
       - 'src/shared/remote-runtime/orcad-lifecycle/windows-breakaway-launch.ts'
       - 'src/main/orcad/runtime-launch/windows-breakaway-launcher*.ts'
-      - 'src/main/ipc/ssh/ssh-host-server-*.ts'
       # The deploy runs over this SSH transport.
       - 'src/main/ssh/connection/**'
       - 'src/main/ssh/file-transfer/ssh-connection-file-transfers.ts'
@@ -62,7 +61,6 @@ on:
       - 'src/main/ssh/remote-exec/ssh-posix-command-wrapper.ts'
       - 'src/shared/shell/launch/shell-argument-quoting.ts'
       - '!src/**/*.test.ts'
-      - 'src/main/managed-server/host-state/orcad-windows-host-lane.test.ts'
       - 'tests/e2e/remote/managed-ssh/host-lifecycle/orcad-convert-host.ts'
       - 'tests/e2e/remote/managed-ssh/host-lifecycle/orcad-convert-flow.ts'
       - 'tests/e2e/remote/managed-ssh/host-lifecycle/orcad-upgrade-profile.ts'

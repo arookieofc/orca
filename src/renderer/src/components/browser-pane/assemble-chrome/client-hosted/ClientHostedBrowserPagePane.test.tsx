@@ -323,6 +323,7 @@ function createWebview(): {
   setUrl(url: string): void
   setTitle(title: string): void
 } {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: <webview> host element augmented with test stubs immediately below.
   const webview = document.createElement('webview') as BrowserWebviewElement
   let url = 'about:blank'
   let title = 'New Tab'

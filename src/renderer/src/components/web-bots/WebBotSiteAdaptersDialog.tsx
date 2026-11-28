@@ -18,6 +18,7 @@ import {
   saveWebBotSiteAdapterOverrides,
   type SiteAdaptersSnapshot
 } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -49,34 +50,32 @@ export function WebBotSiteAdaptersDialog({ open, onOpenChange }: Props): React.J
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
-    setBusy(true)
     setError(null)
-    try {
-      const updated = await saveWebBotSiteAdapterOverrides(jsonText)
-      setSnapshot(updated)
-      setJsonText(updated.overrideJson || JSON.stringify(updated.adapters, null, 2))
-      toast.success('站点适配器配置已保存并热生效')
-      onOpenChange(false)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusy(false)
-    }
+    await runWithPendingState(setBusy, async () => {
+      try {
+        const updated = await saveWebBotSiteAdapterOverrides(jsonText)
+        setSnapshot(updated)
+        setJsonText(updated.overrideJson || JSON.stringify(updated.adapters, null, 2))
+        toast.success('站点适配器配置已保存并热生效')
+        onOpenChange(false)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   const handleReset = async () => {
-    setBusy(true)
     setError(null)
-    try {
-      const resetSnap = await resetWebBotSiteAdapterOverrides()
-      setSnapshot(resetSnap)
-      setJsonText(JSON.stringify(resetSnap.adapters, null, 2))
-      toast.success('已恢复内置站点适配器')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusy(false)
-    }
+    await runWithPendingState(setBusy, async () => {
+      try {
+        const resetSnap = await resetWebBotSiteAdapterOverrides()
+        setSnapshot(resetSnap)
+        setJsonText(JSON.stringify(resetSnap.adapters, null, 2))
+        toast.success('已恢复内置站点适配器')
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

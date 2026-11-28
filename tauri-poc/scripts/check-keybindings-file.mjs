@@ -19,7 +19,7 @@ try {
   assert.ok(
     snapshot.path.endsWith('.orca\\keybindings.json') ||
       snapshot.path.endsWith('.orca/keybindings.json'),
-    'snapshot.path must point at the user keybindings file, got ' + snapshot.path
+    `snapshot.path must point at the user keybindings file, got ${snapshot.path}`
   )
   assert.notStrictEqual(
     snapshot.path,

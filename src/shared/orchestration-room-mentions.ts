@@ -64,7 +64,9 @@ export function roomMentionSpans(
     .sort((a, b) => b.name.length - a.name.length)
   const spans: RoomMentionSpan[] = []
   for (let at = value.indexOf('@'); at !== -1; at = value.indexOf('@', at + 1)) {
-    if (at > 0 && ADDRESS_BEFORE.test(value[at - 1])) continue
+    if (at > 0 && ADDRESS_BEFORE.test(value[at - 1])) {
+      continue
+    }
     // "@all" and friends: the leading word is checked before member names, so a member
     // named "all" is refused upstream and "@all" always fans out.
     const rest = value.slice(at + 1)
@@ -80,14 +82,22 @@ export function roomMentionSpans(
     let member: RoomMentionable | undefined
     if (!isAll) {
       member = byLength.find((m) => fitsAt(rest, 0, m.name))
-      if (member) consumed = member.name.length
+      if (member) {
+        consumed = member.name.length
+      }
     }
-    if (consumed === 0 && !isAll) continue
+    if (consumed === 0 && !isAll) {
+      continue
+    }
     const end = at + 1 + (isAll ? consumed : member ? member.name.length : 0)
-    if (end <= at + 1) continue
-    if (overlaps(skip, at, end)) continue
-    if (isAll) spans.push({ start: at, end, all: true })
-    else if (member) spans.push({ start: at, end, member })
+    if (end <= at + 1 || overlaps(skip, at, end)) {
+      continue
+    }
+    if (isAll) {
+      spans.push({ start: at, end, all: true })
+    } else if (member) {
+      spans.push({ start: at, end, member })
+    }
   }
   return spans.sort((a, b) => a.start - b.start)
 }
@@ -95,7 +105,9 @@ export function roomMentionSpans(
 function referenceSpans(text: string, labels: readonly string[]) {
   const spans: { start: number; end: number; label: string }[] = []
   for (const label of [...labels].sort((a, b) => b.length - a.length)) {
-    if (!label) continue
+    if (!label) {
+      continue
+    }
     const needle = `@${label}`
     for (let at = text.indexOf(needle); at !== -1; at = text.indexOf(needle, at + 1)) {
       const end = at + needle.length
@@ -116,8 +128,12 @@ function referenceSpans(text: string, labels: readonly string[]) {
 /** What a member may be named, so "@<name>" reads one way only. */
 export function roomMemberNameProblem(name: string): string | undefined {
   const text = String(name ?? '').trim()
-  if (text === '') return 'A member needs a name'
-  if (/[@`\r\n]/.test(text)) return 'A member name cannot contain @, ` or a line break'
+  if (text === '') {
+    return 'A member needs a name'
+  }
+  if (/[@`\r\n]/.test(text)) {
+    return 'A member name cannot contain @, ` or a line break'
+  }
   if ((ROOM_ALL_WORDS as readonly string[]).includes(text.toLowerCase())) {
     return `"${text}" calls everyone in a group, so it cannot be a member name`
   }
@@ -136,8 +152,9 @@ export function roomMentionsIn(
   const found: RoomMentionable[] = []
   let all = false
   for (const span of roomMentionSpans(text, members, options)) {
-    if (span.all) all = true
-    else if (
+    if (span.all) {
+      all = true
+    } else if (
       span.member &&
       span.member.id !== options.speakerId &&
       !found.some((m) => m.id === span.member!.id)

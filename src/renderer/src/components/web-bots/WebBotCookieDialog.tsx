@@ -18,6 +18,7 @@ import {
   type AccountRecord,
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -50,36 +51,34 @@ export function WebBotCookieDialog({
     if (!account) {
       return
     }
-    setBusy(true)
     setError(null)
-    try {
-      const snapshot = await importWebBotCookies(account.providerId, account.uuid, rawCookies)
-      onUpdated(snapshot)
-      onOpenChange(false)
-      toast.success('Cookie 已导入并刷新页面')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusy(false)
-    }
+    await runWithPendingState(setBusy, async () => {
+      try {
+        const snapshot = await importWebBotCookies(account.providerId, account.uuid, rawCookies)
+        onUpdated(snapshot)
+        onOpenChange(false)
+        toast.success('Cookie 已导入并刷新页面')
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   const handleExport = async () => {
     if (!account) {
       return
     }
-    setExporting(true)
     setError(null)
-    try {
-      const json = await exportWebBotCookies(account.providerId, account.uuid)
-      setRawCookies(json)
-      await navigator.clipboard.writeText(json)
-      toast.success('已导出当前账号 Cookie 并复制到剪贴板')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setExporting(false)
-    }
+    await runWithPendingState(setExporting, async () => {
+      try {
+        const json = await exportWebBotCookies(account.providerId, account.uuid)
+        setRawCookies(json)
+        await navigator.clipboard.writeText(json)
+        toast.success('已导出当前账号 Cookie 并复制到剪贴板')
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

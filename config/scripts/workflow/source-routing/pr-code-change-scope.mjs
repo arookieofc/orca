@@ -80,7 +80,6 @@ const GIT_COMPAT_PREFIXES = [
 
 // Scope real Codex contract to read-repair/transport plus wrapper --no-daemon, project trust and hook approvals in managed/user homes.
 const CODEX_INDEX_HEAL_CONTRACT_PREFIXES = [
-  'src/main/codex/hooks/definitions/codex-hook-file-entry-binary-contract',
   'src/main/codex/trust/hooks/codex-hook-trust-',
   'src/main/codex/trust/grants/codex-hook-trust-',
   'src/main/codex/trust/hooks/codex-hook-approval-first-write',

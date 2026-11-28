@@ -17,7 +17,6 @@ export const SHELL_PREFIXES = [
   'src/main/runtime/terminal/wait/tui-idle-evidence-source.ts',
   'src/main/runtime/terminal/wait/tui-idle-evidence.ts',
   'src/main/runtime/terminal/wait/tui-idle-zsh-preexec-hook-order.live-shell.test.ts',
-  'src/main/startup/shell-environment/shell-probe-terminal-detach',
   'src/main/startup/shell-environment/shell-probe-lifetime',
   'src/main/startup/shell-environment/hydrate-shell-path',
   'src/main/startup/shell-environment/login-shell-environment',

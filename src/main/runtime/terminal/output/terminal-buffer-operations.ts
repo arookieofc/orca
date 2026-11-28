@@ -25,6 +25,23 @@ import {
 import type { RuledScreen } from '../wait/screen-input-veto'
 import type { AgentStatus } from '../../../../shared/agent-status/title/agent-title-core'
 
+type SerializedTerminalBufferSnapshot = {
+  data: string
+  frameRestoreAnsi?: string
+  cols: number
+  rows: number
+  seq?: number
+  cwd?: string | null
+  lastTitle?: string
+  source?: 'headless' | 'renderer'
+  oscLinks?: TerminalOscLinkRange[]
+  alternateScreen?: boolean
+  scrollbackAnsi?: string
+  pendingEscapeTailAnsi?: string
+  kittyKeyboardFlags?: number
+  terminalOwner?: 'shell'
+}
+
 export abstract class OrcaRuntimeWithSerializeMainTerminalBuffer extends OrcaRuntimeWithNotifyRemoteTerminalViewPresenceChanged {
   protected abstract readCaughtUpRuledScreen(ptyId: string): RuledScreen | null
   protected abstract serializePreferredRestoredTerminalBuffer(
@@ -36,38 +53,11 @@ export abstract class OrcaRuntimeWithSerializeMainTerminalBuffer extends OrcaRun
   protected abstract serializeHeadlessTerminalBuffer(
     ptyId: string,
     opts?: { scrollbackRows?: number; includeEmpty?: boolean }
-  ): Promise<{
-    data: string
-    cols: number
-    rows: number
-    cwd?: string | null
-    lastTitle?: string
-    seq?: number
-    source?: 'headless'
-    oscLinks?: TerminalOscLinkRange[]
-    alternateScreen?: boolean
-    scrollbackAnsi?: string
-    kittyKeyboardFlags?: number
-    terminalOwner?: 'shell'
-    // Restore dangling escapes after all resets so the next live chunk completes them (#7329).
-    pendingEscapeTailAnsi?: string
-  } | null>
+  ): Promise<SerializedTerminalBufferSnapshot | null>
   abstract serializeRendererTerminalBuffer(
     ptyId: string,
     opts?: { scrollbackRows?: number }
-  ): Promise<{
-    data: string
-    frameRestoreAnsi?: string
-    cols: number
-    rows: number
-    seq?: number
-    cwd?: string | null
-    lastTitle?: string
-    source?: 'renderer'
-    oscLinks?: TerminalOscLinkRange[]
-    pendingEscapeTailAnsi?: string
-    kittyKeyboardFlags?: number
-  } | null>
+  ): Promise<SerializedTerminalBufferSnapshot | null>
   protected abstract serializeProviderTerminalBuffer(
     ptyId: string,
     opts?: { scrollbackRows?: number },
@@ -90,42 +80,14 @@ export abstract class OrcaRuntimeWithSerializeMainTerminalBuffer extends OrcaRun
   serializeMainTerminalBuffer(
     ptyId: string,
     opts: { scrollbackRows?: number } = {}
-  ): Promise<{
-    data: string
-    frameRestoreAnsi?: string
-    cols: number
-    rows: number
-    seq?: number
-    cwd?: string | null
-    lastTitle?: string
-    source?: 'headless' | 'renderer'
-    oscLinks?: TerminalOscLinkRange[]
-    alternateScreen?: boolean
-    scrollbackAnsi?: string
-    pendingEscapeTailAnsi?: string
-    terminalOwner?: 'shell'
-  } | null> {
+  ): Promise<SerializedTerminalBufferSnapshot | null> {
     return this.serializeHeadlessTerminalBuffer(ptyId, { ...opts, includeEmpty: true })
   }
 
   async serializeHiddenOutputRecoveryBuffer(
     ptyId: string,
     opts: { scrollbackRows?: number } = {}
-  ): Promise<{
-    data: string
-    frameRestoreAnsi?: string
-    cols: number
-    rows: number
-    cwd?: string | null
-    lastTitle?: string
-    seq?: number
-    source?: 'headless' | 'renderer'
-    oscLinks?: TerminalOscLinkRange[]
-    alternateScreen?: boolean
-    scrollbackAnsi?: string
-    pendingEscapeTailAnsi?: string
-    terminalOwner?: 'shell'
-  } | null> {
+  ): Promise<SerializedTerminalBufferSnapshot | null> {
     const restoredSnapshot = await this.serializePreferredRestoredTerminalBuffer(ptyId, opts)
     if (restoredSnapshot) {
       return restoredSnapshot

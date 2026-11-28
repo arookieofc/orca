@@ -21,6 +21,7 @@ import {
   type ProxyTestResult,
   type WebBotsSnapshot
 } from '@/web/tauri-native-web-bots'
+import { runWithPendingState } from './web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -63,48 +64,46 @@ export function WebBotAccountDialog({
   }, [open, editingAccount])
 
   const handleTestProxy = async () => {
-    setTestingProxy(true)
     setProxyResult(null)
-    try {
-      const result = await testWebBotProxy(providerId, proxyUrl.trim() || null)
-      setProxyResult(result)
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setTestingProxy(false)
-    }
+    await runWithPendingState(setTestingProxy, async () => {
+      try {
+        const result = await testWebBotProxy(providerId, proxyUrl.trim() || null)
+        setProxyResult(result)
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSaving(true)
     setError(null)
-    try {
-      const snapshot = editingAccount
-        ? await updateWebBotAccount({
-            providerId: editingAccount.providerId,
-            uuid: editingAccount.uuid,
-            alias: alias.trim(),
-            proxyUrl: proxyUrl.trim() || null,
-            timezone: timezone.trim() || null,
-            sshHost: sshHost.trim() || null
-          })
-        : await addWebBotAccount({
-            providerId,
-            alias: alias.trim(),
-            proxyUrl: proxyUrl.trim() || null,
-            timezone: timezone.trim() || null,
-            rawCookies: rawCookies.trim() || null,
-            sshHost: sshHost.trim() || null
-          })
-      onUpdated(snapshot)
-      onOpenChange(false)
-      toast.success(editingAccount ? '账号设置已更新' : '已创建隔离账号')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSaving(false)
-    }
+    await runWithPendingState(setSaving, async () => {
+      try {
+        const snapshot = editingAccount
+          ? await updateWebBotAccount({
+              providerId: editingAccount.providerId,
+              uuid: editingAccount.uuid,
+              alias: alias.trim(),
+              proxyUrl: proxyUrl.trim() || null,
+              timezone: timezone.trim() || null,
+              sshHost: sshHost.trim() || null
+            })
+          : await addWebBotAccount({
+              providerId,
+              alias: alias.trim(),
+              proxyUrl: proxyUrl.trim() || null,
+              timezone: timezone.trim() || null,
+              rawCookies: rawCookies.trim() || null,
+              sshHost: sshHost.trim() || null
+            })
+        onUpdated(snapshot)
+        onOpenChange(false)
+        toast.success(editingAccount ? '账号设置已更新' : '已创建隔离账号')
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })
   }
 
   return (

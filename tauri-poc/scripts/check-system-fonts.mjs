@@ -20,7 +20,7 @@ try {
   assert.deepStrictEqual(fonts, sorted, 'families must arrive sorted like Electron')
   assert.ok(
     fonts.includes('Consolas') || fonts.includes('Cascadia Mono'),
-    'expected a stock Windows family in ' + fonts.slice(0, 8).join(', ')
+    `expected a stock Windows family in ${fonts.slice(0, 8).join(', ')}`
   )
   await assertReadyHidden(page, root)
   console.log(JSON.stringify({ ok: true, count: fonts.length, at: new Date().toISOString() }))

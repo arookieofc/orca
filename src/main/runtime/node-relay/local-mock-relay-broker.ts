@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type {
   RelayArtifactRef,
@@ -26,19 +26,31 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
   private readonly filePath: string | null
   private data: BrokerPersistedData = { tasks: [], nodes: [] }
   private readonly now: () => number
+  private loadPromise: Promise<void> | null = null
+  private writeChain: Promise<void> = Promise.resolve()
 
   constructor(stateDir: string | null, now = () => Date.now()) {
     this.filePath = stateDir ? join(stateDir, 'mock-broker.json') : null
     this.now = now
-    this.load()
   }
 
-  private load(): void {
-    if (!this.filePath || !existsSync(this.filePath)) {
+  private ensureLoaded(): Promise<void> {
+    if (!this.filePath) {
+      return Promise.resolve()
+    }
+    this.loadPromise ??= this.loadFromDisk()
+    return this.loadPromise
+  }
+
+  private async loadFromDisk(): Promise<void> {
+    if (!this.filePath) {
       return
     }
     try {
-      const parsed = JSON.parse(readFileSync(this.filePath, 'utf8')) as Partial<BrokerPersistedData>
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: array fields are guarded with Array.isArray immediately below.
+      const parsed = JSON.parse(
+        await readFile(this.filePath, 'utf8')
+      ) as Partial<BrokerPersistedData>
       this.data = {
         tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
         nodes: Array.isArray(parsed.nodes) ? parsed.nodes : []
@@ -48,14 +60,19 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     }
   }
 
-  private save(): void {
-    if (!this.filePath) {
-      return
+  private save(): Promise<void> {
+    const filePath = this.filePath
+    if (!filePath) {
+      return Promise.resolve()
     }
-    mkdirSync(dirname(this.filePath), { recursive: true })
-    const tmp = `${this.filePath}.tmp`
-    writeFileSync(tmp, JSON.stringify(this.data, null, 2), 'utf8')
-    renameSync(tmp, this.filePath)
+    const snapshot = JSON.stringify(this.data, null, 2)
+    this.writeChain = this.writeChain.then(async () => {
+      await mkdir(dirname(filePath), { recursive: true })
+      const tmp = `${filePath}.${randomUUID().slice(0, 8)}.tmp`
+      await writeFile(tmp, snapshot, 'utf8')
+      await rename(tmp, filePath)
+    })
+    return this.writeChain
   }
 
   private touchNode(nodeId: string, topics: string[] | null, currentTaskId?: string | null): void {
@@ -99,6 +116,7 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
   }
 
   async publishTask(input: PublishBrokerTaskInput): Promise<RelayBrokerTask> {
+    await this.ensureLoaded()
     const ts = this.now()
     if (input.dedupeKey) {
       const existing = this.data.tasks.find((t) => t.dedupeKey === input.dedupeKey)
@@ -129,11 +147,12 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
       updatedAt: ts
     }
     this.data.tasks.push(task)
-    this.save()
+    await this.save()
     return { ...task }
   }
 
   async pullTask(input: { nodeId: string; topics: string[] }): Promise<RelayBrokerTask | null> {
+    await this.ensureLoaded()
     const nodeId = input.nodeId.trim()
     if (!nodeId) {
       throw new Error('nodeId is required')
@@ -157,7 +176,7 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     if (!picked) {
       this.touchNode(nodeId, [...topicSet])
       if (expiredChanged || this.filePath) {
-        this.save()
+        await this.save()
       }
       return null
     }
@@ -169,7 +188,7 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     picked.attempts += 1
     picked.updatedAt = ts
     this.touchNode(nodeId, [...topicSet], picked.id)
-    this.save()
+    await this.save()
     return { ...picked }
   }
 
@@ -192,6 +211,7 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     attempt: number
     progress?: string
   }): Promise<RelayBrokerTask> {
+    await this.ensureLoaded()
     const task = this.assertFencedLease(input.taskId, input.nodeId, input.attempt)
     const ts = this.now()
     task.leaseUntil = ts + task.leaseSeconds * 1000
@@ -200,7 +220,7 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     }
     task.updatedAt = ts
     this.touchNode(input.nodeId, null, task.id)
-    this.save()
+    await this.save()
     return { ...task }
   }
 
@@ -212,6 +232,7 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     output: string
     artifacts?: RelayArtifactRef[]
   }): Promise<RelayBrokerTask> {
+    await this.ensureLoaded()
     const task = this.assertFencedLease(input.taskId, input.nodeId, input.attempt)
     const ts = this.now()
     task.status = 'done'
@@ -221,7 +242,7 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     task.error = null
     task.updatedAt = ts
     this.touchNode(input.nodeId, null, null)
-    this.save()
+    await this.save()
     return { ...task }
   }
 
@@ -231,6 +252,7 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     attempt: number
     reason: string
   }): Promise<RelayBrokerTask> {
+    await this.ensureLoaded()
     const task = this.assertFencedLease(input.taskId, input.nodeId, input.attempt)
     const ts = this.now()
     task.error = input.reason
@@ -240,11 +262,12 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     task.status = task.attempts >= task.maxAttempts ? 'dead' : 'pending'
     task.updatedAt = ts
     this.touchNode(input.nodeId, null, null)
-    this.save()
+    await this.save()
     return { ...task }
   }
 
   async cancelTask(taskId: string): Promise<RelayBrokerTask | null> {
+    await this.ensureLoaded()
     const task = this.data.tasks.find((t) => t.id === taskId)
     if (!task) {
       return null
@@ -252,20 +275,22 @@ export class LocalMockRelayBroker implements RelayBrokerClient {
     if (task.status === 'pending' || task.status === 'leased') {
       task.status = 'cancelled'
       task.updatedAt = this.now()
-      this.save()
+      await this.save()
     }
     return { ...task }
   }
 
   async getTask(taskId: string): Promise<RelayBrokerTask | null> {
+    await this.ensureLoaded()
     if (this.settleExpiredLeases()) {
-      this.save()
+      await this.save()
     }
     const found = this.data.tasks.find((t) => t.id === taskId)
     return found ? { ...found } : null
   }
 
   async listNodes(): Promise<RelayNodeSummary[]> {
+    await this.ensureLoaded()
     const ts = this.now()
     return this.data.nodes.map((node) => ({
       nodeId: node.nodeId,

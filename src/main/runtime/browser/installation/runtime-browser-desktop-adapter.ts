@@ -168,9 +168,11 @@ type SlotHost = { [SLOT]?: RuntimeBrowserDesktopAdapter | null }
 export function setRuntimeBrowserDesktopAdapter(
   adapter: RuntimeBrowserDesktopAdapter | null
 ): void {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: globalThis symbol slot stores only RuntimeBrowserDesktopAdapter.
   ;(globalThis as unknown as SlotHost)[SLOT] = adapter
 }
 
 export function getRuntimeBrowserDesktopAdapter(): RuntimeBrowserDesktopAdapter {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: SLOT is written exclusively by setRuntimeBrowserDesktopAdapter.
   return (globalThis as unknown as SlotHost)[SLOT] ?? inertBrowserDesktopAdapter
 }

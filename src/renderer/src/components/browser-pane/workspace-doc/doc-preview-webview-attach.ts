@@ -36,6 +36,7 @@ export function attachDocPreviewWebview({
   onTitleUpdated: (event: BrowserWebviewPageTitleUpdatedEvent) => void
   onViewportMessage: (event: { message?: string }) => void
 }): { webview: BrowserWebviewElement; detach: () => void; reload: () => void } {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: document.createElement('webview') returns a BrowserWebviewElement host proxy.
   const webview = document.createElement('webview') as BrowserWebviewElement
   // Trusted link clicks are intercepted by preload; target=_blank needs no popup permission.
   webview.setAttribute('partition', DOC_PREVIEW_PARTITION)

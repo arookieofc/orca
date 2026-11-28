@@ -53,6 +53,7 @@ export const NODE_RELAY_HANDLERS: Record<string, CommandHandler> = {
     let stages: RelayStageDefinition[] | undefined
     if (stagesFile) {
       const resolved = isAbsolute(stagesFile) ? stagesFile : join(cwd, stagesFile)
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stages JSON file is validated server-side by nodeRelay.startChain.
       stages = JSON.parse(await readFile(resolved, 'utf8')) as RelayStageDefinition[]
     }
     const rawHops = getOptionalStringFlag(flags, 'max-hops')

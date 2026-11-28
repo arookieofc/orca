@@ -27,12 +27,12 @@ import {
 } from '../../../../shared/terminal/pty/admission/spawn-admission-contract'
 import { isUnknownRequestTypeError } from '../../endpoint/identity/daemon-endpoint-errors'
 import type { AutomaticWorkRequestType } from '../../admission/daemon-automatic-work-protocol'
-import type {
-  DaemonAsyncIoHealth,
-  DaemonAsyncIoStatus
-} from '../../../../shared/terminal/daemon/daemon-async-io-health'
-import { observeDaemonAsyncIoHealth } from '../../observability/daemon-async-io-telemetry-event'
-import { sameEndpointIdentity } from '../../endpoint/identity/daemon-endpoint-incarnation'
+import type { DaemonAsyncIoStatus } from '../../../../shared/terminal/daemon/daemon-async-io-health'
+import {
+  classifyAsyncIoHealthError,
+  parseAsyncIoHealthReply,
+  parseFullDiskAccessReply
+} from './daemon-pty-status-queries'
 
 export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPtyProvider {
   constructor(opts: DaemonPtyAdapterOptions) {
@@ -94,30 +94,15 @@ export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPty
     const identity = this.client.getDaemonIdentity()
     try {
       const health = await this.client.request<unknown>('asyncIoHealth', undefined, 7_000)
-      if (
-        health &&
-        typeof health === 'object' &&
-        'state' in health &&
-        (health.state === 'healthy' || health.state === 'stalled') &&
-        'pendingMs' in health &&
-        typeof health.pendingMs === 'number' &&
-        Number.isFinite(health.pendingMs) &&
-        health.pendingMs >= 0
-      ) {
-        const result: DaemonAsyncIoHealth = { state: health.state, pendingMs: health.pendingMs }
-        // A reply that crossed a reconnect cannot be attributed to either incarnation.
-        const current = this.client.getDaemonIdentity()
-        if (identity && current && sameEndpointIdentity(identity, current)) {
-          observeDaemonAsyncIoHealth(identity, this.protocolVersion, result)
-        }
-        return result
-      }
+      return parseAsyncIoHealthReply(
+        health,
+        identity,
+        this.client.getDaemonIdentity(),
+        this.protocolVersion
+      )
     } catch (error) {
-      if (isUnknownRequestTypeError(error)) {
-        return { state: 'unsupported' }
-      }
+      return classifyAsyncIoHealthError(error)
     }
-    return { state: 'unverifiable' }
   }
 
   async getFullDiskAccessStatus(): Promise<DeveloperPermissionStatus> {
@@ -125,17 +110,13 @@ export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPty
       return 'unknown'
     }
     try {
-      const result = await this.client.request<unknown>('fullDiskAccessStatus', undefined, 3000)
-      if (result && typeof result === 'object' && 'status' in result) {
-        const { status } = result
-        if (status === 'granted' || status === 'denied' || status === 'unsupported') {
-          return status
-        }
-      }
+      return parseFullDiskAccessReply(
+        await this.client.request<unknown>('fullDiskAccessStatus', undefined, 3000)
+      )
     } catch {
       // Older daemons and lost host contact cannot establish a permission verdict.
+      return 'unknown'
     }
-    return 'unknown'
   }
 
   /** Identity of the daemon behind this adapter; null until hello completes or after a disconnect. */
@@ -243,8 +224,12 @@ export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPty
         // A terminate never exits 0 (awin: -1 per bridge pane; `exit`/`exit 0` gave 0): a clean exit is
         // the user's own, so it closes at once, without the settle wait or classification.
         if (wslDistro && event.payload.code !== 0 && isProvenProcessExit(event.payload.code)) {
-          const exitAt = performance.now()
-          void this.finishWslBridgeExit(event.sessionId, event.payload, wslDistro, exitAt)
+          void this.finishWslBridgeExit(
+            event.sessionId,
+            event.payload,
+            wslDistro,
+            performance.now()
+          )
           return
         }
         this.finishExit(event.sessionId, event.payload)
@@ -254,9 +239,7 @@ export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPty
 
   private finishExit(sessionId: string, exit: Omit<DaemonPtyRouterExitEvent, 'id'>): void {
     this.clearExitedSessionState(sessionId, exit.code, exit.incarnationId)
-    emitPtyListeners(this.exitListeners, (listener) =>
-      listener(createPtyExitPayload(sessionId, exit))
-    )
+    emitPtyListeners(this.exitListeners, (l) => l(createPtyExitPayload(sessionId, exit)))
   }
 
   /** A bridge pane whose distro went away is host loss: it keeps its tab and restorable history. */
@@ -298,9 +281,7 @@ export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPty
     this.clearExitedSessionState(sessionId, hostLoss.code, hostLoss.incarnationId, {
       closeHistory: false
     })
-    emitPtyListeners(this.exitListeners, (listener) =>
-      listener(createPtyExitPayload(sessionId, hostLoss))
-    )
+    emitPtyListeners(this.exitListeners, (l) => l(createPtyExitPayload(sessionId, hostLoss)))
   }
 
   async getAutomaticWorkStatus(): Promise<AutomaticWorkStatus | null> {

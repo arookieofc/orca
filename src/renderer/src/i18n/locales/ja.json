@@ -900,7 +900,6 @@
     "reportCrash": "クラッシュを報告…",
     "file": "ファイル",
     "exit": "終了",
-    "quitApp": "{{appName}} を終了",
     "edit": "編集",
     "appearance": "外観",
     "toggleLeftSidebar": "左サイドバーの表示/非表示",
@@ -913,7 +912,6 @@
     "view": "表示",
     "reload": "リロード",
     "forceReload": "強制リロード",
-    "toggleDevTools": "開発者ツールの切り替え",
     "resetSize": "サイズをリセット",
     "zoomIn": "ズームイン",
     "zoomOut": "ズームアウト",
@@ -922,20 +920,7 @@
     "help": "ヘルプ",
     "paste": "貼り付け",
     "copy": "コピー",
-    "selectAll": "すべて選択",
-    "quitAndStopAllSessions": "完全に終了…",
-    "quitAndStopAllSessionsTooltip": "実行中の Agent を含む、すべてのターミナルセッションも停止します。通常の終了ではセッションは実行されたままになり、次回起動時に Orca が再接続します。",
-    "about": "Orca について",
-    "cut": "切り取り",
-    "hide": "Orca を非表示",
-    "hideOthers": "ほかを非表示",
-    "minimize": "最小化",
-    "redo": "やり直す",
-    "services": "サービス",
-    "toggleFullScreen": "フルスクリーンの切り替え",
-    "undo": "元に戻す",
-    "unhide": "すべて表示",
-    "zoom": "ズーム"
+    "selectAll": "すべて選択"
   },
   "tray": {
     "openOrca": "Orca を開く",
@@ -19460,49 +19445,13 @@
           "insertColumnLeft": "左に列を挿入",
           "insertColumnRight": "右に列を挿入",
           "deleteColumn": "列を削除",
-          "deleteTable": "テーブルを削除",
-          "addLink": "リンクを追加",
-          "format": "書式",
-          "bold": "太字",
-          "italic": "イタリック",
-          "strike": "取り消し線",
-          "inlineCode": "インラインコード",
-          "codeBlock": "コードブロック",
-          "quote": "引用",
-          "paragraph": "段落",
-          "bodyText": "本文",
-          "heading1": "見出し 1",
-          "heading2": "見出し 2",
-          "heading3": "見出し 3",
-          "heading4": "見出し 4",
-          "heading5": "見出し 5",
-          "bulletList": "箇条書きリスト",
-          "numberedList": "番号付きリスト",
-          "checklist": "チェックリスト",
-          "insert": "挿入",
-          "link": "リンク",
-          "image": "画像",
-          "divider": "区切り線",
-          "paste": "貼り付け",
-          "pasteAsPlainText": "プレーンテキストとして貼り付け",
-          "addToDictionary": "辞書に追加"
+          "deleteTable": "テーブルを削除"
         },
         "dashboard": {
           "popout": {
             "window": {
               "title": "Orca Agent ダッシュボード"
             }
-          }
-        }
-      },
-      "ipc": {
-        "diagnostics": {
-          "uploadConfirm": {
-            "send": "送信",
-            "cancel": "キャンセル",
-            "title": "このファイルをサポートに送信しますか？",
-            "message": "確認済みの、機密情報を伏せたアプリ診断ファイルをアップロードします。",
-            "detail": "診断 ID: {{id}}\n診断レコード: {{records}}\nサイズ: {{sizeKb}} KB"
           }
         }
       }
@@ -22155,22 +22104,6 @@
       "profile": "プロファイル"
     }
   },
-  "runtimeRpc": {
-    "startupFailure": {
-      "unknownCause": "これ以上のエラー詳細は取得できませんでした。",
-      "continueButton": "CLI なしで続行",
-      "title": "Orca CLI を利用できません",
-      "message": "Orca はローカルコマンドの通信経路を開始できませんでした。",
-      "detail": "Orca は引き続き使用できますが、このセッションでは orca status や orca terminal などのコマンドとオーケストレーションを利用できません。\n\n{{guidance}}\n\n原因: {{cause}}",
-      "guidance": {
-        "permissionDenied": "Orca はランタイムファイルを書き込めませんでした。Orca のデータフォルダーの権限を確認してから、再起動してください。",
-        "storageUnavailable": "ディスクの空き容量がないか、読み取り専用になっている可能性があります。空き容量を確保してから、Orca を再起動してください。",
-        "invalidPath": "Orca のデータフォルダーが存在しないか、移動されたか、パスが長すぎる可能性があります。復元するか短いパスに変更してから、Orca を再起動してください。",
-        "addressInUse": "別のプロセスがポートを使用している可能性があります。Orca を再起動してから、もう一度お試しください。",
-        "unknown": "Orca を再起動してから、もう一度お試しください。"
-      }
-    }
-  },
   "agentsSidebarIntro": {
     "migrated": {
       "title": "Agent が見つけやすくなりました",
@@ -22203,13 +22136,6 @@
     "taskComplete": {
       "title": "{{worktree}} のタスクが完了しました",
       "body": "コーディング Agent が作業を終えました。"
-    },
-    "permissionProbe": {
-      "body": "Agent が完了したときや、ターミナルで対応が必要なときに Orca がお知らせします。"
-    },
-    "startupRegistration": {
-      "title": "Orca の通知の準備ができました",
-      "body": "通知を許可すると、Agent が完了したときや、ターミナルで対応が必要なときに Orca がお知らせします。"
     }
   },
   "sidebar": {
@@ -22836,26 +22762,6 @@
       "thisComputer": "このコンピューター",
       "updateHost": "ここからブランチを切り替えるには、{{host}} の Orca を更新してください。"
     }
-  },
-  "rendererRecovery": {
-    "reload": "リロード",
-    "copyCommands": "コピーコマンド",
-    "quit": "やめる",
-    "stalledDetail": "Orca はクラッシュ後にウィンドウをリロードしましたが、ロードは完了しませんでした。",
-    "crashLoopDetail": "Orca は {{recoveryCount}} 回連続で回復を試みましたが、成功しませんでした。",
-    "driverFallback": "それでも問題が解決しない場合は、通常、原因はグラフィックスドライバーにあります。",
-    "genericDetail": "これは多くの場合、グラフィックスドライバーまたはインストールの問題です。リロードして再試行するか、Orca を終了して再起動してください。",
-    "title": "Orca がロードに失敗し続ける",
-    "stalledMessage": "クラッシュ後のリロード中にアプリウィンドウが応答を停止しました。",
-    "crashLoopMessage": "アプリウィンドウが繰り返しクラッシュし、自動的にリロードされなくなりました。",
-    "tryAgain": "再試行",
-    "launchFailedMessage": "Orca はウィンドウを描画するプロセスを起動できませんでした。",
-    "launchFailedDetail": "Orca は {{recoveryCount}} 回再試行しましたが、成功しませんでした。",
-    "processLimitDetail": "ユーザーアカウントのプロセス数が上限に達したため、システムが新しいプロセスの作成を拒否しました。暴走したターミナル、開発サーバー、Agent が原因であることがよくあります。いくつか終了してから「再試行」をクリックしてください。",
-    "launchFailedGenericDetail": "システムが起動を拒否しました。メモリを空けるか他のアプリを終了してから「再試行」をクリックしてください。繰り返し発生する場合は Orca を再インストールしてください。",
-    "lowCommitMessage": "Windows のメモリが不足しています。",
-    "lowCommitDetail": "Windows にはアプリ用に {{availableMB}} MB のメモリしか残っていないため、再ロード後にウィンドウが再びメモリ不足になりました。",
-    "lowCommitAdvice": "未使用のアプリまたは Orca ワークスペースを閉じてメモリを解放するか、Windows ページファイルサイズを増やして、[再読み込み] をクリックします。"
   },
   "sessionSearch": {
     "panel": {
@@ -23863,8 +23769,6 @@
       "browserGuidance": "以下のプロセスを終了してから再試行してください。サーバーはブラウザなしで実行を続けます。別のコンピュータがこの Mac を SSH ホストとして使用している場合、そのコンピュータの Orca を更新すると、更新時にブラウザが自動的に一時停止するようになります。",
       "browserSummary": "バックグラウンド Orca サーバーのブラウザはまだこのアプリを使用しています。"
     },
-    "wslMoveInstallHeld": "プロジェクトを WSL ホストへ移動しています。移動が完了してからアップデートをインストールしてください。",
-    "wslMoveUndoInstallHeld": "プロジェクトを WSL ホストから戻しています。完了してからアップデートをインストールしてください。",
     "failure": {
       "releaseNotReady": "このデバイス向けの新しいリリースはまだ利用できません。後でもう一度確認してください。",
       "updateServerUnreachable": "更新サーバーに接続できませんでした。数分後にもう一度お試しください。",
@@ -24029,16 +23933,8 @@
     "controlledByHost": "{{host}} が操作中"
   },
   "quitAndStopAllSessions": {
-    "title": "完全に終了",
-    "message": "すべてのターミナルセッションを停止して Orca を終了しますか?",
-    "detail": "Orca はすべてのターミナルタブを閉じ、ターミナルで実行中の Agent を含むセッションを停止してから終了します。通常の終了ではセッションは実行されたままになり、次回起動時に Orca が再接続します。リモートホスト上のターミナルセッションは、リモート側で動き続けることがあります。保存されていないターミナル作業は失われ、閉じたタブは次回の起動時に復元されません。この操作は取り消せません。",
-    "confirm": "セッションを停止して終了",
-    "cancel": "キャンセル",
     "failed": "ターミナルセッションをすべて停止できなかったため、Orca は終了しませんでした。",
-    "stopping": "ターミナルセッションを停止してから終了しています…",
-    "ok": "OK",
-    "unavailableMessage": "Orca は現在、すべてのターミナルセッションを停止できません。",
-    "unavailableDetail": "何も停止していません。ターミナルが開いてから、もう一度お試しください。新規バージョンの Orca で開かれたと表示されているターミナルがある場合は、先に再度開いてください。ターミナルがすでに開いている場合は、Orca を終了して起動し直してから、もう一度お試しください。"
+    "stopping": "ターミナルセッションを停止してから終了しています…"
   },
   "keybindings": {
     "title": {
@@ -24158,69 +24054,7 @@
       "3492a954c8": "ターミナルペイン"
     }
   },
-  "gpuFallback": {
-    "recoveredLaunch": {
-      "keepSafeButton": "セーフグラフィックモードを維持",
-      "tryHardwareButton": "ハードウェアアクセラレーションを試す",
-      "title": "セーフグラフィックモードが有効です",
-      "message": "Orca はセーフグラフィックモードで復旧しました。",
-      "detail": "グラフィックのクラッシュが繰り返されたため、セーフグラフィックモードが有効になりました。安定性のために維持するか、再起動してハードウェアアクセラレーションをもう一度試してください。"
-    },
-    "restartPrompt": {
-      "restartButton": "セーフグラフィックモードで再起動",
-      "keepRunningButton": "このまま実行",
-      "title": "Orca をセーフグラフィックモードで再起動しますか？",
-      "message": "Orca のグラフィックプロセスが繰り返しクラッシュしています。",
-      "detail": "セーフグラフィックモードでは、この Orca バージョンのハードウェアアクセラレーションと WebGL が無効になります。ターミナルや 3D コンテンツの描画が遅くなる場合があります。「このまま実行」を選ぶと、グラフィック設定は変更されません。"
-    }
-  },
   "profileState": {
-    "startupRecovery": {
-      "quitButton": "終了",
-      "copyCommandButton": "復旧コマンドをコピー",
-      "copyCommandDetail": "復旧コマンドをコピーし、Orca が終了してから実行してください。",
-      "quitDetail": "Orca を終了し、どのプロファイル状態を正とするかを解決してから再試行してください。",
-      "title": "Orca のプロファイル状態を開けません",
-      "message": "Orca はこのプロファイルを安全に開けません。"
-    },
-    "copyChoice": {
-      "lastSaved": "最終保存: {{time}}。",
-      "useSqliteButton": "SQLite を使用（推奨）",
-      "useJsonButton": "JSON を使用",
-      "quitButton": "終了",
-      "title": "プロファイル状態を選択",
-      "message": "このプロファイルには、一致しない保存コピーが 2 つあります。",
-      "cause": "これは通常、古いバージョンの Orca でプロファイルを開いた後に発生します。",
-      "sqliteOption": "SQLite: このバージョンの Orca が保存した内容です。古いバージョンで行った変更は破棄されます。",
-      "jsonOption": "JSON: 古いバージョンで行った変更を含みます。それ以降にこのバージョンが保存した変更は破棄されます。",
-      "archiveNote": "Orca は切り替える前に両方のコピーをアーカイブし、その後再起動します。"
-    },
-    "repairChoice": {
-      "sectionStartsEmpty": "{{section}}: 読み取れるバックアップがないため、空の状態から始まります。",
-      "sectionKeptCurrent": "{{section}}：現在の実行履歴は保持されます",
-      "sectionRestored": "{{section}}: {{time}} に保存されたバックアップから復元されます。",
-      "projectsForgotten": "Orca はプロジェクトとそのワークスペースの詳細を忘れます。ディスク上のファイルには影響しません。",
-      "newerProjectsRemoved": "そのバックアップ以降に追加したプロジェクトは、ワークスペースの詳細とともに Orca から削除されます。ディスク上のファイルには影響しません。",
-      "repairButton": "修復して再起動",
-      "quitButton": "終了",
-      "title": "プロファイルを修復",
-      "message": "このプロファイルの保存状態の一部が破損しています。",
-      "restUnchanged": "それ以外はすべて現在のまま維持されます。",
-      "damagedCopyKept": "Orca は破損したファイルのコピーをデータフォルダーに保存してから再起動します。"
-    },
-    "recoveryNotApplied": {
-      "quitButton": "終了",
-      "title": "Orca はこのプロファイルの復旧を完了できませんでした",
-      "message": "Orca は選択したプロファイル状態を適用できませんでした。",
-      "reopenDetail": "Orca を再度開いて、もう一度選択してください。"
-    },
-    "writeFailure": {
-      "title": "保存が停止しました",
-      "message": "Orca はこのプロファイルの保存を停止しました。",
-      "indeterminateDetail": "Orca は最新の変更が保存されたかどうかを確認できませんでした。Orca を再起動するまで、新しい変更は保存されません。",
-      "safeDetail": "この時点までに保存された変更は安全です。Orca を再起動するまで、新しい変更は保存されません。",
-      "okButton": "OK"
-    },
     "section": {
       "projects": "プロジェクト",
       "projectGroups": "プロジェクトグループ",
@@ -24262,10 +24096,6 @@
       "publicationMoveData": "フォルダーの権限を確認したり、Orca のデータディレクトリ全体を、APFS、NTFS、ext4 などのハードリンクをサポートする書き込み可能なローカルファイルシステムに移動したりする前に、Orca と orcad を終了してください。",
       "publicationKeepFiles": "元のディレクトリとすべての復旧用ファイルを保持してください。"
     }
-  },
-  "startupFailure": {
-    "title": "Orca を起動できませんでした",
-    "finishFailed": "Orca は起動を完了できませんでした: {{detail}}"
   },
   "wslDriveProject": {
     "label": "Git",
@@ -24309,20 +24139,6 @@
       "differingState": "Orca はこのフォルダーについて、WSL パスと {{drivePath}} の両方で異なる情報を保存しているため、何も変更されていません。",
       "projectSplit": "このプロジェクトには変換対象外のリポジトリも含まれているため、何も変更されていません。"
     }
-  },
-  "localBuild": {
-    "chooseTitle": "ローカルの Orca ビルドを選択",
-    "chooseButton": "ビルドを選択",
-    "manifestFilter": "Orca 更新マニフェスト",
-    "sameVersionError": "このビルドは実行中のアプリと同じバージョンです。pn build:mac をもう一度実行して、固有のバージョンのビルドを作成してください。",
-    "noLiveTerminals": "再接続が必要な実行中のターミナルはありません。",
-    "liveTerminals_one": "実行中のターミナル {{count}} 個が再起動後に再接続されます。",
-    "liveTerminals_other": "実行中のターミナル {{count}} 個が再起動後に再接続されます。",
-    "confirmTitle": "ローカルの Orca ビルドを使用しますか？",
-    "schemaCompatibility": "ワークスペースカードと設定は、状態スキーマ {{schemaVersion}} と互換性があります。",
-    "signatureRequirement": "ビルドには Orca と同じ有効なコード署名が必要です。一致しない場合、インストールは停止します。",
-    "useButton": "ローカルビルドを使用",
-    "cancelButton": "キャンセル"
   },
   "browserExtensions": {
     "permission": {
@@ -24419,40 +24235,6 @@
       "hostSaveFailed": "Orca はホストを検証しましたが、保存できませんでした。ローカル設定の保存先を確認し、もう一度お試しください。",
       "repairSaveFailed": "Orca はサーバーを検証しましたが、新しいペアリングを保存できませんでした。ローカル設定の保存先を確認し、もう一度お試しください。",
       "repairCloudWorkspace": "このサーバーはクラウドワークスペースに属しており、ワークスペースの再開時に再びペアリングされます。"
-    }
-  },
-  "native": {
-    "about": {
-      "gpu": {
-        "unknownStatus": "ステータスを取得できません",
-        "enabled": "有効",
-        "disabled": "無効",
-        "unavailable": "利用不可",
-        "safeMode": "無効（セーフグラフィックスモード）",
-        "software": "ソフトウェアレンダリング",
-        "unknown": "不明（{{status}}）",
-        "summary": "GPU アクセラレーション：{{status}}"
-      }
-    },
-    "dialog": {
-      "importCookies": "Cookie のインポート",
-      "spaceTitle": "Orca スペースベータ",
-      "dashboardTitle": "Orca Agent ダッシュボード",
-      "cookieFiles": "Cookie ファイル",
-      "allFiles": "すべてのファイル",
-      "importPetBundle": ".codex-pet バンドルを選択",
-      "pickPet": "ペットを選択",
-      "petImage": "ペットの画像",
-      "importWarpTheme": "Warp テーマをインポート",
-      "warpThemeYaml": "Warp テーマ YAML",
-      "importWarpFolder": "Warp テーマフォルダーをインポート",
-      "images": "画像",
-      "repoIconImages": "リポジトリアイコン画像",
-      "audio": "音声",
-      "importGhosttyConfig": "Ghostty 設定のインポート",
-      "importKittyConfig": "Kitty 設定のインポート",
-      "pickAppIcon": "アプリアイコンを選択",
-      "appIconImage": "アプリアイコン画像"
     }
   },
   "taskProviders": {
@@ -25105,13 +24887,6 @@
       "provisionInterrupted": "この VM の作成中に Orca が停止しました。プロバイダーのリソースを解放するには、この VM を破棄してください。"
     }
   },
-  "installDirAcl": {
-    "cause": "Orca のインストールフォルダーに設定された Windows の権限により、Orca 自身のサンドボックス内のプロセスが同梱ファイルを読み取れません。",
-    "repaired": "Orca が権限を修復しました。適用するにはリロードしてください。",
-    "repairing": "Orca が権限を修復しています。",
-    "repairFailed": "Orca は権限を修復できませんでした。通常、フォルダーへの操作に管理者権限が必要な場合に発生します。",
-    "runCommands": "管理者権限のコマンドプロンプトで次のコマンドを実行し、Orca を再起動してください:"
-  },
   "pet": {
     "importErrors": {
       "unsupportedFile": "未対応のファイルです。PNG、APNG、JPG、GIF、WebP、SVG のいずれかを選択してください。",
@@ -25160,32 +24935,6 @@
   "wslDistroHold": {
     "terminalStopped": "WSL ディストリビューション {{distro}} が停止しているため、Orca はこのターミナルを起動しませんでした。ディストリビューションを起動してから、もう一度お試しください。",
     "terminalUnverifiable": "WSL ディストリビューション {{distro}} が実行中か確認できなかったため、Orca はこのターミナルを起動しませんでした。ディストリビューションを起動してから、もう一度お試しください。"
-  },
-  "plugins": {
-    "frameSaveAs": {
-      "title": "ファイルを保存",
-      "allFiles": "すべてのファイル"
-    },
-    "frameOpenExternal": {
-      "open": "開く",
-      "cancel": "キャンセル",
-      "message": "{{plugin}} が {{host}} を開こうとしています",
-      "alwaysAllow": "このプラグインで {{host}} を常に許可"
-    },
-    "actionConfirmation": {
-      "cancel": "キャンセル",
-      "deleteAutomation": "{{plugin}} がオートメーション「{{automation}}」を削除しようとしています",
-      "deleteAutomationDetail": "このオートメーションはこのプラグインが作成したものではありません。スケジュールが停止し、オートメーションの一覧から削除されます。",
-      "delete": "削除",
-      "changeAutomation": "{{plugin}} がオートメーション「{{automation}}」を変更しようとしています",
-      "changeAutomationDetail": "このオートメーションはこのプラグインが作成したものではありません。変更される項目: {{fields}}。",
-      "change": "変更",
-      "changeElevatedAutomationDetail": "このオートメーションは、あなたが選択した追加の設定（引数、権限モード、事前チェックコマンド）で Agent を実行します。変更される項目: {{fields}}。",
-      "newPrompt": "新しいプロンプト: 「{{prompt}}」",
-      "unknownProject": "不明なプロジェクト",
-      "automationNewWorkspaces": "オートメーション {{id}}: 実行ごとに {{project}} の新しいワークスペースを使用、スケジュール: {{schedule}}。",
-      "automationInWorkspace": "オートメーション {{id}}: {{project}} / {{workspace}} で実行、スケジュール: {{schedule}}。"
-    }
   },
   "checks": {
     "gitlabAllowedFailure": "失敗を許可",

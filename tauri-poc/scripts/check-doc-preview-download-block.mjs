@@ -16,7 +16,7 @@ const endpoint = process.env.ORCA_TAURI_CDP_ENDPOINT ?? 'http://127.0.0.1:9224'
 const HOST = '127.0.0.1'
 const PORT = 19242
 const STAMP = Date.now().toString(36)
-const PAGE_ID = 'e2e-doc-download-block-' + STAMP
+const PAGE_ID = `e2e-doc-download-block-${STAMP}`
 const DOC_MARKER = 'DOC-DOWNLOAD-BLOCK-ENTRY'
 const connections = new Set()
 
@@ -94,7 +94,9 @@ try {
   await page.evaluate(() => {
     window.__docDownloadBlockFailures = []
     window.__docDownloadBlockRequested = []
-    if (window.__docDownloadBlockListenersInstalled) return
+    if (window.__docDownloadBlockListenersInstalled) {
+      return
+    }
     window.__docDownloadBlockListenersInstalled = true
     window.__TAURI__.event
       .listen('doc-preview:load-failure', (incident) => {
@@ -169,7 +171,9 @@ try {
   for (let attempt = 0; attempt < 100; attempt++) {
     docText =
       (await childEvaluate(page, PAGE_ID, 'location.href + "|" + document.body.innerText')) ?? ''
-    if (docText.includes(DOC_MARKER)) break
+    if (docText.includes(DOC_MARKER)) {
+      break
+    }
     await delay(100)
   }
   assert.ok(docText.includes(DOC_MARKER), `grant never served: ${docText}`)
@@ -179,7 +183,9 @@ try {
   let failures = []
   for (let attempt = 0; attempt < 100; attempt++) {
     failures = await page.evaluate(() => window.__docDownloadBlockFailures || [])
-    if (failures.length > 0) break
+    if (failures.length > 0) {
+      break
+    }
     await delay(100)
   }
   assert.equal(failures.length, 1, `download-block notice missing: ${JSON.stringify(failures)}`)

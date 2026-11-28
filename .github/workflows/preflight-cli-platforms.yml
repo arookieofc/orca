@@ -43,7 +43,6 @@ jobs:
       - name: Check native CLI execution and shell PATH discovery
         run: >-
           pnpm exec vitest run --config config/vitest.config.ts --maxWorkers=2
-          src/main/ipc/preflight/preflight-runnable-local-cli.test.ts
           src/packages/process-host/src/process-tree-termination.test.ts
           src/packages/process-host/src/run-process.test.ts
           src/packages/process-host/src/run-process-termination-failure.test.ts

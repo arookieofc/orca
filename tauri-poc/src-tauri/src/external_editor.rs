@@ -99,18 +99,7 @@ pub fn poc_open_external_editor(args: ExternalEditorArgs) -> ExternalEditorResul
     let mut launch_args = extra_args;
     launch_args.extend(target_args);
 
-    let launch_result = if is_windows_script(&editor) {
-        launch_windows_script(&editor, &launch_args)
-    } else {
-        let mut process = Command::new(&editor);
-        process
-            .args(&launch_args)
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null());
-        configure_hidden_process(&mut process);
-        process.spawn().map(|_| ())
-    };
+    let launch_result = launch_editor(&editor, &launch_args);
 
     match launch_result {
         Ok(()) => ExternalEditorResult::success(),
@@ -363,6 +352,23 @@ fn configure_hidden_process(process: &mut Command) {
     {
         let _ = process;
     }
+}
+
+fn launch_editor(editor: &Path, args: &[String]) -> std::io::Result<()> {
+    #[cfg(windows)]
+    {
+        if is_windows_script(editor) {
+            return launch_windows_script(editor, args);
+        }
+    }
+    let mut process = Command::new(editor);
+    process
+        .args(args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    configure_hidden_process(&mut process);
+    process.spawn().map(|_| ())
 }
 
 #[cfg(windows)]

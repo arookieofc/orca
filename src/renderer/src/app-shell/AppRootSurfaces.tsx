@@ -115,7 +115,8 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
   const telemetryOptedIn = useAppStore(selectAppRootSurfaceTelemetryOptedIn)
   const statusBarSettingVisible = useAppStore((s) => s.statusBarVisible)
   const persistedUIReady = useAppStore((s) => s.persistedUIReady)
-  const isChatOrRelayView = activeView === 'rooms' || activeView === 'node-relay'
+  const isChatOrRelayView =
+    activeView === 'rooms' || activeView === 'web-bots' || activeView === 'node-relay'
   // Why: rooms are chat-first and should not inherit IDE status chrome.
   const statusBarVisible = statusBarSettingVisible && !isChatOrRelayView
   const petVisible = useAppStore((s) => s.petVisible)

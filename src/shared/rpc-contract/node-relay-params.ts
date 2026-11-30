@@ -6,7 +6,7 @@ export const RelayStageDefinitionSchema = lazyZodSchema(() =>
   z.object({
     id: requiredString('Missing stage id'),
     name: requiredString('Missing stage name'),
-    executor: z.enum(['remote-mq', 'local-verify']),
+    executor: z.enum(['remote-mq', 'local-web-bot', 'local-verify']),
     topic: requiredString('Missing stage topic'),
     targetNode: z.string().nullable().optional(),
     instruction: requiredString('Missing stage instruction'),

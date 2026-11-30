@@ -25,7 +25,7 @@ import type {
   RelayBrokerMode
 } from '../../../../shared/node-relay/node-relay-types'
 import { LOCAL } from '../rooms/room-types'
-import { runWithBusyFlag } from '@/lib/run-with-busy-flag'
+import { runWithPendingState } from '../web-bots/web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -61,7 +61,7 @@ export function RelayBrokerConfigDialog({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
-    await runWithBusyFlag(setSaving, async () => {
+    await runWithPendingState(setSaving, async () => {
       try {
         await callRuntimeRpc(LOCAL, 'nodeRelay.updateConfig', {
           mode,

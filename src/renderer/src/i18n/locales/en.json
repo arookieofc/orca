@@ -7786,7 +7786,8 @@
           "artifacts": "Artifacts",
           "skills": "Skills",
           "workflow": "Workflow",
-          "rooms": "Bots"
+          "rooms": "Bots",
+          "webBots": "Web Bots"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Clear",

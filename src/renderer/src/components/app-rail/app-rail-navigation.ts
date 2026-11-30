@@ -18,6 +18,7 @@ type PageCloseActions = Pick<
   | 'closePluginsPage'
   | 'closeWorkbenchPage'
   | 'closeRoomsPage'
+  | 'closeWebBotsPage'
   | 'closeNodeRelayPage'
 >
 
@@ -39,6 +40,7 @@ const CLOSE_PAGE: Record<Exclude<UISlice['activeView'], 'terminal'>, keyof PageC
   plugins: 'closePluginsPage',
   'node-relay': 'closeNodeRelayPage',
   rooms: 'closeRoomsPage',
+  'web-bots': 'closeWebBotsPage',
   workbench: 'closeWorkbenchPage'
 }
 

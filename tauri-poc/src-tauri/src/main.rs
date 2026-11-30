@@ -945,10 +945,10 @@ fn install_application_menu(app: &AppHandle) -> tauri::Result<()> {
 
 /// Gives macOS the native traffic lights Electron has. The shared config
 /// window stays frameless for the Windows/Linux custom titlebar, so macOS
-/// restores decorations here; Overlay style and the (16, 12) inset ship in
-/// tauri.conf (both are mac-only there) and tao re-applies the stored inset
-/// on every redraw. Zoom-level repositioning has no Tauri runtime setter, so
-/// the lights stay at the 1x spot until creation-time wiring lands.
+/// restores decorations here. trafficLightPosition must stay out of the
+/// shared config: tao stores the inset at creation and re-applies it on
+/// every redraw of the still-frameless window, panicking (frameless windows
+/// have no standard window buttons) before this runs.
 fn apply_macos_window_chrome(window: &WebviewWindow) {
     if !cfg!(target_os = "macos") {
         return;
@@ -1405,17 +1405,18 @@ mod tests {
 
     #[test]
     fn tauri_conf_pins_macos_traffic_light_chrome() {
-        // Why: Overlay + inset are mac-only in the Tauri runtime but live in
-        // the shared config, so this locks the Electron-mirrored values
-        // (hiddenInset-equivalent chrome, x16/y12 at 1x zoom) in place.
+        // Why: Overlay is mac-only in the Tauri runtime but lives in the
+        // shared config; trafficLightPosition must NOT, because tao applies
+        // the stored inset on every redraw of the frameless creation-time
+        // window and panics (no standard buttons) before decorations return.
         let conf: serde_json::Value = serde_json::from_str(include_str!("../tauri.conf.json"))
             .expect("tauri.conf.json parses");
         let main = &conf["app"]["windows"][0];
         assert_eq!(main["decorations"], false);
         assert_eq!(main["titleBarStyle"], "Overlay");
-        assert_eq!(
-            main["trafficLightPosition"],
-            serde_json::json!({ "x": 16, "y": 12 })
+        assert!(
+            main.get("trafficLightPosition").is_none(),
+            "trafficLightPosition crashes macOS at first draw"
         );
     }
 

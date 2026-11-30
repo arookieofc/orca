@@ -26,7 +26,7 @@ import type {
   RelayTemplate
 } from '../../../../shared/node-relay/node-relay-types'
 import { LOCAL } from '../rooms/room-types'
-import { runWithBusyFlag } from '@/lib/run-with-busy-flag'
+import { runWithPendingState } from '../web-bots/web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -98,7 +98,7 @@ export function RelayTemplateDialog({
       toast.error('请填写模板名称、至少一个环节以及各环节的指令')
       return
     }
-    await runWithBusyFlag(setSaving, async () => {
+    await runWithPendingState(setSaving, async () => {
       try {
         await callRuntimeRpc(LOCAL, 'nodeRelay.saveTemplate', {
           ...(editing ? { id: editing.id } : {}),
@@ -128,7 +128,7 @@ export function RelayTemplateDialog({
         <DialogHeader>
           <DialogTitle>{editing ? `编辑模板 · ${editing.name}` : '新建自定义接力模板'}</DialogTitle>
           <DialogDescription>
-            自由编排每个环节由谁执行（远端 MQ 节点 /
+            自由编排每个环节由谁执行（远端 MQ 节点 / 本机 Web Bot /
             本机可信命令验收），每个节点只关心自己的单步交付。
           </DialogDescription>
         </DialogHeader>
@@ -191,7 +191,7 @@ export function RelayTemplateDialog({
                     <Select
                       value={stage.executor}
                       onValueChange={(v) => {
-                        if (v === 'remote-mq' || v === 'local-verify') {
+                        if (v === 'remote-mq' || v === 'local-web-bot' || v === 'local-verify') {
                           patchStage(idx, { executor: v })
                         }
                       }}
@@ -201,6 +201,7 @@ export function RelayTemplateDialog({
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="remote-mq">远端 MQ 节点</SelectItem>
+                        <SelectItem value="local-web-bot">本机 Web Bot</SelectItem>
                         <SelectItem value="local-verify">本机可信验收</SelectItem>
                       </SelectContent>
                     </Select>
@@ -253,13 +254,18 @@ export function RelayTemplateDialog({
                       <Input
                         value={stage.topic}
                         onChange={(e) => patchStage(idx, { topic: e.target.value })}
-                        placeholder="Topic（code / research / verify）"
+                        placeholder={
+                          stage.executor === 'local-web-bot'
+                            ? '目标（@muse / 账号别名）'
+                            : 'Topic（code / research / verify）'
+                        }
                         className="h-7 font-mono text-xs"
                       />
                       <Input
                         value={stage.targetNode ?? ''}
                         onChange={(e) => patchStage(idx, { targetNode: e.target.value })}
                         placeholder="定向节点（可选）"
+                        disabled={stage.executor === 'local-web-bot'}
                         className="h-7 font-mono text-xs"
                       />
                     </div>

@@ -24,7 +24,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import type { RelayChainRun, RelayTemplate } from '../../../../shared/node-relay/node-relay-types'
 import { LOCAL } from '../rooms/room-types'
-import { runWithBusyFlag } from '@/lib/run-with-busy-flag'
+import { runWithPendingState } from '../web-bots/web-bot-async-action'
 
 type Props = {
   open: boolean
@@ -81,7 +81,7 @@ function RelayStartDialogForm({
       toast.error('请填写本次接力的总体目标')
       return
     }
-    await runWithBusyFlag(setStarting, async () => {
+    await runWithPendingState(setStarting, async () => {
       try {
         const res = await callRuntimeRpc<{ chain: RelayChainRun }>(LOCAL, 'nodeRelay.startChain', {
           templateId: templateId || null,

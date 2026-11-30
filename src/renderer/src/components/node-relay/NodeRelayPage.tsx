@@ -11,7 +11,7 @@ import type {
   RelayTemplate
 } from '../../../../shared/node-relay/node-relay-types'
 import { LOCAL } from '../rooms/room-types'
-import { runWithBusyFlag } from '@/lib/run-with-busy-flag'
+import { runWithPendingState } from '../web-bots/web-bot-async-action'
 import { RelayBrokerConfigDialog } from './RelayBrokerConfigDialog'
 import { CHAIN_STATUS_LABELS, RelayChainDetailPane } from './RelayChainDetailPane'
 import { RelayStartDialog } from './RelayStartDialog'
@@ -50,7 +50,7 @@ export default function NodeRelayPage(): React.JSX.Element {
     state?.chains.find((c) => c.id === selectedChainId) ?? state?.chains[0] ?? null
 
   const runAction = async (fn: () => Promise<void>) => {
-    await runWithBusyFlag(setBusy, async () => {
+    await runWithPendingState(setBusy, async () => {
       try {
         await fn()
         await refresh()
@@ -217,7 +217,8 @@ export default function NodeRelayPage(): React.JSX.Element {
             <Workflow className="size-8" />
             <p className="text-sm font-medium text-foreground">定制化分布式多节点接力编排</p>
             <p className="max-w-md text-xs">
-              自由串联远端云电脑/VPS（arookieofcMQ）与本机可信验收，每个节点只需交付分配给它的单步任务。
+              自由串联远端云电脑/VPS（arookieofcMQ）、本机 Web Bots
+              与本机可信验收，每个节点只需交付分配给它的单步任务。
             </p>
             <Button
               size="sm"

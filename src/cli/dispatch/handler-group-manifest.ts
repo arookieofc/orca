@@ -291,5 +291,10 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     keys: ['ports'],
     load: async () => (await import('../workspace-ports/ports.js')).PORTS_HANDLERS
   },
+  {
+    name: 'web-bot',
+    keys: ['web-bot list', 'web-bot ask', 'web-bot cancel'],
+    load: async () => (await import('../web-bots/web-bot-handlers.js')).WEB_BOT_HANDLERS
+  },
   NODE_RELAY_HANDLER_GROUP
 ]

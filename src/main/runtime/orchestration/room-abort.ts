@@ -4,10 +4,14 @@ import {
   parseOrcaSessionAddress
 } from '../../../shared/agent-session/identity/orca-session-address'
 import { structuredAgentSessionPayloadFingerprint } from '../../../shared/agent-session/lifecycle/operations/structured-agent-session-mutation'
+import { parseWebBotRoomMemberId } from '../../../shared/web-bots/web-bot-room-address'
 import type { StructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import type { OrchestrationDb } from './db/orchestration-db'
 import type { RoomWithMembers } from './db/rooms/room-store'
 import { bumpRoomAbortEpoch, resetRoomAutoChain } from './room-chain-guard'
+import { cancelWebBotRoomTurns } from './web-bot-room-queue'
+import { enqueueWebBotMemberCancel } from '../web-bots/web-bot-bridge-store'
+
 export async function abortRoomRound(args: {
   db: OrchestrationDb
   room: RoomWithMembers
@@ -16,10 +20,18 @@ export async function abortRoomRound(args: {
   const { db, room, host } = args
   bumpRoomAbortEpoch(room.id)
   resetRoomAutoChain(room.id)
-  let cancelledCount = 0
+  let cancelledCount = cancelWebBotRoomTurns(room.id).length
 
   for (const member of room.members) {
-    if (member.status === 'working' && host) {
+    const webBot = parseWebBotRoomMemberId(member.member_id)
+    if (webBot && member.status === 'working') {
+      enqueueWebBotMemberCancel({
+        providerId: webBot.providerId,
+        uuid: webBot.uuid,
+        roomId: room.id
+      })
+      cancelledCount += 1
+    } else if (member.status === 'working' && host) {
       const sessionId = parseOrcaSessionAddress(member.session_id ?? member.member_id)
       if (sessionId && isOrcaSessionId(sessionId)) {
         await host

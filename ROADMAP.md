@@ -26,12 +26,17 @@
 - **原生桌面交互 Parity**：系统托盘（Tray）、File/Edit/View/Window/Help 本地化菜单与动态快捷键提示、窗口几何与最大化状态持久化、Keep-Awake 防休眠、Windows 提权重启（`orca-administrator-restart.exe`）、Crashpad Minidump + `ProcessFailed` 崩溃捕获报告。
 - **嵌入式浏览器与安全文档预览**：基于 Tauri 子 WebView（Windows WebView2）实现导航/缩放/查找/下载兜底、本地证书异常放行、`grant-scoped` 本地文档预览（下载拦截 + 外链确认）以及快捷键跨 WebView 路由。
 
-### 3. 分布式节点接力 (Node Relay)
+### 3. Web Bots 多账号编排与群聊房间 (Rooms)
 
-- 实现可定制的多阶段接力编排器（[relay-orchestrator.ts](src/main/runtime/node-relay/relay-orchestrator.ts)）：串联远端 MQ Worker 与本机验收步骤，支持单步退回打回与最大跳数熔断。
+- 在桌面端集成多账号 WebView Bot 会话管理、Cookie/代理/外置 Agent 传输配置、Room 多智能体协作房间与验收流程。
+- 打通 `orca web-bot list` / `orca web-bot ask` CLI 外包接口，允许终端内的 Claude Code / Codex 直接向已挂载 Web Bot 提问。
+
+### 4. 分布式节点接力 (Node Relay)
+
+- 实现可定制的多阶段接力编排器（[relay-orchestrator.ts](src/main/runtime/node-relay/relay-orchestrator.ts)）：串联本地 Web Bot、远端 MQ Worker 与本机验收步骤，支持单步退回打回与最大跳数熔断。
 - 状态与模拟 Broker 全面采用 `node:fs/promises` 异步持久化与串行写入队列，并定义 9 端点 HTTP+JSON 契约与 Tailscale ACL / 公网服务端初始化模板（`docs/distributed-nodes/`）。
 
-### 4. OpenIDEA 编辑器增强与本地终端扩展
+### 5. OpenIDEA 编辑器增强与本地终端扩展
 
 - 集成 OpenIDEA DAP 调试器发现/协议适配（`debug_adapters.rs` / `debug_dap.rs`）与 LSP 代码导航降级索引（`code_lsp.rs` / `code_nav_fallback.rs`）。
 - 上线 Pipeline 工作台与 GitHub Issue 实时看板、JetBrains 风格文件树图标与缩进线、以及 Windows/POSIX 原生 **Niubash** Shell 支持（参见 [NIUBASH.md](NIUBASH.md)）。

@@ -14,12 +14,15 @@ import {
 import { ROOM_SOURCE } from '../../../../orchestration/room-bot-spawn'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import { ensureRoomReplyWatcherForCurrentHost } from '../../../../orchestration/room-reply-watcher'
+import { claimWebBotRoomTurns } from '../../../../orchestration/web-bot-room-queue'
 import { exposeRoom, exposeRoomLine } from './room-method-projection'
 import {
   RoomAbortParams,
   RoomLogParams,
   RoomPostParams,
-  RoomSendParams
+  RoomSendParams,
+  RoomWebBotTurnFailParams,
+  RoomWebBotTurnsClaimParams
 } from '../../../../../../shared/rpc-contract/orchestration-rooms-params'
 
 export const ORCHESTRATION_ROOM_MESSAGE_METHODS = [
@@ -199,6 +202,40 @@ export const ORCHESTRATION_ROOM_MESSAGE_METHODS = [
         host: getStructuredAgentSessionHost()
       })
       return { ok: true as const, cancelledCount }
+    }
+  }),
+
+  defineOrchestrationMethod({
+    name: 'orchestration.roomWebBotTurnsClaim',
+    permission: 'workspace',
+    access: { kind: 'writes', targets: {} },
+    params: RoomWebBotTurnsClaimParams,
+    handler: () => ({ turns: claimWebBotRoomTurns() })
+  }),
+
+  defineOrchestrationMethod({
+    name: 'orchestration.roomWebBotTurnFail',
+    permission: 'workspace',
+    access: { kind: 'writes', targets: {} },
+    params: RoomWebBotTurnFailParams,
+    handler: (params, { runtime }) => {
+      const db = runtime.getOrchestrationDb()
+      const room = db.getRoom(params.id)
+      if (!room) {
+        throw new OrchestrationError('room_not_found', 'The room is not here.')
+      }
+      const member = room.members.find((m) => m.member_id === params.memberId)
+      if (!member) {
+        throw new OrchestrationError('room_member_not_found', 'The member is not in this room.')
+      }
+      db.setRoomMemberStatus(room.id, member.member_id, 'failed')
+      db.appendRoomLine(room.id, {
+        who: member.name,
+        memberId: member.member_id,
+        text: params.error,
+        kind: 'failed'
+      })
+      return { ok: true }
     }
   }),
 

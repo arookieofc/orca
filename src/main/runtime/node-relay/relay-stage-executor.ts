@@ -4,7 +4,7 @@ import type {
   RelayStageDefinition,
   RelayStageRun
 } from '../../../shared/node-relay/node-relay-types'
-import { buildStageBatonPayload } from './relay-baton-builder'
+import { buildStageBatonPayload, buildStageWebBotPrompt } from './relay-baton-builder'
 import type { RelayBrokerClient } from './relay-broker-client'
 import type { LocalVerifyOutcome } from './relay-local-verify-queue'
 
@@ -14,6 +14,7 @@ export async function dispatchRelayStageExecution(args: {
   stage: RelayStageDefinition
   rejectionReason: string | null
   broker: RelayBrokerClient
+  askWebBot: (input: { target: string; prompt: string; newChat?: boolean }) => Promise<string>
   runLocalVerify: (input: {
     workdir: string
     command: string
@@ -41,6 +42,7 @@ export async function dispatchRelayStageExecution(args: {
     stage,
     rejectionReason,
     broker,
+    askWebBot,
     runLocalVerify,
     onComplete,
     onFail,
@@ -63,6 +65,14 @@ export async function dispatchRelayStageExecution(args: {
     } catch (error) {
       await onFail(chain, hop, stage, error instanceof Error ? error.message : String(error))
     }
+    return
+  }
+
+  if (stage.executor === 'local-web-bot') {
+    const prompt = buildStageWebBotPrompt(chain, stage, rejectionReason)
+    void askWebBot({ target: stage.topic, prompt, newChat: true })
+      .then((reply) => onComplete(chain, hop, reply.slice(0, 220), reply, []))
+      .catch((err) => onFail(chain, hop, stage, err instanceof Error ? err.message : String(err)))
     return
   }
 

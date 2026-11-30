@@ -43,6 +43,7 @@ const WorkbenchPage = lazy(() => import('../components/workbench/workbench-page'
 const WorkspaceSpacePage = lazy(() => import('../components/workspace-space/WorkspaceSpacePage'))
 const MobilePage = lazy(() => import('../components/mobile/MobilePage'))
 const RoomsPage = lazy(() => import('../components/rooms/RoomsPage'))
+const WebBotsPage = lazy(() => import('../components/web-bots/WebBotsPage'))
 const NodeRelayPage = lazy(() => import('../components/node-relay/NodeRelayPage'))
 const PluginsPage = lazy(() => import('../components/plugins/PluginsPage'))
 const HandToBotFlow = lazy(() =>
@@ -155,6 +156,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
       {activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'rooms' ? <RoomsPage /> : null}
+      {activeView === 'web-bots' ? <WebBotsPage /> : null}
       {activeView === 'node-relay' ? <NodeRelayPage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
       <BotShareReceiveMount />

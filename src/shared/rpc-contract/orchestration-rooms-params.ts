@@ -120,6 +120,16 @@ export const RoomEnsureMainBotParams = lazyZodSchema(() =>
   })
 )
 
+export const RoomWebBotTurnsClaimParams = lazyZodSchema(() => z.object({}))
+
+export const RoomWebBotTurnFailParams = lazyZodSchema(() =>
+  z.object({
+    id: requiredString('Missing --id'),
+    memberId: requiredString('Missing --member-id'),
+    error: requiredString('Missing --error')
+  })
+)
+
 export const RoomAbortParams = lazyZodSchema(() =>
   z.object({
     id: requiredString('Missing --id')

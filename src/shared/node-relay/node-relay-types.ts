@@ -7,7 +7,7 @@ export type RelayBrokerConfig = {
   pollIntervalMs: number
 }
 
-export type RelayExecutorKind = 'remote-mq' | 'local-verify'
+export type RelayExecutorKind = 'remote-mq' | 'local-web-bot' | 'local-verify'
 
 export type RelayOnFailAction = 'reject_to_step' | 'retry_self' | 'pause_for_human' | 'fail_chain'
 

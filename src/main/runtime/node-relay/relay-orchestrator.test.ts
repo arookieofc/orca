@@ -9,6 +9,10 @@ describe('relay-orchestrator', () => {
     const orch = new NodeRelayOrchestrator({
       stateDir: null,
       broker,
+      askWebBot: async ({ prompt }) => {
+        expect(prompt).toContain('实现导出功能')
+        return '设计方案：拆分 exporter 并加上单元测试'
+      },
       runLocalVerify: async () => {
         verifyCount += 1
         if (verifyCount === 1) {
@@ -19,59 +23,11 @@ describe('relay-orchestrator', () => {
     })
 
     const chain = await orch.startChain({
-      goal: '实现导出功能',
-      maxHops: 6,
-      stages: [
-        {
-          id: 'design',
-          name: '出方案',
-          executor: 'remote-mq',
-          topic: 'design',
-          instruction: '给出拆分方案',
-          leaseSeconds: 300,
-          maxAttempts: 1,
-          onFail: 'pause_for_human'
-        },
-        {
-          id: 'implement',
-          name: '编码实现',
-          executor: 'remote-mq',
-          topic: 'code',
-          instruction: '按方案实现',
-          leaseSeconds: 1800,
-          maxAttempts: 3,
-          onFail: 'pause_for_human'
-        },
-        {
-          id: 'verify',
-          name: '本机验收',
-          executor: 'local-verify',
-          topic: 'local-verify',
-          instruction: '运行校验命令',
-          command: 'pnpm test',
-          workdir: '.',
-          leaseSeconds: 300,
-          maxAttempts: 1,
-          onFail: 'reject_to_step',
-          rejectTargetStageId: 'implement'
-        }
-      ]
+      templateId: 'tpl-webbot-remote-verify',
+      goal: '实现导出功能'
     })
 
-    // Stage 1 (design) acknowledged -> Stage 2 (code) published with the handoff summary.
-    const designTask = await vi.waitFor(async () => {
-      const pulled = await broker.pullTask({ nodeId: 'vps-design', topics: ['design'] })
-      expect(pulled).not.toBeNull()
-      return pulled!
-    })
-    await broker.ackTask({
-      taskId: designTask.id,
-      nodeId: 'vps-design',
-      attempt: designTask.attempts,
-      summary: '设计方案：拆分 exporter 并加上单元测试',
-      output: 'design notes'
-    })
-    await orch.tick()
+    // Stage 1 (local-web-bot) resolves async promise -> Stage 2 (remote-mq) published.
     const pulled1 = await vi.waitFor(async () => {
       const pulled = await broker.pullTask({ nodeId: 'vps-code', topics: ['code'] })
       expect(pulled).not.toBeNull()

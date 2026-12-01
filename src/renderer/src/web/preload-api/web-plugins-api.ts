@@ -26,7 +26,9 @@ export function createWebPluginsApi(): NonNullable<Partial<PreloadApi>['plugins'
     suggestForFileType: () => Promise.resolve(null),
     getRollbackVersion: () => Promise.resolve(null),
     getInstalledManifest: () => Promise.resolve(null),
-    getAutoUpdateState: () => Promise.reject(new Error('unsupported')),
+    // Why benign state: the startup watcher reads this before any host connection; rejecting
+    // crashed it (see the stub this file replaces).
+    getAutoUpdateState: () => Promise.resolve({ updated: {}, needsReview: {} }),
     takeUpdateReviewNotices: () => Promise.resolve([]),
     getInstallCounts: () => Promise.resolve({}),
     onInstallCountsChanged: () => noopUnsubscribe,

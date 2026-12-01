@@ -39,7 +39,17 @@ import { createNotificationsApi } from './preload-api/app/web-notifications-api'
 import { createWebOnboardingApi } from './preload-api/app/web-onboarding-api'
 import { createWebOrcaProfilesApi } from './preload-api/app/web-orca-profiles-api'
 import { createWebPlatformApi } from './preload-api/host-capabilities/web-platform-api'
-import { createWebPluginsApi } from './preload-api/host-capabilities/web-plugins-api'
+import { createWebPluginsApi } from './preload-api/web-plugins-api'
+import {
+  createWebAutomationsApi,
+  createWebDocPreviewApi,
+  createWebWorkspaceSpaceApi
+} from './preload-api/web-desktop-compat-api'
+import { createWebFolderWorkspacesApi } from './preload-api/web-folder-workspaces-api'
+import { createLegacyRelayBridgeApi } from './preload-api/web-legacy-relay-bridge-api'
+import { createWebProjectGroupsApi } from './preload-api/web-project-groups-api'
+import { createWebProjectsApi } from './preload-api/web-projects-api'
+import { createWebSparsePresetsApi } from './preload-api/web-sparse-presets-api'
 import { createRateLimitsApi } from './preload-api/agents/web-rate-limits-api'
 import { createReposApi } from './preload-api/workspaces/web-repositories-api'
 import { createHooksApi, createRuntimeNamespaceApi } from './preload-api/web-review-api'
@@ -96,6 +106,14 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
     ...createWebWorkspaceSessionApi(),
     ...createWebOnboardingApi(),
     ...createWebGithubCacheApi(),
+    projects: createWebProjectsApi(),
+    projectGroups: createWebProjectGroupsApi(),
+    folderWorkspaces: createWebFolderWorkspacesApi(),
+    sparsePresets: createWebSparsePresetsApi(),
+    automations: createWebAutomationsApi(),
+    docPreview: createWebDocPreviewApi(),
+    workspaceSpace: createWebWorkspaceSpaceApi(),
+    legacyRelayBridge: createLegacyRelayBridgeApi(),
     runtime: createWebRuntimeApi(),
     nativeChat: createWebNativeChatApi(),
     speech: createWebSpeechApi(),

@@ -4,6 +4,7 @@ export type WebRuntimeAuthFailureReason =
   | 'unauthorized'
   | 'device-revoked'
   | 'device-downgraded'
+  | 'device-key-missing'
   | 'insecure-origin'
 
 export class WebRuntimeClientError extends Error {
@@ -40,6 +41,12 @@ function webRuntimeAuthFailureMessage(reason: WebRuntimeAuthFailureReason): stri
       return translate(
         'auto.web.runtimeAuth.unauthorized',
         'Unauthorized. Pair this web client again.'
+      )
+    // A migrated pairing whose key record is gone: the stored code is a dead placeholder.
+    case 'device-key-missing':
+      return translate(
+        'auto.web.runtimeAuth.deviceKeyMissing',
+        'This browser’s saved sign-in key is missing — its storage was cleared or blocked — so it cannot sign in to this Orca server. Pair this browser again from the server’s share settings.'
       )
     // A pairing link that expired, was replaced or was already used (single use) lands here too.
     case 'unauthorized':

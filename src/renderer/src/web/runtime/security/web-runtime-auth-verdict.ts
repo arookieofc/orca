@@ -1,9 +1,10 @@
 import type { PairedE2EEAuthReply } from '../../../../../shared/remote-runtime/e2ee/paired-e2ee-client-handshake'
 import { INSECURE_WEB_ORIGIN_AUTH_CODE } from '../../../../../shared/remote-runtime/pairing/web-origin-security'
 import type { WebRuntimeAuthFailureReason } from '../client/web-runtime-client-error'
-import type {
-  WebRuntimeAuthPlan,
-  WebRuntimeCredentialSource
+import {
+  MIGRATED_DEVICE_TOKEN_PREFIX,
+  type WebRuntimeAuthPlan,
+  type WebRuntimeCredentialSource
 } from './web-runtime-credential-source'
 
 export type WebRuntimeAuthOutcome =
@@ -24,6 +25,14 @@ export async function resolveWebRuntimeAuthRejection(
     return { kind: 'failed', reason: 'insecure-origin' }
   }
   if (plan?.kind !== 'device-key') {
+    // Why: a migrated pairing keeps only a placeholder code; if its key record is gone
+    // the code is dead, and the honest verdict is "key missing", not "link already used".
+    if (
+      plan?.kind === 'legacy-token' &&
+      plan.deviceToken.startsWith(MIGRATED_DEVICE_TOKEN_PREFIX)
+    ) {
+      return { kind: 'failed', reason: 'device-key-missing' }
+    }
     return { kind: 'failed', reason: 'unauthorized' }
   }
   if (reply.errorCode === 'registry_unavailable') {

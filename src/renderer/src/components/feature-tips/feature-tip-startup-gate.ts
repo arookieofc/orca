@@ -64,7 +64,8 @@ export function getPendingFeatureTips(args: {
     telemetry: args.settings?.telemetry,
     completedTipIds: getCompletedFeatureTipIds({
       cliInstalled: args.cliInstalled,
-      voiceDictationEnabled: args.settings?.voice?.enabled === true,
+      // Why: the browser client has no dictation API, so there is nothing to turn on.
+      voiceDictationEnabled: args.webClient || args.settings?.voice?.enabled === true,
       sessionSearchTipCompleted: isSessionSearchFeatureTipCompleted(args.settings, args.webClient),
       chatUiLaunchTipCompleted:
         args.webClient ||

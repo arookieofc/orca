@@ -54,6 +54,8 @@ export function WorktreeJumpPaletteSurface({
     <CommandDialog
       open={controller.visible}
       onOpenChange={controller.handleOpenChange}
+      modal={false}
+      overlayClassName="pointer-events-none"
       shouldFilter={false}
       onOpenAutoFocus={controller.handleOpenAutoFocus}
       onCloseAutoFocus={controller.handleCloseAutoFocus}

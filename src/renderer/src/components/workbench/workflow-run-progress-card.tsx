@@ -84,7 +84,9 @@ export function WorkflowRunProgressCard({
   }, [activeRun.running])
 
   const totalSteps = activeRun.nodes.length
-  const completedCount = activeRun.nodes.filter((n) => n.status === 'pass').length
+  const completedCount = activeRun.nodes.filter(
+    (n) => n.status === 'pass' || n.status === 'skipped'
+  ).length
   const activeIdx = activeRun.nodes.findIndex(
     (n) => n.status === 'active' || n.status === 'attention'
   )
@@ -234,10 +236,9 @@ export function WorkflowRunProgressCard({
                       <span className="font-medium text-status-warning">
                         {t('workbench.waypoints.needsYouBadge', 'Needs you')}
                       </span>
-                    ) : node.status === 'idle' &&
-                      (node.kind === 'commit' || node.kind === 'accept') ? (
-                      <span className="text-status-warning/85">
-                        {t('workbench.waypoints.asksFirst', 'Asks first')}
+                    ) : node.status === 'skipped' ? (
+                      <span className="text-muted-foreground">
+                        {t('workbench.waypoints.skipped', 'Skipped')}
                       </span>
                     ) : null}
                     {duration ? (
@@ -362,6 +363,10 @@ export function WorkflowRunProgressCard({
           )
         })}
       </div>
+
+      {activeRun.error && !activeRun.nodes.some((n) => n.error) ? (
+        <p className="whitespace-pre-wrap text-xs text-status-warning">{activeRun.error}</p>
+      ) : null}
 
       {activeRun.finished && onOpenWorktree && activeRun.worktreeId ? (
         <div className="flex items-center justify-end gap-2 border-t border-border/60 pt-3">

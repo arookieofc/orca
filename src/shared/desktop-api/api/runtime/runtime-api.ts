@@ -47,6 +47,7 @@ export type RuntimeApi = {
     call: (args: {
       method: string
       params?: unknown
+      timeoutMs?: number
       /** An orchestration mutation's contract and idempotency key, as the CLI sends them. */
       orchestration?: { contractVersion: number; requestId: string }
     }) => Promise<RuntimeRpcResponse<unknown>>

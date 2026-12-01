@@ -14,6 +14,14 @@ import {
 } from './runtime/client/web-runtime-session'
 
 const RUNTIME_PAIRING_RETRY_DELAYS_MS = [500, 1500]
+let nativeRuntimeEnvironmentId: string | undefined
+
+export function isTauriWorkflowCommandHost(environmentId: string | undefined): boolean {
+  return (
+    isTauriNativeHost() &&
+    (environmentId === undefined || environmentId === nativeRuntimeEnvironmentId)
+  )
+}
 
 // The settings partition bootstrap persists without invoking the focus readers.
 const ACTIVE_RUNTIME_ENVIRONMENT_ID_KEY = 'activeRuntimeEnvironmentId' as const
@@ -72,6 +80,7 @@ export async function initializeTauriRuntime(): Promise<void> {
       previousEnvironment: readStoredWebRuntimeEnvironment()
     })
     closeActiveRuntimeClients()
+    nativeRuntimeEnvironmentId = environment.id
     manuallyDisconnectedEnvironmentIds.clear()
     webRuntimeState.activeEnvironment = environment
     saveStoredWebRuntimeEnvironment(environment)

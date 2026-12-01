@@ -22,7 +22,11 @@ export function WorkflowTargetFolderPicker({
   currentPath: string | null
   currentLabel: string | null
   disabled?: boolean
-  onSelectTarget: (target: { repoId: string | null; dirPath: string | null }) => void
+  onSelectTarget: (target: {
+    repoId: string | null
+    dirPath: string | null
+    folderId?: string
+  }) => void
 }): React.JSX.Element {
   const [open, setOpen] = useState(false)
   const t = useTranslate()
@@ -110,7 +114,7 @@ export function WorkflowTargetFolderPicker({
                     key={fw.id}
                     type="button"
                     onClick={() => {
-                      onSelectTarget({ repoId: null, dirPath: fw.folderPath })
+                      onSelectTarget({ repoId: null, dirPath: fw.folderPath, folderId: fw.id })
                       setOpen(false)
                     }}
                     className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent"

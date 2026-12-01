@@ -1,5 +1,5 @@
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml'
-import { invokeNative } from '@/web/tauri-native-host'
+import type { WorkflowCommandResult } from '@/web/tauri-native-workflow-command'
 import {
   createHarnessPolicyFromPreset,
   HARNESS_PRESETS,
@@ -108,17 +108,15 @@ export function serializeHarnessPolicyYaml(policy: HarnessPolicy): string {
 }
 
 export async function runCommitNodeHarnessCheck(
-  targetDir: string,
-  harnessPolicy: HarnessPolicy
+  message: string,
+  harnessPolicy: HarnessPolicy,
+  runCommand: (command: string) => Promise<WorkflowCommandResult>
 ): Promise<{ ok: boolean; error?: string; warnings: string[] }> {
   const warnings: string[] = []
   const gate = harnessPolicy.rules.preCommitGate
   if (gate.mode !== 'off') {
     for (const gateCmd of gate.commands) {
-      const cmdRes = await invokeNative<{ passed: boolean; exitCode: number; output: string }>(
-        'poc_run_workflow_command',
-        { args: { workdir: targetDir, command: gateCmd } }
-      )
+      const cmdRes = await runCommand(gateCmd)
       if (!cmdRes.passed) {
         const reason = `Pre-commit gate failed (${gateCmd}): ${cmdRes.output || `exit ${cmdRes.exitCode}`}`
         if (gate.mode === 'block') {
@@ -128,22 +126,16 @@ export async function runCommitNodeHarnessCheck(
       }
     }
   }
-  const logRes = await invokeNative<{ passed: boolean; exitCode: number; output: string }>(
-    'poc_run_workflow_command',
-    { args: { workdir: targetDir, command: 'git log -1 --pretty=%B' } }
-  )
-  if (logRes.passed && logRes.output.trim()) {
-    const msgCheck = validateCommitMessage(logRes.output, harnessPolicy)
-    if (!msgCheck.allowed) {
-      return {
-        ok: false,
-        error: msgCheck.reason ?? 'Commit message rejected by harness.',
-        warnings
-      }
+  const msgCheck = validateCommitMessage(message, harnessPolicy)
+  if (!msgCheck.allowed) {
+    return {
+      ok: false,
+      error: msgCheck.reason ?? 'Commit message rejected by harness.',
+      warnings
     }
-    if (msgCheck.severity === 'warn' && msgCheck.reason) {
-      warnings.push(`[Harness warning] ${msgCheck.reason}`)
-    }
+  }
+  if (msgCheck.severity === 'warn' && msgCheck.reason) {
+    warnings.push(`[Harness warning] ${msgCheck.reason}`)
   }
   return { ok: true, warnings }
 }

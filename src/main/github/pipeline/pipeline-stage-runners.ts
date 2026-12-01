@@ -37,11 +37,24 @@ export async function runPipelineCheckGate(request: {
   timeoutMs?: number
 }): Promise<PipelineCheckGateResult> {
   const args = request.base ? ['check:changed', '--', `--base=${request.base}`] : ['check:changed']
-  const result = await runProcess({
-    program: 'pnpm',
-    args,
-    cwd: request.workdir,
-    timeoutMs: request.timeoutMs ?? 600_000
+  const run = (program: string) =>
+    runProcess({
+      program,
+      args,
+      cwd: request.workdir,
+      timeoutMs: request.timeoutMs ?? 600_000
+    })
+  const result = await run('pnpm').catch((error: unknown) => {
+    // npm installs pnpm as a .cmd shim on Windows; native pnpm.exe can run directly.
+    if (
+      process.platform === 'win32' &&
+      error instanceof Error &&
+      'code' in error &&
+      error.code === 'ENOENT'
+    ) {
+      return run('pnpm.cmd')
+    }
+    throw error
   })
   return {
     passed: result.code === 0,

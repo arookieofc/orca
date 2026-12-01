@@ -1,5 +1,6 @@
 import {
   GetPipelineConfig,
+  ReadPipelineAgentResult,
   RunPipelineCheckGate,
   RunPipelineCiWatch,
   RunPipelineMerge,
@@ -14,8 +15,15 @@ import {
 } from '../../../github/pipeline/pipeline-stage-runners'
 import { runOpenCodeReview } from '../../../github/review/open-code-review-runner'
 import { defineMethod } from '../core'
+import { readPipelineAgentResult } from './pipeline-agent-result'
 
 export const PIPELINE_CONFIG_METHODS = [
+  defineMethod({
+    name: 'pipeline.agent.result',
+    permission: 'workspace',
+    params: ReadPipelineAgentResult,
+    handler: readPipelineAgentResult
+  }),
   defineMethod({
     name: 'pipeline.config.get',
     permission: 'workspace',

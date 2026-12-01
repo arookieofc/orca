@@ -11,6 +11,7 @@ export type WorkflowNodeDef = {
   descriptionKey?: string
   defaultDescription: string
   instruction?: string
+  repairFor?: string
   shell?: WorkflowCliShell
   agent?: string
   model?: string
@@ -57,12 +58,13 @@ type WorkflowSelectionState = {
   refreshToken: number
   hiddenPresetIds: string[]
   targetRepoId: string | null
+  targetFolderId: string | null
   targetDir: string | null
   setSelectedWorkflowId: (id: string) => void
   triggerWorkflowRefresh: () => void
   hidePreset: (id: string) => void
   restoreHiddenPresets: () => void
-  setTarget: (target: { repoId: string | null; dirPath: string | null }) => void
+  setTarget: (target: { repoId: string | null; dirPath: string | null; folderId?: string }) => void
 }
 
 export const useWorkflowSelectionStore = create<WorkflowSelectionState>((set) => ({
@@ -70,6 +72,7 @@ export const useWorkflowSelectionStore = create<WorkflowSelectionState>((set) =>
   refreshToken: 0,
   hiddenPresetIds: loadHiddenPresetIds(),
   targetRepoId: null,
+  targetFolderId: null,
   targetDir: null,
   setSelectedWorkflowId: (id) => set({ selectedWorkflowId: id }),
   triggerWorkflowRefresh: () => set((s) => ({ refreshToken: s.refreshToken + 1 })),
@@ -86,8 +89,13 @@ export const useWorkflowSelectionStore = create<WorkflowSelectionState>((set) =>
     saveHiddenPresetIds([])
     set({ hiddenPresetIds: [] })
   },
-  setTarget: ({ repoId, dirPath }) =>
-    set((s) => ({ targetRepoId: repoId, targetDir: dirPath, refreshToken: s.refreshToken + 1 }))
+  setTarget: ({ repoId, dirPath, folderId }) =>
+    set((s) => ({
+      targetRepoId: repoId,
+      targetFolderId: folderId ?? null,
+      targetDir: dirPath,
+      refreshToken: s.refreshToken + 1
+    }))
 }))
 
 export function resolvePresetLabel(
@@ -153,6 +161,7 @@ export const WORKFLOW_PRESETS: readonly WorkflowPreset[] = [
       {
         id: 'fix-ci',
         kind: 'implement',
+        repairFor: 'ci',
         labelKey: 'auto.components.workbench.nodes.fixCi',
         defaultLabel: 'Fix CI',
         descriptionKey: 'auto.components.workbench.nodes.fixCiDesc',

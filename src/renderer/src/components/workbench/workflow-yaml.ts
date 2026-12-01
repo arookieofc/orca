@@ -15,6 +15,7 @@ type RawYamlStep = {
   model?: unknown
   prompt?: unknown
   run?: unknown
+  repairFor?: unknown
   description?: unknown
 }
 
@@ -98,6 +99,9 @@ export function parseWorkflowYaml(
           kind,
           defaultLabel: label,
           defaultDescription: desc,
+          ...(kind === 'implement' && typeof step.repairFor === 'string' && step.repairFor.trim()
+            ? { repairFor: step.repairFor.trim() }
+            : {}),
           instruction,
           shell,
           agent,
@@ -168,6 +172,7 @@ export function serializeWorkflowYaml(
       id: n.id,
       name: n.defaultLabel,
       kind: n.kind,
+      ...(n.repairFor ? { repairFor: n.repairFor } : {}),
       ...(n.shell && n.shell !== 'auto' ? { shell: n.shell } : {}),
       ...(n.agent ? { agent: n.agent } : {}),
       ...(n.model ? { model: n.model } : {}),

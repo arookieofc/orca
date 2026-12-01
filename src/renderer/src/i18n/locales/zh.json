@@ -30831,7 +30831,7 @@
   },
   "workbench": {
     "waypoints": {
-      "asksFirst": "先询问",
+      "skipped": "已跳过",
       "close": "返回工作流配置",
       "completed": "已完成",
       "needsYou": "等待你",

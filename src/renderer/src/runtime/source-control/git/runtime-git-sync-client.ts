@@ -235,7 +235,8 @@ export async function pushRuntimeGit(
 
 export async function commitRuntimeGit(
   context: RuntimeGitContext,
-  message: string
+  message: string,
+  timeoutMs = 30_000
 ): Promise<{ success: boolean; error?: string }> {
   const target = context.target
   if (target.kind === 'local' || !context.worktreeId) {
@@ -249,7 +250,7 @@ export async function commitRuntimeGit(
     target,
     'git.commit',
     { worktree: toRuntimeWorktreeSelector(context.worktreeId), message },
-    { timeoutMs: 30_000 }
+    { timeoutMs }
   )
 }
 

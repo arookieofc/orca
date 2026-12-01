@@ -30250,7 +30250,7 @@
   },
   "workbench": {
     "waypoints": {
-      "asksFirst": "Asks first",
+      "skipped": "スキップ",
       "close": "返回工作流配置",
       "completed": "completed",
       "needsYou": "waiting for you",

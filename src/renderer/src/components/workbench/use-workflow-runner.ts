@@ -1,21 +1,35 @@
-import { useCallback, useRef, useState } from 'react'
-import { getRepoExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import { invokeNative, isTauriNativeHost } from '@/web/tauri-native-host'
-import { useAppStore } from '@/store/index'
-import { useActiveRepo } from '@/store/repos/use-repository-catalog'
+import { create } from 'zustand'
+import {
+  getRepoExecutionHostId,
+  LOCAL_EXECUTION_HOST_ID,
+  getSshTargetIdForExecutionHost
+} from '../../../../shared/execution-host/execution-host'
+import { getFolderWorkspaceHostId } from '../../../../shared/folder-workspaces/folder-workspace-host-id'
+import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
+import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
+import { isFolderRepo } from '../../../../shared/repository/repo-kind'
+import type { Repo } from '../../../../shared/repository/repo-types'
 import {
   evaluateCompletionGate,
   type HarnessPolicy
 } from '../../../../shared/harness/harness-policy'
-import { executeWorkflowNode } from './workflow-node-executor'
-import type { AutomationStageState } from './workbench-automation-bar'
+import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
+import type { RuntimeGitContext } from '@/runtime/source-control/git/runtime-git-client-context'
+import { useAppStore } from '@/store/index'
+import {
+  executeWorkflowNode,
+  readWorkflowGitStatus,
+  type WorkflowHandoff
+} from './workflow-node-executor'
+import type { WorkflowAgentSelection } from './workflow-agent-turn'
+import { runWorkflowSteps, type WorkflowStepStatus } from './workflow-steps'
 import type { WorkflowNodeDef, WorkflowPreset } from './workflow-presets'
 
 export type NodeRunLog = {
   nodeId: string
   kind: WorkflowNodeDef['kind']
   label: string
-  status: AutomationStageState['status']
+  status: WorkflowStepStatus
   meta?: string
   startedAt?: number
   finishedAt?: number
@@ -38,249 +52,237 @@ export type WorkflowRunRecord = {
   error?: string
 }
 
-function buildWorktreeSlug(requirement: string): string {
+type WorkflowTarget = { repo?: Repo | null; folder?: FolderWorkspace; dirPath: string | null }
+// The running job owns its target and retry point across workbench navigation.
+const useRunStore = create<{
+  record: WorkflowRunRecord | null
+  controller: AbortController | null
+  retry: (() => void) | null
+}>(() => ({ record: null, controller: null, retry: null }))
+
+function patchRun(patch: Partial<WorkflowRunRecord>): void {
+  useRunStore.setState(({ record }) => (record ? { record: { ...record, ...patch } } : {}))
+}
+
+async function prepareWorkspace(
+  target: WorkflowTarget,
+  requirement: string
+): Promise<RuntimeGitContext> {
+  const { repo, folder } = target
+  const app = useAppStore.getState()
+  const host = repo
+    ? getRepoExecutionHostId(repo)
+    : folder
+      ? getFolderWorkspaceHostId(folder, app.projectGroups)
+      : LOCAL_EXECUTION_HOST_ID
+  const route = ipcOrRuntimeTargetForHostId(host)
+  if (!route) {
+    throw new Error('The workflow workspace host is unavailable.')
+  }
+  const connectionId =
+    repo?.connectionId ?? folder?.connectionId ?? getSshTargetIdForExecutionHost(host) ?? undefined
+  if (!repo) {
+    if (!target.dirPath) {
+      throw new Error('Choose a workspace for this workflow.')
+    }
+    return {
+      target: route,
+      worktreeId: folder && folderWorkspaceKey(folder.id),
+      worktreePath: target.dirPath,
+      connectionId
+    }
+  }
   const slug = requirement
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 28)
-  return slug ? `wf-${slug}` : `wf-${Date.now()}`
+  const { worktree } = await app.createWorktree(
+    repo.id,
+    `wf-${slug || Date.now()}`,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    requirement.slice(0, 80),
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    { executionHostId: host, note: requirement }
+  )
+  patchRun({ branch: worktree.git?.branch })
+  return { target: route, worktreeId: worktree.id, worktreePath: worktree.path, connectionId }
+}
+
+function startWorkflow(
+  getNodeLabel: (node: WorkflowNodeDef) => string,
+  harnessPolicy: HarnessPolicy,
+  target: WorkflowTarget,
+  preset: WorkflowPreset,
+  text: string,
+  selection: WorkflowAgentSelection
+) {
+  const requirement = text.trim()
+  if (!requirement || useRunStore.getState().controller) {
+    return
+  }
+  const nodes = preset.nodes.map((node): NodeRunLog => ({
+    nodeId: node.id,
+    kind: node.kind,
+    label: getNodeLabel(node),
+    status: 'idle',
+    meta:
+      node.kind === 'cli' || node.kind === 'verify'
+        ? node.instruction
+        : [
+            node.agent ?? selection.agent,
+            node.model ??
+              (node.agent && node.agent !== selection.agent
+                ? undefined
+                : selection.draft?.choices.model)
+          ]
+            .filter(Boolean)
+            .join(' · ')
+  }))
+  const startedAt = Date.now()
+  useRunStore.setState({
+    record: {
+      id: `wf-${startedAt}`,
+      presetId: preset.id,
+      requirement,
+      startedAt,
+      nodes,
+      running: true,
+      finished: false
+    }
+  })
+  let workspace: RuntimeGitContext | undefined
+  let prepared = false
+  let nextIndex = 0
+  const handoff: WorkflowHandoff = {}
+  const isolatedGit = Boolean(target.repo && !isFolderRepo(target.repo))
+  const run = async () => {
+    if (useRunStore.getState().controller) {
+      return
+    }
+    const controller = new AbortController()
+    const { signal } = controller
+    useRunStore.setState({ controller, retry: null })
+    patchRun({ running: true, error: undefined, finishedAt: undefined })
+    try {
+      workspace ??= await prepareWorkspace(target, requirement)
+      const context = workspace
+      patchRun({
+        worktreeId: context.worktreeId ?? undefined,
+        worktreePath: context.worktreePath
+      })
+      signal.throwIfAborted()
+      if (!prepared && !isolatedGit && preset.nodes.some((node) => node.kind === 'commit')) {
+        const initial = await readWorkflowGitStatus(context)
+        if (initial.entries.length) {
+          throw new Error(
+            'This folder already has uncommitted changes. Start with a clean checkout so the workflow commits only its own work.'
+          )
+        }
+      }
+      prepared = true
+      const failed = await runWorkflowSteps(
+        preset.nodes,
+        nextIndex,
+        (node, failure) =>
+          executeWorkflowNode({
+            node,
+            workspace: context,
+            requirement,
+            handoff,
+            selection,
+            harnessPolicy,
+            failure,
+            signal,
+            isolatedGit
+          }),
+        (id, patch) => {
+          useRunStore.setState(({ record }) =>
+            record
+              ? {
+                  record: {
+                    ...record,
+                    nodes: record.nodes.map((n) => (n.nodeId === id ? { ...n, ...patch } : n))
+                  }
+                }
+              : {}
+          )
+        },
+        signal
+      )
+      if (failed) {
+        nextIndex = failed.index
+        throw new Error(failed.output)
+      }
+      nextIndex = preset.nodes.length
+      if (harnessPolicy.rules.commitPerFeature.mode === 'block') {
+        const status = await readWorkflowGitStatus(context)
+        const gate = evaluateCompletionGate(status.entries.length > 0, harnessPolicy)
+        if (!gate.allowed) {
+          throw new Error(gate.reason)
+        }
+      }
+      signal.throwIfAborted()
+      patchRun({ finished: true })
+    } catch (error) {
+      if (signal.aborted) {
+        const record = useRunStore.getState().record
+        if (record) {
+          patchRun({
+            nodes: record.nodes.map((n) =>
+              n.status === 'active' ? { ...n, status: 'idle', finishedAt: Date.now() } : n
+            )
+          })
+        }
+      } else {
+        patchRun({ error: error instanceof Error ? error.message : String(error) })
+        useRunStore.setState({ retry: () => void run() })
+      }
+    } finally {
+      patchRun({ running: false, finishedAt: Date.now() })
+      useRunStore.setState({ controller: null })
+    }
+  }
+  void run()
 }
 
 export function useWorkflowRunner(
   getNodeLabel: (node: WorkflowNodeDef) => string,
-  getNodeDesc: (node: WorkflowNodeDef) => string,
-  harnessPolicy?: HarnessPolicy,
-  targetOverride?: {
-    repo: ReturnType<typeof useActiveRepo>
-    dirPath: string | null
-  }
+  harnessPolicy: HarnessPolicy,
+  target: WorkflowTarget
 ) {
-  const activeRepo = useActiveRepo()
-  const repo = targetOverride ? targetOverride.repo : activeRepo
-  const fallbackDir = targetOverride?.dirPath ?? repo?.path
-  const [activeRun, setActiveRun] = useState<WorkflowRunRecord | null>(null)
-  const cancelRef = useRef(false)
-
-  const patchNode = useCallback((nodeId: string, patch: Partial<NodeRunLog>) => {
-    setActiveRun((prev) =>
-      prev
-        ? { ...prev, nodes: prev.nodes.map((n) => (n.nodeId === nodeId ? { ...n, ...patch } : n)) }
-        : null
-    )
-  }, [])
-
-  const runFromIndex = useCallback(
-    async (
-      preset: WorkflowPreset,
-      reqText: string,
-      startIndex: number,
-      existingWorktree?: { id: string; path: string; branch?: string }
-    ) => {
-      cancelRef.current = false
-      let wt = existingWorktree
-
-      if (!wt && repo) {
-        try {
-          const created = await useAppStore
-            .getState()
-            .createWorktree(
-              repo.id,
-              buildWorktreeSlug(reqText),
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              reqText.slice(0, 80),
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              undefined,
-              {
-                executionHostId: getRepoExecutionHostId(repo),
-                startupDraft: reqText,
-                note: reqText
-              }
-            )
-          wt = {
-            id: created.worktree.id,
-            path: created.worktree.path,
-            branch: created.worktree.git?.branch
-          }
-          setActiveRun((prev) =>
-            prev
-              ? { ...prev, worktreeId: wt?.id, worktreePath: wt?.path, branch: wt?.branch }
-              : null
-          )
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : String(err)
-          setActiveRun((prev) =>
-            prev ? { ...prev, running: false, finishedAt: Date.now(), error: msg } : null
-          )
-          return
-        }
+  const activeRun = useRunStore((state) => state.record)
+  const start = (preset: WorkflowPreset, text: string, selection: WorkflowAgentSelection) =>
+    startWorkflow(getNodeLabel, harnessPolicy, target, preset, text, selection)
+  return {
+    activeRun,
+    start,
+    retryFailed: () => useRunStore.getState().retry?.(),
+    stop: () => useRunStore.getState().controller?.abort(),
+    clearRun: () => {
+      if (!useRunStore.getState().controller) {
+        useRunStore.setState({ record: null, retry: null })
       }
-
-      for (let i = startIndex; i < preset.nodes.length; i += 1) {
-        if (cancelRef.current) {
-          setActiveRun((prev) =>
-            prev ? { ...prev, running: false, finishedAt: Date.now() } : null
-          )
-          return
-        }
-        const node = preset.nodes[i]
-        patchNode(node.id, {
-          status: 'active',
-          startedAt: Date.now(),
-          finishedAt: undefined,
-          error: undefined
-        })
-        try {
-          const result = await executeWorkflowNode({
-            node,
-            worktreePath: wt?.path ?? fallbackDir ?? undefined,
-            reqText,
-            repo,
-            harnessPolicy,
-            getNodeDesc
-          })
-          const finishedAt = Date.now()
-          if (!result.ok) {
-            patchNode(node.id, {
-              status: 'attention',
-              finishedAt,
-              output: result.output,
-              error: result.output
-            })
-            setActiveRun((prev) =>
-              prev ? { ...prev, running: false, finishedAt, error: result.output } : null
-            )
-            return
-          }
-          patchNode(node.id, {
-            status: 'pass',
-            finishedAt,
-            output: result.output,
-            error: undefined
-          })
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : String(err)
-          const finishedAt = Date.now()
-          patchNode(node.id, { status: 'attention', finishedAt, error: msg })
-          setActiveRun((prev) =>
-            prev ? { ...prev, running: false, finishedAt, error: msg } : null
-          )
-          return
-        }
-      }
-
-      const gateDir = wt?.path ?? fallbackDir
-      if (harnessPolicy && gateDir && isTauriNativeHost() && !repo?.connectionId) {
-        try {
-          const gitStatus = await invokeNative<{ entries: unknown[] }>('poc_git_status', {
-            args: { worktreePath: gateDir }
-          })
-          const completion = evaluateCompletionGate(gitStatus.entries.length > 0, harnessPolicy)
-          if (!completion.allowed) {
-            setActiveRun((prev) =>
-              prev
-                ? {
-                    ...prev,
-                    running: false,
-                    finishedAt: Date.now(),
-                    error: completion.reason ?? 'Uncommitted changes remain.'
-                  }
-                : null
-            )
-            return
-          }
-        } catch {
-          // Ignore status probe error on non-git folders.
-        }
-      }
-
-      setActiveRun((prev) =>
-        prev ? { ...prev, running: false, finished: true, finishedAt: Date.now() } : null
-      )
-    },
-    [fallbackDir, getNodeDesc, harnessPolicy, patchNode, repo]
-  )
-
-  const start = useCallback(
-    (preset: WorkflowPreset, reqText: string) => {
-      const trimmed = reqText.trim()
-      if (!trimmed) {
-        return
-      }
-      const now = Date.now()
-      const nodes: NodeRunLog[] = preset.nodes.map((n) => ({
-        nodeId: n.id,
-        kind: n.kind,
-        label: getNodeLabel(n),
-        status: 'idle',
-        meta:
-          n.kind === 'cli' || n.kind === 'verify'
-            ? n.instruction?.trim()
-            : [n.agent, n.model].filter(Boolean).join(' · ') || undefined
-      }))
-      setActiveRun({
-        id: `wf-${now}`,
-        presetId: preset.id,
-        requirement: trimmed,
-        startedAt: now,
-        nodes,
-        finished: false,
-        running: true
-      })
-      void runFromIndex(preset, trimmed, 0)
-    },
-    [getNodeLabel, runFromIndex]
-  )
-
-  const retryFailed = useCallback(
-    (preset: WorkflowPreset) => {
-      if (!activeRun) {
-        return
-      }
-      const failedIndex = activeRun.nodes.findIndex((n) => n.status === 'attention')
-      const startIdx = Math.max(failedIndex, 0)
-      setActiveRun((prev) =>
-        prev ? { ...prev, running: true, finishedAt: undefined, error: undefined } : null
-      )
-      void runFromIndex(
-        preset,
-        activeRun.requirement,
-        startIdx,
-        activeRun.worktreeId && activeRun.worktreePath
-          ? { id: activeRun.worktreeId, path: activeRun.worktreePath, branch: activeRun.branch }
-          : undefined
-      )
-    },
-    [activeRun, runFromIndex]
-  )
-
-  const stop = useCallback(() => {
-    cancelRef.current = true
-  }, [])
-
-  const clearRun = useCallback(() => {
-    cancelRef.current = true
-    setActiveRun(null)
-  }, [])
-
-  return { repo, activeRun, start, retryFailed, stop, clearRun }
+    }
+  }
 }

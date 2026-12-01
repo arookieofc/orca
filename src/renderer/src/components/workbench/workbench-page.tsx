@@ -1,3 +1,4 @@
+import { useWorkflowTarget } from './use-workflow-target'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUp, FileCode2, FolderOpen, Plus, RotateCcw, Square, Workflow } from 'lucide-react'
 import { Button } from '../ui/button'
@@ -27,12 +28,9 @@ import {
 } from '../../../../shared/harness/harness-policy'
 import { useWorkflowRunner } from './use-workflow-runner'
 import { useWorkflowCatalog } from './use-workflow-catalog'
-import { useActiveRepo, useRepos } from '@/store/repos/use-repository-catalog'
 import {
-  resolveNodeDescription,
   resolveNodeLabel,
   resolvePresetLabel,
-  useWorkflowSelectionStore,
   type WorkflowNodeDef,
   type WorkflowPreset
 } from './workflow-presets'
@@ -54,35 +52,18 @@ export default function WorkbenchPage(): React.JSX.Element {
 
   const getPresetLabel = useCallback((p: WorkflowPreset) => resolvePresetLabel(p, t), [t])
   const getNodeLabel = useCallback((n: WorkflowNodeDef) => resolveNodeLabel(n, t), [t])
-  const getNodeDesc = useCallback((n: WorkflowNodeDef) => resolveNodeDescription(n, t), [t])
 
   const [harnessPolicy, setHarnessPolicy] = useState<HarnessPolicy>(() =>
     createHarnessPolicyFromPreset('standard')
   )
-  const repos = useRepos()
-  const activeRepo = useActiveRepo()
-  const targetRepoId = useWorkflowSelectionStore((s) => s.targetRepoId)
-  const targetDir = useWorkflowSelectionStore((s) => s.targetDir)
-  const setTarget = useWorkflowSelectionStore((s) => s.setTarget)
-
-  const selectedRepo = useMemo(() => {
-    if (targetRepoId) {
-      return repos.find((r) => r.id === targetRepoId) ?? null
-    }
-    if (targetDir) {
-      return repos.find((r) => r.path === targetDir) ?? null
-    }
-    return activeRepo ?? null
-  }, [activeRepo, repos, targetDir, targetRepoId])
-
-  const rootPath = targetDir ?? activeWorktree?.path ?? selectedRepo?.path ?? null
-  const connectionId = selectedRepo?.connectionId ?? undefined
-
+  const { selectedRepo, selectedFolder, rootPath, connectionId, setTarget } = useWorkflowTarget(
+    activeWorktreeId,
+    activeWorktree?.path
+  )
   const { activeRun, start, retryFailed, stop, clearRun } = useWorkflowRunner(
     getNodeLabel,
-    getNodeDesc,
     harnessPolicy,
-    { repo: selectedRepo, dirPath: rootPath }
+    { repo: selectedRepo, folder: selectedFolder, dirPath: rootPath }
   )
   const agentObservation = useAgentMenuObservation(
     activeWorktree?.id ?? null,
@@ -162,10 +143,10 @@ export default function WorkbenchPage(): React.JSX.Element {
     if (!trimmed || activeRun?.running) {
       return
     }
-    start(selectedPreset, trimmed)
+    start(selectedPreset, trimmed, { agent: selectedAgent ?? 'claude', draft: agentDraft })
     setRequirement('')
     setComposerResetKey((k) => k + 1)
-  }, [activeRun?.running, requirement, selectedPreset, start])
+  }, [activeRun?.running, agentDraft, requirement, selectedAgent, selectedPreset, start])
 
   const stageStates: AutomationStageState[] = useMemo(() => {
     if (activeRun && activeRun.presetId === selectedPreset.id) {
@@ -258,7 +239,7 @@ export default function WorkbenchPage(): React.JSX.Element {
             <WorkflowRunProgressCard
               activeRun={activeRun}
               onStop={stop}
-              onRetry={() => retryFailed(selectedPreset)}
+              onRetry={retryFailed}
               onOpenWorktree={
                 activeRun.worktreeId
                   ? () => openWorktreeInTerminal(activeRun.worktreeId!)
@@ -382,12 +363,7 @@ export default function WorkbenchPage(): React.JSX.Element {
                     </Button>
                   ) : null}
                   {activeRun?.error && !isRunning ? (
-                    <Button
-                      type="button"
-                      size="xs"
-                      variant="outline"
-                      onClick={() => retryFailed(selectedPreset)}
-                    >
+                    <Button type="button" size="xs" variant="outline" onClick={retryFailed}>
                       <RotateCcw className="size-3.5" />
                       {t('auto.components.workbench.flow.retryNode', 'Retry Node')}
                     </Button>

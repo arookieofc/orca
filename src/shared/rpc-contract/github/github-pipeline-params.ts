@@ -1,6 +1,26 @@
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import { z } from 'zod'
 import { requiredString } from '../rpc-param-primitives'
+import {
+  Identifier,
+  SessionId
+} from '../structured-agent-session/structured-agent-session-identifiers'
+
+export const ReadPipelineAgentResult = lazyZodSchema(() =>
+  z.discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('structured'),
+      sessionId: SessionId,
+      messageId: Identifier('Missing message id')
+    }),
+    z.object({ kind: z.literal('terminal'), terminal: requiredString('Missing terminal handle') })
+  ])
+)
+export type ReadPipelineAgentResult = z.infer<typeof ReadPipelineAgentResult>
+
+export type PipelineAgentResult =
+  | { state: 'running' }
+  | { state: 'completed' | 'failed'; output: string }
 
 export const GetPipelineConfig = lazyZodSchema(() =>
   z.object({

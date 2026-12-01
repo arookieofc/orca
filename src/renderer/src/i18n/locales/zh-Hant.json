@@ -30182,7 +30182,7 @@
   },
   "workbench": {
     "waypoints": {
-      "asksFirst": "先詢問",
+      "skipped": "已略過",
       "close": "返回工作流配置",
       "completed": "已完成",
       "needsYou": "等待你",

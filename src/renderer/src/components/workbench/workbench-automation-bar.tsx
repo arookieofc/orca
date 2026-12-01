@@ -15,6 +15,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorkflowNodeKind } from './workflow-presets'
+import type { WorkflowStepStatus } from './workflow-steps'
 
 export type AutomationStageState = {
   id: string
@@ -24,7 +25,7 @@ export type AutomationStageState = {
   agent?: string
   model?: string
   command?: string
-  status: 'idle' | 'active' | 'pass' | 'attention'
+  status: WorkflowStepStatus
 }
 
 const STAGE_ICONS: Record<string, typeof Circle> = {

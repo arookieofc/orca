@@ -20,8 +20,10 @@ type LeftColumnLayout = Pick<
  * it would remount it. On a rail page the viewport collapses to zero width.
  * With the rail off the DOM is exactly the plain sidebar layout (the column viewport when the header mounts, else
  * direct). A rail flag flip therefore keeps the list only while the header is mounted; with no header it remounts
- * once. That is accepted: the in-app toggle lives on Settings, where the list is not mounted, and at startup the
+ * once. That is accepted: the in-app toggle lives on Settings, where the list is hidden, and at startup the
  * header is mounted because the list defaults open.
+ * Full-page views (Settings, Activity, Space) keep the list mounted but collapsed to zero width and inert, so its
+ * buttons stay in the DOM across view switches.
  */
 export function AppShellLeftColumn({
   layout,
@@ -36,8 +38,10 @@ export function AppShellLeftColumn({
 }): React.JSX.Element {
   const railOn = layout.appRailVisible
   const { shouldMount, isFloating } = layout.leftTitlebarChromeLayout
-  const listInColumn = layout.showSidebar && (railOn || shouldMount)
-  const listDirect = layout.showSidebar && !railOn && !shouldMount
+  // Full-page views keep the list mounted but hidden, so its buttons stay in the DOM across view switches.
+  const listSuppressed = !layout.showSidebar
+  const listInColumn = railOn || shouldMount
+  const listDirect = !railOn && !shouldMount
   // The header follows the chrome layout, not the list's slot: with the rail on the list is always in the column.
   const header =
     listInColumn && shouldMount ? (
@@ -104,14 +108,19 @@ export function AppShellLeftColumn({
             className={
               railOn
                 ? `flex min-h-0 shrink-0${
-                    layout.sidebarOpen
-                      ? ' mt-(--app-header-height)'
-                      : layout.listHiddenByRailPage
-                        ? ' w-0 overflow-hidden'
-                        : ' w-0'
+                    listSuppressed
+                      ? ' w-0 overflow-hidden'
+                      : layout.sidebarOpen
+                        ? ' mt-(--app-header-height)'
+                        : layout.listHiddenByRailPage
+                          ? ' w-0 overflow-hidden'
+                          : ' w-0'
                   }`
-                : 'flex min-h-0 flex-1'
+                : `flex min-h-0 flex-1${listSuppressed ? ' w-0 overflow-hidden' : ''}`
             }
+            // Full-page views keep the list mounted but out of the tab order and accessibility tree.
+            inert={listSuppressed || undefined}
+            aria-hidden={listSuppressed || undefined}
           >
             {list}
           </div>
@@ -121,7 +130,16 @@ export function AppShellLeftColumn({
   return (
     <>
       {column}
-      {listDirect ? <Fragment key="worktree-list-direct">{list}</Fragment> : null}
+      {listDirect ? (
+        listSuppressed ? (
+          // Full-page views keep the list mounted but clipped out of layout, focus and the accessibility tree.
+          <div key="worktree-list-direct" className="w-0 overflow-hidden" inert aria-hidden="true">
+            {list}
+          </div>
+        ) : (
+          <Fragment key="worktree-list-direct">{list}</Fragment>
+        )
+      ) : null}
     </>
   )
 }

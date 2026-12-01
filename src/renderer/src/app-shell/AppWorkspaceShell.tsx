@@ -322,25 +322,24 @@ export function AppWorkspaceShell(props: {
             </div>
           </div>
         </div>
-        {/* Retain the shell for stable layout while heavy panels disconnect; tasks can unmount it. */}
-        {layout.showRightSidebarControls ? (
-          <RecoverableRenderErrorBoundary
-            boundaryId="right-sidebar"
-            surface="right-sidebar"
-            resetKey={
-              layout.rightSidebarTab === 'explorer'
-                ? `${layout.rightSidebarTab}:${layout.rightSidebarExplorerView}`
-                : layout.rightSidebarTab
-            }
-            title={t('auto.App.ed6b168d00', 'The right sidebar hit an error.')}
-            description={t(
-              'auto.App.8d1e160ed1',
-              'Retry the sidebar or switch tabs to reload this surface.'
-            )}
-          >
-            <RightSidebar />
-          </RecoverableRenderErrorBoundary>
-        ) : null}
+        {/* Retain the shell for stable layout while heavy panels disconnect; suppressed views keep it
+            mounted but hidden so its buttons stay in the DOM. */}
+        <RecoverableRenderErrorBoundary
+          boundaryId="right-sidebar"
+          surface="right-sidebar"
+          resetKey={
+            layout.rightSidebarTab === 'explorer'
+              ? `${layout.rightSidebarTab}:${layout.rightSidebarExplorerView}`
+              : layout.rightSidebarTab
+          }
+          title={t('auto.App.ed6b168d00', 'The right sidebar hit an error.')}
+          description={t(
+            'auto.App.8d1e160ed1',
+            'Retry the sidebar or switch tabs to reload this surface.'
+          )}
+        >
+          <RightSidebar suppressed={!layout.showRightSidebarControls} />
+        </RecoverableRenderErrorBoundary>
       </div>
     </RecoverableRenderErrorBoundary>
   )

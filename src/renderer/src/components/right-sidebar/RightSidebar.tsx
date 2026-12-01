@@ -53,7 +53,7 @@ import { useBotPanelMemory } from '../bots/use-bot-panel-memory'
 import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
 import { selectWorktreeCreationSurfaceShown } from '@/lib/workspace/creation/worktree-creation-surface'
 
-function RightSidebarInner(): React.JSX.Element {
+function RightSidebarInner({ suppressed = false }: { suppressed?: boolean }): React.JSX.Element {
   const t = useTranslate()
   const contextPlugin = useActivityBarContextPlugin()
   const [sideContextMenuOpen, setSideContextMenuOpen] = useState(false)
@@ -65,6 +65,8 @@ function RightSidebarInner(): React.JSX.Element {
   })
   const rightSidebarShortcut = useShortcutLabel('sidebar.right.toggle')
   const rightSidebarOpen = useAppStore((s) => s.rightSidebarOpen)
+  // Suppressed views keep the shell mounted but collapsed, so its buttons stay in the DOM.
+  const sidebarOpen = rightSidebarOpen && !suppressed
   const rightSidebarTab = useAppStore((s) => s.rightSidebarTab)
   const routeRequestId = useAppStore((s) => s.rightSidebarRouteRequestId)
   const routeFocusesVaultSearch = useAppStore((s) => s.rightSidebarRouteFocusesVaultSearch)
@@ -80,7 +82,7 @@ function RightSidebarInner(): React.JSX.Element {
   // Creation keeps the prior worktree active until handoff, so its panels would show that worktree.
   const creatingWorktree = useAppStore(selectWorktreeCreationSurfaceShown)
   const checksStatus = useAppStore((s) =>
-    s.rightSidebarOpen && !creatingWorktree ? getActiveChecksStatus(s) : null
+    sidebarOpen && !creatingWorktree ? getActiveChecksStatus(s) : null
   )
   const activityBarPosition = useAppStore((s) => s.activityBarPosition)
   const setActivityBarPosition = useAppStore((s) => s.setActivityBarPosition)
@@ -92,7 +94,7 @@ function RightSidebarInner(): React.JSX.Element {
     pluginFetchStatus,
     installedPluginTabKeys,
     isBotPage
-  } = useRightSidebarActivityItems({ rightSidebarOpen })
+  } = useRightSidebarActivityItems({ rightSidebarOpen: sidebarOpen })
   const { effectiveTab, selectActivityTab } = useRightSidebarTabRouting({
     visibleItems: availableItems,
     activeFolderWorkspaceKey,
@@ -128,7 +130,7 @@ function RightSidebarInner(): React.JSX.Element {
 
   useEffect(() => {
     if (lastRouteRequestId.current === routeRequestId) {
-      if (!rightSidebarOpen || creatingWorktree || effectiveTab !== 'vault') {
+      if (!sidebarOpen || creatingWorktree || effectiveTab !== 'vault') {
         setFocusVaultSearch(false)
       }
       return
@@ -136,7 +138,7 @@ function RightSidebarInner(): React.JSX.Element {
     lastRouteRequestId.current = routeRequestId
     setFocusVaultSearch(
       routeFocusesVaultSearch &&
-        rightSidebarOpen &&
+        sidebarOpen &&
         !creatingWorktree &&
         rightSidebarTab === 'vault' &&
         effectiveTab === 'vault' &&
@@ -144,7 +146,7 @@ function RightSidebarInner(): React.JSX.Element {
     )
   }, [
     routeRequestId,
-    rightSidebarOpen,
+    sidebarOpen,
     rightSidebarTab,
     effectiveTab,
     creatingWorktree,
@@ -174,7 +176,7 @@ function RightSidebarInner(): React.JSX.Element {
     activityBarSideWidth
   )
   const { containerRef, isResizing, onResizeStart } = useSidebarResize<HTMLDivElement>({
-    isOpen: rightSidebarOpen,
+    isOpen: sidebarOpen,
     width: renderedRightSidebarWidth,
     minWidth: RIGHT_SIDEBAR_MIN_WIDTH,
     maxWidth,
@@ -200,7 +202,7 @@ function RightSidebarInner(): React.JSX.Element {
     [containerRef]
   )
 
-  const panelContent = rightSidebarOpen ? (
+  const panelContent = sidebarOpen ? (
     <div className="flex flex-col flex-1 min-h-0 overflow-hidden scrollbar-sleek-parent">
       {creatingWorktree ? (
         <div className="flex flex-1 items-center justify-center px-4 text-center text-[11px] text-muted-foreground">
@@ -214,7 +216,7 @@ function RightSidebarInner(): React.JSX.Element {
         <RightSidebarGutterResizeProvider value={gutterResize}>
           <RightSidebarPanelContent
             effectiveTab={effectiveTab}
-            rightSidebarOpen={rightSidebarOpen}
+            rightSidebarOpen={sidebarOpen}
             focusVaultSearch={focusVaultSearch}
             onVaultSearchFocusHandled={() => setFocusVaultSearch(false)}
           />
@@ -249,7 +251,7 @@ function RightSidebarInner(): React.JSX.Element {
     />
   ))
 
-  const closeButton = rightSidebarOpen ? (
+  const closeButton = sidebarOpen ? (
     <Tooltip>
       <TooltipTrigger asChild>
         <button
@@ -305,13 +307,16 @@ function RightSidebarInner(): React.JSX.Element {
         className={cn(
           'relative flex-shrink-0 flex flex-row',
           // Allow the open resize handle to overflow; at width zero, clip mounted content and icons.
-          rightSidebarOpen ? 'overflow-visible' : 'overflow-hidden'
+          sidebarOpen ? 'overflow-visible' : 'overflow-hidden'
         )}
+        // Suppressed views keep the shell mounted but out of the tab order and accessibility tree.
+        inert={suppressed || undefined}
+        aria-hidden={suppressed || undefined}
       >
         <div
           className="flex flex-col flex-1 min-w-0 bg-sidebar overflow-hidden"
           style={{
-            borderLeft: rightSidebarOpen ? '1px solid var(--sidebar-border)' : 'none'
+            borderLeft: sidebarOpen ? '1px solid var(--sidebar-border)' : 'none'
           }}
         >
           {activityBarPosition === 'top' ? (

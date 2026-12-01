@@ -14,6 +14,7 @@ import {
   trackOrcaCliFeatureTipShown
 } from '../../components/feature-tips/feature-tip-telemetry'
 import { useAppStore } from '../../store/index'
+import { selectHasProjects } from '../../store/workspaces/catalog/workspace-record-fields'
 import { isWebClientLocation } from '../platform/web-client-location'
 import { useBotsEnabled, useHasBot } from '../../lib/bot-catalog'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
@@ -120,6 +121,8 @@ export function useOnboardingAndFeatureTips() {
     }
   }, [actions, persistedUIReady])
 
+  const hasProjects = useAppStore(selectHasProjects)
+
   useEffect(() => {
     const featureTipsDecision = getFeatureTipsAppOpenDecision({
       activeModal,
@@ -127,6 +130,7 @@ export function useOnboardingAndFeatureTips() {
       hasBot,
       featureTipsSeenIds,
       featureInteractions,
+      hasProjects,
       chatUiLaunchTipVariant,
       onboarding,
       persistedUIReady,
@@ -182,6 +186,7 @@ export function useOnboardingAndFeatureTips() {
     featureInteractions,
     featureTipsSeenIds,
     hasBot,
+    hasProjects,
     onboarding,
     persistedUIReady,
     settings

@@ -88,6 +88,8 @@ export function getFeatureTipsAppOpenDecision(args: {
   onboarding: OnboardingState | null
   persistedUIReady: boolean
   promptedThisSession: boolean
+  /** False until the user has a repo or folder workspace — tips wait for real content. */
+  hasProjects: boolean
   settings: FeatureTipSettings | null | undefined
   suppressedByOnboardingThisSession: boolean
   webClient: boolean
@@ -98,6 +100,7 @@ export function getFeatureTipsAppOpenDecision(args: {
 
   if (
     args.promptedThisSession ||
+    !args.hasProjects ||
     args.suppressedByOnboardingThisSession ||
     !args.persistedUIReady ||
     !args.settings ||

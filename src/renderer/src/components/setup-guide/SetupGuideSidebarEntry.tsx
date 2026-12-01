@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useAppStore } from '@/store/index'
+import { selectHasProjects } from '@/store/workspaces/catalog/workspace-record-fields'
 import type { FeatureWallSetupStepId } from '../../../../shared/feature-education/explore/feature-wall-setup-steps'
 import type { FeatureWallSetupProgress } from '../feature-wall/setup/feature-wall-setup-progress'
 import { useSetupGuideProgress } from '../setup-guide/use-setup-guide-progress'
@@ -17,10 +18,12 @@ export type SetupGuideEntryVisibilityInput = {
   ready: boolean
   setupComplete: boolean
   dismissed: boolean
+  hasProjects: boolean
 }
 
 export function shouldShowSetupGuideEntry(input: SetupGuideEntryVisibilityInput): boolean {
-  return input.ready && !input.setupComplete && !input.dismissed
+  // Why: with no projects the landing empty state is the single guide — the checklist waits for real content.
+  return input.ready && !input.setupComplete && !input.dismissed && input.hasProjects
 }
 
 export function getSetupGuideSidebarEntryReady(
@@ -40,6 +43,7 @@ export function SetupGuideSidebarEntry(): React.JSX.Element | null {
   const persistedUIReady = useAppStore((s) => s.persistedUIReady)
   const setupGuideSidebarDismissed = useAppStore((s) => s.setupGuideSidebarDismissed)
   const setSetupGuideSidebarDismissed = useAppStore((s) => s.setSetupGuideSidebarDismissed)
+  const hasProjects = useAppStore(selectHasProjects)
   // Warm progress before click so lazy modal mounting cannot change the displayed count.
   const setupProgress = useSetupGuideProgress(true, false, false)
   const setupComplete = isSetupGuideSidebarComplete(setupProgress)
@@ -47,7 +51,8 @@ export function SetupGuideSidebarEntry(): React.JSX.Element | null {
   const showSetupGuideEntry = shouldShowSetupGuideEntry({
     ready: getSetupGuideSidebarEntryReady(persistedUIReady, setupProgress.ready),
     setupComplete,
-    dismissed: setupGuideSidebarDismissed
+    dismissed: setupGuideSidebarDismissed,
+    hasProjects
   })
   const [lastVisibleProgress, setLastVisibleProgress] =
     React.useState<FeatureWallSetupProgress | null>(null)
@@ -58,7 +63,7 @@ export function SetupGuideSidebarEntry(): React.JSX.Element | null {
   // Keep an already-visible checklist row stable through host/workspace probe refreshes.
   const renderedProgress = showSetupGuideEntry
     ? setupProgress
-    : !setupProgress.ready && !setupGuideSidebarDismissed
+    : !setupProgress.ready && !setupGuideSidebarDismissed && hasProjects
       ? lastVisibleProgress
       : null
   const handleOpenSetupGuide = React.useCallback(

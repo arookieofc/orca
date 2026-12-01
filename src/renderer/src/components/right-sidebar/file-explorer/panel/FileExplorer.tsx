@@ -4,6 +4,7 @@ import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership
 import { getWorkspaceFileRevealOwner } from '@/lib/files/os-open/reveal-in-file-manager'
 import { getRouteForLocalPathOpenOwner } from '@/lib/files/os-open/local-path-open-guard'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
+import { selectHasProjects } from '@/store/workspaces/catalog/workspace-record-fields'
 import { useRepoById } from '@/store/repos/use-repository-catalog'
 import {
   getExplorerDisplayRootOptions,
@@ -73,6 +74,7 @@ function FileExplorerFiles(): React.JSX.Element {
   const collapseAllDirs = useAppStore((s) => s.collapseAllDirs)
   const activeFileId = useAppStore((s) => s.activeFileId)
   const openFiles = useAppStore((s) => s.openFiles)
+  const hasProjects = useAppStore(selectHasProjects)
   const rightSidebarOpen = useAppStore((s) => s.rightSidebarOpen)
   const showDotfiles = useAppStore((s) =>
     activeWorktreeId ? (s.showDotfilesByWorktree[activeWorktreeId] ?? true) : true
@@ -228,6 +230,10 @@ function FileExplorerFiles(): React.JSX.Element {
   })
 
   if (!worktreePath) {
+    // Why: with no projects at all, the landing empty state is the single guide — no competing prompt here.
+    if (!hasProjects) {
+      return <div className="h-full" />
+    }
     return (
       <div className="flex h-full items-center justify-center text-[11px] text-muted-foreground px-4 text-center">
         {explorerView === 'search'

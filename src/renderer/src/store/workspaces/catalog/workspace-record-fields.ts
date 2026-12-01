@@ -11,6 +11,13 @@ export function selectFolderWorkspaces<TState extends { folderWorkspaces?: unkno
   return state.folderWorkspaces
 }
 
+/** True when any repo or folder workspace exists — the app has real content to work on. */
+export function selectHasProjects<
+  TState extends { repos?: readonly unknown[]; folderWorkspaces?: readonly unknown[] }
+>(state: TState): boolean {
+  return (state.repos?.length ?? 0) > 0 || (state.folderWorkspaces?.length ?? 0) > 0
+}
+
 /** Checkouts git reports that Orca does not track, per repo id. */
 export function selectDetectedWorktreesByRepo<TState extends { detectedWorktreesByRepo?: unknown }>(
   state: TState

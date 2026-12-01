@@ -332,7 +332,8 @@
       "rootTitle": "Orca hit a renderer error.",
       "rootDescription": "The app shell could not finish rendering. Retry to remount it, or relaunch Orca if the error persists.",
       "webTitle": "Orca web hit a renderer error.",
-      "webDescription": "Retry the web client or reconnect to the paired runtime."
+      "webDescription": "Retry to remount the web client, or reload the page and reconnect to the paired runtime.",
+      "webReload": "Reload page"
     },
     "sidebarLayout": {
       "switchToWork": "Switch to Work mode (sessions left, chat center)",

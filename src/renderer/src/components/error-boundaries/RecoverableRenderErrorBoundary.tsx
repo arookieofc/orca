@@ -22,6 +22,7 @@ type Props = {
   resetKey?: string | number | boolean | null
   title?: string
   description?: string
+  secondaryAction?: { label: string; onClick: () => void }
   fallback?: (args: BoundaryFallbackArgs) => React.ReactNode
 }
 
@@ -102,13 +103,25 @@ export class RecoverableRenderErrorBoundary extends React.Component<Props, State
               )}
           </div>
         </div>
-        <Button type="button" variant="outline" size="sm" onClick={this.handleReset}>
-          <RotateCw className="size-3.5" />
-          {translate(
-            'auto.components.error.boundaries.RecoverableRenderErrorBoundary.55001880db',
-            'Retry'
+        <div className="flex items-center gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={this.handleReset}>
+            <RotateCw className="size-3.5" />
+            {translate(
+              'auto.components.error.boundaries.RecoverableRenderErrorBoundary.55001880db',
+              'Retry'
+            )}
+          </Button>
+          {this.props.secondaryAction && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={this.props.secondaryAction.onClick}
+            >
+              {this.props.secondaryAction.label}
+            </Button>
           )}
-        </Button>
+        </div>
       </div>
     )
   }

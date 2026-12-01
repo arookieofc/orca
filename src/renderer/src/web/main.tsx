@@ -126,8 +126,12 @@ function WebRootBoundary(): React.JSX.Element {
       title={t('app.recoverableError.webTitle', 'Orca web hit a renderer error.')}
       description={t(
         'app.recoverableError.webDescription',
-        'Retry the web client or reconnect to the paired runtime.'
+        'Retry to remount the web client, or reload the page and reconnect to the paired runtime.'
       )}
+      secondaryAction={{
+        label: t('app.recoverableError.webReload', 'Reload page'),
+        onClick: () => window.location.reload()
+      }}
     >
       <WebRoot />
     </RecoverableRenderErrorBoundary>

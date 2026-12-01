@@ -115,9 +115,9 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
   const telemetryOptedIn = useAppStore(selectAppRootSurfaceTelemetryOptedIn)
   const statusBarSettingVisible = useAppStore((s) => s.statusBarVisible)
   const persistedUIReady = useAppStore((s) => s.persistedUIReady)
-  const isChatView = activeView === 'rooms'
+  const isChatOrRelayView = activeView === 'rooms' || activeView === 'node-relay'
   // Why: rooms are chat-first and should not inherit IDE status chrome.
-  const statusBarVisible = statusBarSettingVisible && !isChatView
+  const statusBarVisible = statusBarSettingVisible && !isChatOrRelayView
   const petVisible = useAppStore((s) => s.petVisible)
   const dictationState = useAppStore((s) => s.dictationState)
   const updateStatus = useAppStore((s) => s.updateStatus)
@@ -127,7 +127,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
 
   // Why: the dedicated Bots chat is already persona-led; the desktop pet is visual noise there.
   const renderPetOverlay =
-    !isChatView && shouldRenderPetOverlay({ persistedUIReady, petEnabled, petVisible })
+    !isChatOrRelayView && shouldRenderPetOverlay({ persistedUIReady, petEnabled, petVisible })
 
   return (
     <>

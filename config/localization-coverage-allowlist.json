@@ -161,6 +161,615 @@
     "count": 1
   },
   {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "返回",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-attribute:title",
+    "text": "· topics:",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-attribute:title",
+    "text": "刷新",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-attribute:title",
+    "text": "Broker 设置",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-expression",
+    "text": "本地模拟 Broker",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-expression",
+    "text": "外部 HTTP MQ",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "定制化分布式多节点接力编排",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "发起",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "发起第一条接力链",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "分布式接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "个环节",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "个节点",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "接力记录",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "接力模板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "新建",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/NodeRelayPage.tsx",
+    "kind": "jsx-text",
+    "text": "自由串联远端云电脑/VPS（arookieofcMQ）与本机可信验收，每个节点只需交付分配给它的单步任务。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "http://100.x.y.z:8080",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "mq-producer-secret",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "本地开发可直接用模拟 Broker；当外部 arookieofcMQ 就绪后切换为 HTTP MQ（协议见 docs/distributed-nodes/mq-http-contract.md）。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "本地模拟 Broker（零外部依赖）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "接力 Broker 连接设置",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "轮询间隔（ms）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "外部 HTTP MQ（arookieofcMQ / Tailnet）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Bearer Token（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Broker 模式",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "jsx-text",
+    "text": "HTTP MQ Base URL",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayBrokerConfigDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "接力 Broker 配置已保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-attribute:aria-label",
+    "text": "复制交付内容",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "本阶段总结 / 人工结论（必填）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "详细补充说明或交付正文（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "打回至第",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "环节：",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "交棒下一环节：",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "提交并推给目标环节",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "提交并完成接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "直接完成并结束接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-expression",
+    "text": "重做当前环节：",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "棒 ·",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "进度：",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "人工接管交棒",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "跳数",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "中止",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "jsx-text",
+    "text": "重试当前棒",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayChainDetailPane.tsx",
+    "kind": "user-visible-call",
+    "text": "已复制交付内容",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 pnpm test --run 或需覆盖的边界场景",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "清晰说明最终要交付什么成果...",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "自定义接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "发起自定义接力任务",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "立即发起",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "全局验收标准 / 命令（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "任务名称（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "选择接力模板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "选择接力模板后，控制面将按步骤自动为各节点派发单步任务并传递上下文摘要。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "jsx-text",
+    "text": "总体目标",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "请填写本次接力的总体目标",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayStartDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已发起接力：",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "定向节点（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "分配给该环节节点的清晰单步任务指令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "工作目录（默认 .）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "环节名",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "模板适用场景说明（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "目标（@muse / 账号别名）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "验收命令（如 pnpm test）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "Topic（code / research / verify）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "编辑模板 ·",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "新建自定义接力模板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "保存模板",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "本机可信验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "打回到前一环节",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "打回至：",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "接力环节（按顺序接棒）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "模板名称",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "取消",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "失败时打回上一步",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "失败时当前步重试",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "失败时暂停等人工介入",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "失败时直接终止接力",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "适用场景说明（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "添加环节",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "远端 MQ 节点",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "自由编排每个环节由谁执行（远端 MQ 节点 / 本机可信命令验收），每个节点只关心自己的单步交付。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "jsx-text",
+    "text": "最大跳数 (1–20)",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "接力模板已保存",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/node-relay/RelayTemplateDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "请填写模板名称、至少一个环节以及各环节的指令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
     "filePath": "src/renderer/src/components/onboarding/OnboardingLanguageSwitcher.tsx",
     "kind": "jsx-text",
     "text": "Language",

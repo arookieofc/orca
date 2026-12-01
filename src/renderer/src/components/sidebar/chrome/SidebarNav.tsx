@@ -1,5 +1,14 @@
 import React from 'react'
-import { BookOpen, CalendarClock, EyeOff, Files, Bot, Search, Smartphone } from 'lucide-react'
+import {
+  BookOpen,
+  CalendarClock,
+  EyeOff,
+  Files,
+  Bot,
+  Search,
+  Smartphone,
+  Workflow
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -70,6 +79,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const openMobilePage = useAppStore((s) => s.openMobilePage)
   const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
   const openRoomsPage = useAppStore((s) => s.openRoomsPage)
+  const openNodeRelayPage = useAppStore((s) => s.openNodeRelayPage)
   const openSkillsPage = useAppStore((s) => s.openSkillsPage)
   const openModal = useAppStore((s) => s.openModal)
   const updateSettings = useAppStore((s) => s.updateSettings)
@@ -85,6 +95,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'
   const roomsActive = activeView === 'rooms'
+  const nodeRelayActive = activeView === 'node-relay'
   const skillsActive = activeView === 'skills'
   // The badge's paired-device lookup runs only while the list shows the Mobile row.
   const mobileOnboardingBadge = useMobileSidebarOnboardingBadge(showMobileButton && !appRailVisible)
@@ -192,6 +203,26 @@ const SidebarNav = React.memo(function SidebarNav() {
           strokeWidth={roomsActive ? 2.25 : 1.75}
         />
         <span className="flex-1">{t('auto.components.sidebar.SidebarNav.rooms', 'Bots')}</span>
+      </button>
+      <button
+        type="button"
+        onClick={openNodeRelayPage}
+        aria-current={nodeRelayActive ? 'page' : undefined}
+        className={cn(
+          'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
+          nodeRelayActive
+            ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
+            : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
+        )}
+      >
+        <Workflow
+          className={cn(
+            'size-4 shrink-0',
+            !nodeRelayActive && 'text-worktree-sidebar-foreground/30'
+          )}
+          strokeWidth={nodeRelayActive ? 2.25 : 1.75}
+        />
+        <span className="flex-1">分布式接力</span>
       </button>
       {showSkillsButton && !appRailVisible ? (
         <ContextMenu>

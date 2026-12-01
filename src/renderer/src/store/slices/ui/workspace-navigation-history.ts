@@ -31,13 +31,15 @@ export type WorktreeNavHistorySimpleViewEntry =
   | 'workbench'
   | 'skills'
   | 'rooms'
+  | 'node-relay'
 const SIMPLE_VIEW_ENTRIES: readonly WorktreeNavHistorySimpleViewEntry[] = [
   'tasks',
   'automations',
   'artifacts',
   'workbench',
   'skills',
-  'rooms'
+  'rooms',
+  'node-relay'
 ]
 export type WorktreeNavHistoryTaskDetailEntry =
   | {

@@ -69,7 +69,6 @@ import { FILE_METHODS } from './files/files'
 import { GIT_METHODS } from './source-control/git/git'
 import { PIPELINE_CONFIG_METHODS } from './pipeline-config'
 import { CLIPBOARD_METHODS } from './clipboard/clipboard'
-import { CLI_METHODS } from './cli'
 import { ORCAD_TERMINAL_CENSUS_METHODS } from './orcad/orcad-terminal-census'
 import { SESSION_TERMINAL_SCROLLBACK_METHODS } from './terminal/session-terminal-scrollback'
 import { WORKTREE_AUTO_NAME_METHODS } from './workspaces/worktree-auto-name-methods'
@@ -84,6 +83,8 @@ import { TERMINAL_DAEMON_METHODS } from './terminal/terminal-daemon'
 import { CLIENT_UI_METHODS } from './client-state/client-ui'
 import { AGENT_LAUNCH_METHODS } from './agent-launch/agent-launch'
 import { NATIVE_CHAT_METHODS } from './native-chat/native-chat'
+import { NODE_RELAY_METHODS } from './node-relay/node-relay-methods'
+import { CLI_METHODS } from './cli'
 
 // Keep registration order and the full RPC/security surface visible in one manifest.
 const CORE_RPC_METHODS = [
@@ -175,6 +176,7 @@ const SERVICE_RPC_METHODS = [
   ...MOBILE_PROJECT_SECTIONS_METHODS,
   ...UPDATER_METHODS,
   ...AUTOMATIC_WORK_METHODS,
+  ...NODE_RELAY_METHODS,
   ...CLI_METHODS
 ] as const
 

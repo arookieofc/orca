@@ -670,6 +670,21 @@ import {
 } from './mcp-servers-params'
 import { NativeChatSession, NativeChatUnsubscribe } from './native-chat/native-chat-params'
 import {
+  NodeRelayChainIdParams,
+  NodeRelayDeleteTemplateParams,
+  NodeRelayGetStateParams,
+  NodeRelayLocalVerifyCompleteParams,
+  NodeRelayLocalVerifyPollParams,
+  NodeRelayManualHandoffParams,
+  NodeRelaySaveTemplateParams,
+  NodeRelayStartChainParams,
+  NodeRelayUpdateConfigParams,
+  NodeRelayWorkerAckParams,
+  NodeRelayWorkerHeartbeatParams,
+  NodeRelayWorkerNackParams,
+  NodeRelayWorkerPullParams
+} from './node-relay-params'
+import {
   NotificationGetMissedSinceParams,
   NotificationPushCoverageParams,
   NotificationRegisterPushParams,
@@ -1967,6 +1982,21 @@ export const RPC_PARAMS_BY_METHOD = {
   'nativeChat.unsubscribe': NativeChatUnsubscribe,
   'network.browserTunnel': BrowserNetworkTunnelAttachParams,
   'network.portForward': NetworkPortForwardAttachParams,
+  'nodeRelay.cancelChain': NodeRelayChainIdParams,
+  'nodeRelay.deleteChain': NodeRelayChainIdParams,
+  'nodeRelay.deleteTemplate': NodeRelayDeleteTemplateParams,
+  'nodeRelay.getState': NodeRelayGetStateParams,
+  'nodeRelay.localVerifyComplete': NodeRelayLocalVerifyCompleteParams,
+  'nodeRelay.localVerifyPoll': NodeRelayLocalVerifyPollParams,
+  'nodeRelay.manualHandoff': NodeRelayManualHandoffParams,
+  'nodeRelay.retryStage': NodeRelayChainIdParams,
+  'nodeRelay.saveTemplate': NodeRelaySaveTemplateParams,
+  'nodeRelay.startChain': NodeRelayStartChainParams,
+  'nodeRelay.updateConfig': NodeRelayUpdateConfigParams,
+  'nodeRelay.workerAck': NodeRelayWorkerAckParams,
+  'nodeRelay.workerHeartbeat': NodeRelayWorkerHeartbeatParams,
+  'nodeRelay.workerNack': NodeRelayWorkerNackParams,
+  'nodeRelay.workerPull': NodeRelayWorkerPullParams,
   'notifications.getMissedSince': NotificationGetMissedSinceParams,
   'notifications.pushCoverage': NotificationPushCoverageParams,
   'notifications.registerPush': NotificationRegisterPushParams,

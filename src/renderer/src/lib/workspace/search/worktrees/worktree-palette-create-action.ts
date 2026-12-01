@@ -1,4 +1,7 @@
-import { isWorktreePaletteQueryTooLarge } from '../../../../../../shared/palette-match/worktree-palette-query-bounds'
+import {
+  isWorktreePaletteQueryTooLarge,
+  WORKTREE_PALETTE_CREATE_MIN_QUERY_LENGTH
+} from '../../../../../../shared/palette-match/worktree-palette-query-bounds'
 
 export const CREATE_WORKTREE_ITEM_ID = '__create_worktree__'
 
@@ -20,9 +23,10 @@ export function getWorktreePaletteCreateActionState({
     }
   }
   // Composer can add the first project inline, so creation needs no existing project.
+  // Why: short queries are search intent, not a chosen name — surfacing Create that early is a misfire.
   return {
     createWorktreeName,
-    showCreateAction: createWorktreeName.length > 0
+    showCreateAction: createWorktreeName.length >= WORKTREE_PALETTE_CREATE_MIN_QUERY_LENGTH
   }
 }
 

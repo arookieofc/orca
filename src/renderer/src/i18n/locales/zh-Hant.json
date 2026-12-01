@@ -7591,7 +7591,8 @@
           "d599269755": "從側邊欄隱藏",
           "artifacts": "成品",
           "skills": "技能",
-          "workflow": "工作流"
+          "workflow": "工作流",
+          "rooms": "機器人"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "清除",

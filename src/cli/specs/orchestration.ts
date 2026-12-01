@@ -2,6 +2,7 @@ import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-
 import { ORCHESTRATION_SEND_FLAGS } from './orchestration-send-flags'
 import type { CommandSpec } from '../discovery/command-spec'
 import { ORCHESTRATION_GATE_COMMAND_SPECS } from './orchestration-gate-specs'
+import { ORCHESTRATION_ROOM_COMMAND_SPECS } from './orchestration-room-specs'
 import { ORCHESTRATION_RUN_COMMAND_SPECS } from './orchestration-run-specs'
 import { ORCHESTRATION_WORKER_COMMAND_SPECS } from './orchestration-worker-specs'
 
@@ -9,6 +10,7 @@ const REPLY_FLAGS = ['id', 'body', 'body-file', 'run', 'from', 'on', 'retry-requ
 
 export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
   ...ORCHESTRATION_RUN_COMMAND_SPECS,
+  ...ORCHESTRATION_ROOM_COMMAND_SPECS,
   {
     path: ['orchestration', 'send'],
     summary: 'Send an inter-agent message',

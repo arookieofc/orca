@@ -168,6 +168,244 @@
     "count": 1
   },
   {
+    "filePath": "src/renderer/src/components/rooms/room-types.ts",
+    "kind": "object-property:label",
+    "text": "Antigravity",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/room-types.ts",
+    "kind": "object-property:label",
+    "text": "Claude",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/room-types.ts",
+    "kind": "object-property:label",
+    "text": "Codex",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/room-types.ts",
+    "kind": "object-property:label",
+    "text": "Grok",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/room-types.ts",
+    "kind": "object-property:label",
+    "text": "OMP",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/room-types.ts",
+    "kind": "object-property:label",
+    "text": "OpenCode",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/room-types.ts",
+    "kind": "object-property:label",
+    "text": "OpenCode 2",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/room-types.ts",
+    "kind": "object-property:label",
+    "text": "Pi",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "例如 D:\\code\\orca",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "pnpm test / cargo check",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "(无控制台输出)",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "失败 (exit",
+    "dynamic": true,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-expression",
+    "text": "通过 (exit 0)",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "按房间默认路由（管理员/全员）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "打回修复",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "工作目录",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "关闭",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "回贴结果",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "默认",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "验收命令",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "运行本机可信验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "在当前可信本机执行测试/检查命令，并可一键回贴结果或 @ 指定成员打回修复。",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "执行验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "指定打回/通知成员（可选）",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Bash",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "CMD",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "PowerShell",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "jsx-text",
+    "text": "Shell",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已打回并在房间发起修复回合",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomAcceptanceDialog.tsx",
+    "kind": "user-visible-call",
+    "text": "已回贴验收结果到房间",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomChatHeader.tsx",
+    "kind": "jsx-text",
+    "text": "停止本轮",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomChatHeader.tsx",
+    "kind": "jsx-text",
+    "text": "运行本机验收",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomsPage.tsx",
+    "kind": "user-visible-call",
+    "text": "已中止本轮进行中的协作",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/rooms/RoomsPage.tsx",
+    "kind": "user-visible-call",
+    "text": "中止失败:",
+    "dynamic": true,
+    "count": 1
+  },
+  {
     "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
     "kind": "object-property:keywords",
     "text": "言語",

@@ -27,6 +27,7 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
     previousViewBeforePlugins: 'terminal',
     previousViewBeforeArtifacts: 'terminal',
     previousViewBeforeWorkbench: 'terminal',
+    previousViewBeforeRooms: 'terminal',
     setActiveView: (view) => set({ activeView: view }),
     taskPageData: {},
     taskResumeState: undefined,

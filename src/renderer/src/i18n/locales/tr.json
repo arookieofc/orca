@@ -7730,7 +7730,8 @@
           "d599269755": "Kenar çubuğundan gizle",
           "artifacts": "Artifact'ler",
           "skills": "Beceriler",
-          "workflow": "Workflow"
+          "workflow": "Workflow",
+          "rooms": "Bots"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Temizle",

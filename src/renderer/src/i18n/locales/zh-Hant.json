@@ -30181,6 +30181,25 @@
     }
   },
   "workbench": {
+    "return": {
+      "blocked": "請查看流程錯誤，再決定是否重試。",
+      "blockedAt": "請查看「{{step}}」的失敗原因，再決定是否重試。",
+      "checkFailed": "{{step}}失敗",
+      "committed": "已提交：{{subject}}",
+      "completed": "已完成：{{steps}}",
+      "finished": "流程已完成，無需接手。",
+      "fixFailed": "第 {{attempt}} 次修復失敗",
+      "noRecheck": "尚未複查",
+      "recheckFailed": "複查失敗",
+      "recheckPassed": "複查通過",
+      "rechecking": "已開始複查",
+      "repair": "代理程式第 {{attempt}} 次修復",
+      "running": "流程仍在執行，無需接手。",
+      "runningAt": "正在執行「{{step}}」，無需接手。",
+      "since": "離開後的進度",
+      "sinceStep": "離開時在「{{step}}」",
+      "stopped": "流程已停止。"
+    },
     "waypoints": {
       "skipped": "已略過",
       "close": "返回工作流配置",

@@ -1,11 +1,16 @@
 import type { WorkflowNodeDef } from './workflow-presets'
 
 export type WorkflowStepResult =
-  | { ok: true; output: string }
+  | { ok: true; output: string; commit?: { oid?: string; subject: string } }
   | { ok: false; output: string; checkFailed?: true }
 export type WorkflowStepStatus = 'idle' | 'active' | 'pass' | 'attention' | 'skipped'
 export type WorkflowStepUpdate = {
   status: WorkflowStepStatus
+  repair?: {
+    attempt: number
+    phase: 'fixing' | 'fixFailed' | 'rechecking' | 'checkFailed' | 'passed'
+  }
+  commit?: { oid?: string; subject: string }
   output?: string
   error?: string
   startedAt?: number
@@ -58,7 +63,7 @@ export async function runWorkflowSteps(
       output: undefined,
       finishedAt: undefined
     } as const
-    update(node.id, begin)
+    update(node.id, { ...begin, repair: undefined })
     if (repair) {
       update(repair.id, {
         status: 'idle',
@@ -68,6 +73,7 @@ export async function runWorkflowSteps(
         error: undefined
       })
     }
+    let repairState: WorkflowStepUpdate['repair']
     let result = await perform(node)
     for (
       let attempt = 1;
@@ -80,7 +86,8 @@ export async function runWorkflowSteps(
         output: result.output
       }
       logs.push(`${failure.command}\n${failure.output}`, `Repair ${attempt}/${MAX_CHECK_REPAIRS}`)
-      update(node.id, { status: 'active', output: logs.join('\n\n') })
+      repairState = { attempt, phase: 'fixing' }
+      update(node.id, { status: 'active', output: logs.join('\n\n'), repair: repairState })
       if (repair) {
         update(repair.id, { ...begin, startedAt: Date.now(), output: logs.at(-1) })
       }
@@ -104,19 +111,35 @@ export async function runWorkflowSteps(
         })
       }
       if (!fixed.ok) {
+        repairState = { attempt, phase: 'fixFailed' }
         result = fixed
         break
       }
       logs.push(fixed.output)
+      repairState = { attempt, phase: 'rechecking' }
+      update(node.id, { status: 'active', repair: repairState })
       result = await perform(node)
+      repairState = { attempt, phase: result.ok ? 'passed' : 'checkFailed' }
     }
     signal.throwIfAborted()
     const output = [...logs, result.output].filter(Boolean).join('\n\n')
     if (!result.ok) {
-      update(node.id, { status: 'attention', finishedAt: Date.now(), output, error: result.output })
+      update(node.id, {
+        status: 'attention',
+        finishedAt: Date.now(),
+        output,
+        error: result.output,
+        repair: repairState
+      })
       return { index: i, output }
     }
-    update(node.id, { status: 'pass', finishedAt: Date.now(), output })
+    update(node.id, {
+      status: 'pass',
+      finishedAt: Date.now(),
+      output,
+      repair: repairState,
+      commit: result.commit
+    })
     if (repair && logs.length === 0) {
       update(repair.id, { status: 'skipped', finishedAt: Date.now() })
     }

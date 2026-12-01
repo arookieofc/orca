@@ -31065,6 +31065,25 @@
     }
   },
   "workbench": {
+    "return": {
+      "blocked": "Revisa el error del flujo antes de reintentar.",
+      "blockedAt": "Revisa el fallo en {{step}} antes de reintentar.",
+      "checkFailed": "Falló {{step}}",
+      "committed": "Commit creado: {{subject}}",
+      "completed": "Completado: {{steps}}",
+      "finished": "Flujo completado. No hace falta intervenir.",
+      "fixFailed": "Falló la reparación {{attempt}}",
+      "noRecheck": "Sin volver a comprobar",
+      "recheckFailed": "Nueva comprobación fallida",
+      "recheckPassed": "Nueva comprobación superada",
+      "rechecking": "Nueva comprobación iniciada",
+      "repair": "Reparación {{attempt}} del agente",
+      "running": "Flujo en curso. No hace falta intervenir.",
+      "runningAt": "{{step}} en curso. No hace falta intervenir.",
+      "since": "Desde tu última visita",
+      "sinceStep": "Al salir: {{step}}",
+      "stopped": "El flujo se detuvo."
+    },
     "waypoints": {
       "skipped": "Omitido",
       "close": "返回工作流配置",

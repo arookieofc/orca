@@ -1,11 +1,15 @@
 import { useWorkflowTarget } from './use-workflow-target'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUp, FileCode2, FolderOpen, Plus, RotateCcw, Square, Workflow } from 'lucide-react'
 import { Button } from '../ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import { useAppStore } from '@/store/index'
+import {
+  readNativeChatDraftCache,
+  writeNativeChatDraftCache
+} from '../native-chat/drafts/native-chat-draft-views'
 import { NativeChatPromptEditor } from '../native-chat/composer/editor/NativeChatPromptEditor'
 import type { NativeChatComposerInput } from '../native-chat/composer/editor/native-chat-composer-input'
 import { NativeChatComposerPrimaryButton } from '../native-chat/composer/controls/NativeChatComposerPrimaryButton'
@@ -38,14 +42,25 @@ import {
 const NO_IMAGES: readonly string[] = []
 
 export default function WorkbenchPage(): React.JSX.Element {
+  const target = useWorkflowTarget()
+  return <WorkflowProjectPage key={target.scopeKey} {...target} />
+}
+
+function WorkflowProjectPage({
+  activeWorktree,
+  selectedRepo,
+  selectedFolder,
+  rootPath,
+  connectionId,
+  setTarget,
+  scopeKey,
+  host
+}: ReturnType<typeof useWorkflowTarget>): React.JSX.Element {
   const t = useTranslate()
-  const activeWorktreeId = useAppStore((s) => s.activeWorktreeId)
-  const activeWorktree = useAppStore((s) =>
-    activeWorktreeId ? (s.getKnownWorktreeById(activeWorktreeId) ?? null) : null
-  )
   const [selectedAgent, setSelectedAgent] = useState<AgentPickerEntry['agent'] | null>('claude')
   const [agentDraft, setAgentDraft] = useState<AgentPickerDraft | undefined>(undefined)
-  const [requirement, setRequirement] = useState('')
+  const draftKey = `workbench-workflow-prompt:${scopeKey}`
+  const [requirement, setRequirement] = useState(() => readNativeChatDraftCache(draftKey))
   const [composerResetKey, setComposerResetKey] = useState(0)
   const composerInputRef = useRef<NativeChatComposerInput | null>(null)
   const composingRef = useRef(false)
@@ -56,14 +71,10 @@ export default function WorkbenchPage(): React.JSX.Element {
   const [harnessPolicy, setHarnessPolicy] = useState<HarnessPolicy>(() =>
     createHarnessPolicyFromPreset('standard')
   )
-  const { selectedRepo, selectedFolder, rootPath, connectionId, setTarget } = useWorkflowTarget(
-    activeWorktreeId,
-    activeWorktree?.path
-  )
-  const { activeRun, start, retryFailed, stop, clearRun } = useWorkflowRunner(
+  const { activeRun, runStore, start, retryFailed, stop, clearRun } = useWorkflowRunner(
     getNodeLabel,
     harnessPolicy,
-    { repo: selectedRepo, folder: selectedFolder, dirPath: rootPath }
+    { repo: selectedRepo, folder: selectedFolder, dirPath: rootPath, scopeKey, host }
   )
   const agentObservation = useAgentMenuObservation(
     activeWorktree?.id ?? null,
@@ -144,43 +155,30 @@ export default function WorkbenchPage(): React.JSX.Element {
       return
     }
     start(selectedPreset, trimmed, { agent: selectedAgent ?? 'claude', draft: agentDraft })
+    writeNativeChatDraftCache(draftKey, '')
     setRequirement('')
     setComposerResetKey((k) => k + 1)
-  }, [activeRun?.running, agentDraft, requirement, selectedAgent, selectedPreset, start])
+  }, [activeRun?.running, agentDraft, draftKey, requirement, selectedAgent, selectedPreset, start])
 
-  const stageStates: AutomationStageState[] = useMemo(() => {
-    if (activeRun && activeRun.presetId === selectedPreset.id) {
-      return activeRun.nodes.map((n, idx) => {
-        const def = selectedPreset.nodes[idx]
-        return {
-          id: n.nodeId,
-          label: n.label,
-          kind: def?.kind,
-          shell: def?.shell,
-          agent: def?.agent,
-          model: def?.model,
-          command: def?.kind === 'cli' ? def.instruction : undefined,
-          status: n.status
-        }
-      })
-    }
-    return selectedPreset.nodes.map((n) => ({
-      id: n.id,
-      label: getNodeLabel(n),
-      kind: n.kind,
-      shell: n.shell,
-      agent: n.agent,
-      model: n.model,
-      command: n.kind === 'cli' ? n.instruction : undefined,
-      status: 'idle' as const
-    }))
-  }, [activeRun, getNodeLabel, selectedPreset])
+  const stageStates: AutomationStageState[] = selectedPreset.nodes.map((n) => ({
+    id: n.id,
+    label: getNodeLabel(n),
+    kind: n.kind,
+    shell: n.shell,
+    agent: n.agent,
+    model: n.model,
+    command: n.kind === 'cli' ? n.instruction : undefined,
+    status: 'idle'
+  }))
 
   const isRunning = Boolean(activeRun?.running)
-  const openWorktreeInTerminal = useCallback((worktreeId: string) => {
-    activateAndRevealWorktree(worktreeId)
-    useAppStore.getState().setActiveView('terminal')
-  }, [])
+  const openWorktreeInTerminal = useCallback(
+    (worktreeId: string) => {
+      activateAndRevealWorktree(worktreeId, { executionHostId: host })
+      useAppStore.getState().setActiveView('terminal')
+    },
+    [host]
+  )
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-chat-pane">
@@ -238,6 +236,7 @@ export default function WorkbenchPage(): React.JSX.Element {
           {activeRun ? (
             <WorkflowRunProgressCard
               activeRun={activeRun}
+              runStore={runStore}
               onStop={stop}
               onRetry={retryFailed}
               onOpenWorktree={
@@ -294,11 +293,11 @@ export default function WorkbenchPage(): React.JSX.Element {
             >
               <NativeChatPromptEditor
                 key={`workflow-prompt-${composerResetKey}`}
-                scopeKey="workbench-workflow-prompt"
+                scopeKey={draftKey}
                 imageRow={NO_IMAGES}
                 inputRef={composerInputRef}
                 isComposing={() => composingRef.current}
-                initialValue=""
+                initialValue={requirement}
                 disabled={isRunning}
                 onChange={(input) => setRequirement(input.value)}
                 onSelect={() => {}}
@@ -346,7 +345,7 @@ export default function WorkbenchPage(): React.JSX.Element {
                   <WorkflowTargetFolderPicker
                     currentPath={rootPath}
                     currentLabel={selectedRepo?.displayName ?? null}
-                    disabled={isRunning}
+                    scopeKey={scopeKey}
                     onSelectTarget={setTarget}
                   />
                 </div>
@@ -356,7 +355,11 @@ export default function WorkbenchPage(): React.JSX.Element {
                       type="button"
                       size="xs"
                       variant="outline"
-                      onClick={() => void activateAndRevealWorktree(activeRun.worktreeId!)}
+                      onClick={() =>
+                        void activateAndRevealWorktree(activeRun.worktreeId!, {
+                          executionHostId: host
+                        })
+                      }
                     >
                       <FolderOpen className="size-3.5" />
                       {t('auto.components.workbench.flow.openWorktree', 'Open Worktree')}

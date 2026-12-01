@@ -1,10 +1,8 @@
-import { create } from 'zustand'
+import { useStore } from 'zustand'
 import {
-  getRepoExecutionHostId,
-  LOCAL_EXECUTION_HOST_ID,
+  type ExecutionHostId,
   getSshTargetIdForExecutionHost
 } from '../../../../shared/execution-host/execution-host'
-import { getFolderWorkspaceHostId } from '../../../../shared/folder-workspaces/folder-workspace-host-id'
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { isFolderRepo } from '../../../../shared/repository/repo-kind'
@@ -21,60 +19,36 @@ import {
   readWorkflowGitStatus,
   type WorkflowHandoff
 } from './workflow-node-executor'
+import {
+  getWorkflowRunStore,
+  type WorkflowRunStore,
+  type NodeRunLog,
+  type WorkflowRunRecord
+} from './workflow-run-store'
 import type { WorkflowAgentSelection } from './workflow-agent-turn'
-import { runWorkflowSteps, type WorkflowStepStatus } from './workflow-steps'
+import { runWorkflowSteps } from './workflow-steps'
 import type { WorkflowNodeDef, WorkflowPreset } from './workflow-presets'
 
-export type NodeRunLog = {
-  nodeId: string
-  kind: WorkflowNodeDef['kind']
-  label: string
-  status: WorkflowStepStatus
-  meta?: string
-  startedAt?: number
-  finishedAt?: number
-  output?: string
-  error?: string
+type WorkflowTarget = {
+  repo?: Repo | null
+  folder?: FolderWorkspace
+  dirPath: string | null
+  scopeKey: string
+  host: ExecutionHostId
 }
 
-export type WorkflowRunRecord = {
-  id: string
-  presetId: string
-  requirement: string
-  startedAt: number
-  finishedAt?: number
-  worktreeId?: string
-  worktreePath?: string
-  branch?: string
-  nodes: NodeRunLog[]
-  finished: boolean
-  running: boolean
-  error?: string
-}
-
-type WorkflowTarget = { repo?: Repo | null; folder?: FolderWorkspace; dirPath: string | null }
-// The running job owns its target and retry point across workbench navigation.
-const useRunStore = create<{
-  record: WorkflowRunRecord | null
-  controller: AbortController | null
-  retry: (() => void) | null
-}>(() => ({ record: null, controller: null, retry: null }))
-
-function patchRun(patch: Partial<WorkflowRunRecord>): void {
-  useRunStore.setState(({ record }) => (record ? { record: { ...record, ...patch } } : {}))
+function patchRun(runStore: WorkflowRunStore, patch: Partial<WorkflowRunRecord>): void {
+  runStore.setState(({ record }) => (record ? { record: { ...record, ...patch } } : {}))
 }
 
 async function prepareWorkspace(
   target: WorkflowTarget,
-  requirement: string
+  requirement: string,
+  runStore: WorkflowRunStore
 ): Promise<RuntimeGitContext> {
   const { repo, folder } = target
   const app = useAppStore.getState()
-  const host = repo
-    ? getRepoExecutionHostId(repo)
-    : folder
-      ? getFolderWorkspaceHostId(folder, app.projectGroups)
-      : LOCAL_EXECUTION_HOST_ID
+  const host = target.host
   const route = ipcOrRuntimeTargetForHostId(host)
   if (!route) {
     throw new Error('The workflow workspace host is unavailable.')
@@ -125,7 +99,7 @@ async function prepareWorkspace(
     undefined,
     { executionHostId: host, note: requirement }
   )
-  patchRun({ branch: worktree.git?.branch })
+  patchRun(runStore, { branch: worktree.git?.branch })
   return { target: route, worktreeId: worktree.id, worktreePath: worktree.path, connectionId }
 }
 
@@ -137,8 +111,9 @@ function startWorkflow(
   text: string,
   selection: WorkflowAgentSelection
 ) {
+  const runStore = getWorkflowRunStore(target.scopeKey)
   const requirement = text.trim()
-  if (!requirement || useRunStore.getState().controller) {
+  if (!requirement || runStore.getState().controller) {
     return
   }
   const nodes = preset.nodes.map((node): NodeRunLog => ({
@@ -160,7 +135,8 @@ function startWorkflow(
             .join(' · ')
   }))
   const startedAt = Date.now()
-  useRunStore.setState({
+  runStore.setState({
+    lastSeen: null,
     record: {
       id: `wf-${startedAt}`,
       presetId: preset.id,
@@ -177,17 +153,17 @@ function startWorkflow(
   const handoff: WorkflowHandoff = {}
   const isolatedGit = Boolean(target.repo && !isFolderRepo(target.repo))
   const run = async () => {
-    if (useRunStore.getState().controller) {
+    if (runStore.getState().controller) {
       return
     }
     const controller = new AbortController()
     const { signal } = controller
-    useRunStore.setState({ controller, retry: null })
-    patchRun({ running: true, error: undefined, finishedAt: undefined })
+    runStore.setState({ controller, retry: null })
+    patchRun(runStore, { running: true, error: undefined, finishedAt: undefined })
     try {
-      workspace ??= await prepareWorkspace(target, requirement)
+      workspace ??= await prepareWorkspace(target, requirement, runStore)
       const context = workspace
-      patchRun({
+      patchRun(runStore, {
         worktreeId: context.worktreeId ?? undefined,
         worktreePath: context.worktreePath
       })
@@ -217,7 +193,7 @@ function startWorkflow(
             isolatedGit
           }),
         (id, patch) => {
-          useRunStore.setState(({ record }) =>
+          runStore.setState(({ record }) =>
             record
               ? {
                   record: {
@@ -243,24 +219,24 @@ function startWorkflow(
         }
       }
       signal.throwIfAborted()
-      patchRun({ finished: true })
+      patchRun(runStore, { finished: true })
     } catch (error) {
       if (signal.aborted) {
-        const record = useRunStore.getState().record
+        const record = runStore.getState().record
         if (record) {
-          patchRun({
+          patchRun(runStore, {
             nodes: record.nodes.map((n) =>
               n.status === 'active' ? { ...n, status: 'idle', finishedAt: Date.now() } : n
             )
           })
         }
       } else {
-        patchRun({ error: error instanceof Error ? error.message : String(error) })
-        useRunStore.setState({ retry: () => void run() })
+        patchRun(runStore, { error: error instanceof Error ? error.message : String(error) })
+        runStore.setState({ retry: () => void run() })
       }
     } finally {
-      patchRun({ running: false, finishedAt: Date.now() })
-      useRunStore.setState({ controller: null })
+      patchRun(runStore, { running: false, finishedAt: Date.now() })
+      runStore.setState({ controller: null })
     }
   }
   void run()
@@ -271,17 +247,19 @@ export function useWorkflowRunner(
   harnessPolicy: HarnessPolicy,
   target: WorkflowTarget
 ) {
-  const activeRun = useRunStore((state) => state.record)
+  const runStore = getWorkflowRunStore(target.scopeKey)
+  const activeRun = useStore(runStore, (state) => state.record)
   const start = (preset: WorkflowPreset, text: string, selection: WorkflowAgentSelection) =>
     startWorkflow(getNodeLabel, harnessPolicy, target, preset, text, selection)
   return {
     activeRun,
+    runStore,
     start,
-    retryFailed: () => useRunStore.getState().retry?.(),
-    stop: () => useRunStore.getState().controller?.abort(),
+    retryFailed: () => runStore.getState().retry?.(),
+    stop: () => runStore.getState().controller?.abort(),
     clearRun: () => {
-      if (!useRunStore.getState().controller) {
-        useRunStore.setState({ record: null, retry: null })
+      if (!runStore.getState().controller) {
+        runStore.setState({ record: null, lastSeen: null, retry: null })
       }
     }
   }

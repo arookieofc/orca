@@ -30249,6 +30249,25 @@
     }
   },
   "workbench": {
+    "return": {
+      "blocked": "再試行する前にワークフローのエラーを確認してください。",
+      "blockedAt": "再試行する前に「{{step}}」の失敗内容を確認してください。",
+      "checkFailed": "{{step}}に失敗",
+      "committed": "コミット済み：{{subject}}",
+      "completed": "完了：{{steps}}",
+      "finished": "ワークフローが完了しました。対応は不要です。",
+      "fixFailed": "{{attempt}} 回目の修正に失敗",
+      "noRecheck": "再確認前",
+      "recheckFailed": "再確認に失敗",
+      "recheckPassed": "再確認に合格",
+      "rechecking": "再確認を開始",
+      "repair": "Agent の修正（{{attempt}} 回目）",
+      "running": "ワークフローを実行中です。対応は不要です。",
+      "runningAt": "「{{step}}」を実行中です。対応は不要です。",
+      "since": "前回からの進捗",
+      "sinceStep": "前回のステップ：{{step}}",
+      "stopped": "ワークフローが停止しました。"
+    },
     "waypoints": {
       "skipped": "スキップ",
       "close": "返回工作流配置",

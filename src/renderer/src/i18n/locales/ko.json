@@ -30905,6 +30905,25 @@
     }
   },
   "workbench": {
+    "return": {
+      "blocked": "다시 시도하기 전에 워크플로 오류를 확인하세요.",
+      "blockedAt": "다시 시도하기 전에 {{step}} 단계의 실패 원인을 확인하세요.",
+      "checkFailed": "{{step}} 실패",
+      "committed": "커밋됨: {{subject}}",
+      "completed": "완료: {{steps}}",
+      "finished": "워크플로가 완료되었습니다. 추가 조치가 필요 없습니다.",
+      "fixFailed": "{{attempt}}차 수정 실패",
+      "noRecheck": "재검사 전",
+      "recheckFailed": "재검사 실패",
+      "recheckPassed": "재검사 통과",
+      "rechecking": "재검사 시작",
+      "repair": "에이전트의 {{attempt}}차 수정",
+      "running": "워크플로를 실행 중입니다. 조치가 필요 없습니다.",
+      "runningAt": "{{step}} 단계를 실행 중입니다. 조치가 필요 없습니다.",
+      "since": "지난 방문 이후",
+      "sinceStep": "마지막으로 본 단계: {{step}}",
+      "stopped": "워크플로가 중지되었습니다."
+    },
     "waypoints": {
       "skipped": "건너뜀",
       "close": "返回工作流配置",

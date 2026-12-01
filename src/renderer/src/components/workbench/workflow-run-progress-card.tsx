@@ -3,7 +3,8 @@ import { Check, ChevronDown, ChevronUp, FolderOpen, RotateCcw, Square, X } from 
 import { cn } from '@/lib/class-names'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { useTranslate } from '@/i18n/use-translate'
-import type { NodeRunLog, WorkflowRunRecord } from './use-workflow-runner'
+import type { NodeRunLog, WorkflowRunRecord, WorkflowRunStore } from './workflow-run-store'
+import { WorkflowReturnSummary } from './workflow-return-summary'
 
 function formatClock(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000))
@@ -60,12 +61,14 @@ function WaypointNodeDot({ node }: { node: NodeRunLog }): React.JSX.Element {
 
 export function WorkflowRunProgressCard({
   activeRun,
+  runStore,
   onStop,
   onRetry,
   onOpenWorktree,
   onClose
 }: {
   activeRun: WorkflowRunRecord
+  runStore: WorkflowRunStore
   onStop: () => void
   onRetry: () => void
   onOpenWorktree?: () => void
@@ -167,6 +170,8 @@ export function WorkflowRunProgressCard({
           )}
         </div>
       </div>
+
+      <WorkflowReturnSummary key={activeRun.id} run={activeRun} store={runStore} />
 
       <div className="flex items-center gap-1.5">
         {activeRun.nodes.map((node) => (

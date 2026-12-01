@@ -30830,6 +30830,25 @@
     }
   },
   "workbench": {
+    "return": {
+      "blocked": "请查看流程报错，再决定是否重试。",
+      "blockedAt": "请查看「{{step}}」的失败原因，再决定是否重试。",
+      "checkFailed": "{{step}}失败",
+      "committed": "已提交：{{subject}}",
+      "completed": "已完成：{{steps}}",
+      "finished": "流程已完成，无需接手。",
+      "fixFailed": "第 {{attempt}} 次修复失败",
+      "noRecheck": "尚未复查",
+      "recheckFailed": "复查失败",
+      "recheckPassed": "复查通过",
+      "rechecking": "已开始复查",
+      "repair": "Agent 第 {{attempt}} 次修复",
+      "running": "流程仍在运行，无需接手。",
+      "runningAt": "正在执行「{{step}}」，无需接手。",
+      "since": "离开后的进展",
+      "sinceStep": "离开时在「{{step}}」",
+      "stopped": "流程已停止。"
+    },
     "waypoints": {
       "skipped": "已跳过",
       "close": "返回工作流配置",

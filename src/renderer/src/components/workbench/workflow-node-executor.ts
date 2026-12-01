@@ -202,6 +202,7 @@ export async function executeWorkflowNode({
       const subject = message.split('\n')[0]
       return {
         ok: true,
+        commit: { oid: head, subject },
         output: [head ? `${head} ${subject}` : subject, ...(check?.warnings ?? [])].join('\n')
       }
     }

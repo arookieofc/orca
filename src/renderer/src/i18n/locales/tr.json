@@ -30994,6 +30994,25 @@
     }
   },
   "workbench": {
+    "return": {
+      "blocked": "Yeniden denemeden önce iş akışı hatasını inceleyin.",
+      "blockedAt": "Yeniden denemeden önce {{step}} adımındaki hatayı inceleyin.",
+      "checkFailed": "{{step}} başarısız",
+      "committed": "İşleme kaydedildi: {{subject}}",
+      "completed": "Tamamlanan: {{steps}}",
+      "finished": "İş akışı tamamlandı. İşlem gerekmiyor.",
+      "fixFailed": "{{attempt}}. düzeltme başarısız",
+      "noRecheck": "Henüz yeniden denetlenmedi",
+      "recheckFailed": "Yeniden denetim başarısız",
+      "recheckPassed": "Yeniden denetim başarılı",
+      "rechecking": "Yeniden denetim başladı",
+      "repair": "Ajanın {{attempt}}. düzeltmesi",
+      "running": "İş akışı çalışıyor. İşlem gerekmiyor.",
+      "runningAt": "{{step}} çalışıyor. İşlem gerekmiyor.",
+      "since": "Son ziyaretinizden bu yana",
+      "sinceStep": "Ayrıldığınızda: {{step}}",
+      "stopped": "İş akışı durdu."
+    },
     "waypoints": {
       "skipped": "Atlandı",
       "close": "返回工作流配置",

@@ -30576,6 +30576,25 @@
     }
   },
   "workbench": {
+    "return": {
+      "blocked": "Prüfe vor einem neuen Versuch den Workflow-Fehler.",
+      "blockedAt": "Prüfe vor einem neuen Versuch den Fehler in {{step}}.",
+      "checkFailed": "{{step}} fehlgeschlagen",
+      "committed": "Commit erstellt: {{subject}}",
+      "completed": "Abgeschlossen: {{steps}}",
+      "finished": "Workflow abgeschlossen. Kein Eingreifen erforderlich.",
+      "fixFailed": "Reparatur {{attempt}} fehlgeschlagen",
+      "noRecheck": "Noch nicht erneut geprüft",
+      "recheckFailed": "Erneute Prüfung fehlgeschlagen",
+      "recheckPassed": "Erneute Prüfung bestanden",
+      "rechecking": "Erneute Prüfung gestartet",
+      "repair": "Reparaturversuch {{attempt}} des Agenten",
+      "running": "Workflow läuft. Kein Eingreifen erforderlich.",
+      "runningAt": "{{step}} läuft. Kein Eingreifen erforderlich.",
+      "since": "Seit deinem letzten Besuch",
+      "sinceStep": "Beim Verlassen: {{step}}",
+      "stopped": "Der Workflow wurde gestoppt."
+    },
     "waypoints": {
       "skipped": "Übersprungen",
       "close": "返回工作流配置",

@@ -31700,6 +31700,25 @@
     }
   },
   "workbench": {
+    "return": {
+      "blocked": "Review the workflow error before retrying.",
+      "blockedAt": "Review the failure in {{step}} before retrying.",
+      "checkFailed": "{{step}} failed",
+      "committed": "Committed: {{subject}}",
+      "completed": "Completed: {{steps}}",
+      "finished": "Workflow complete. No action needed.",
+      "fixFailed": "Repair {{attempt}} failed",
+      "noRecheck": "Not rechecked",
+      "recheckFailed": "Recheck failed",
+      "recheckPassed": "Recheck passed",
+      "rechecking": "Recheck started",
+      "repair": "Agent repair {{attempt}}",
+      "running": "Workflow running. No action needed.",
+      "runningAt": "{{step}} is running. No action needed.",
+      "since": "Since your last visit",
+      "sinceStep": "When you left: {{step}}",
+      "stopped": "The workflow stopped."
+    },
     "waypoints": {
       "skipped": "Skipped",
       "close": "返回工作流配置",

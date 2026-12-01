@@ -7,6 +7,13 @@ import { useRepos } from '@/store/repos/use-repository-catalog'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import { cn } from '@/lib/class-names'
 
+import {
+  getRepoExecutionHostId,
+  LOCAL_EXECUTION_HOST_ID
+} from '../../../../shared/execution-host/execution-host'
+import { getFolderWorkspaceHostId } from '../../../../shared/folder-workspaces/folder-workspace-host-id'
+import { workflowTargetKey, type WorkflowTargetChoice } from './workflow-selection-store'
+
 function getFolderBaseName(path: string): string {
   const cleaned = path.replace(/[\\/]+$/, '')
   const parts = cleaned.split(/[\\/]/)
@@ -16,23 +23,20 @@ function getFolderBaseName(path: string): string {
 export function WorkflowTargetFolderPicker({
   currentPath,
   currentLabel,
-  disabled,
+  scopeKey,
   onSelectTarget
 }: {
   currentPath: string | null
   currentLabel: string | null
-  disabled?: boolean
-  onSelectTarget: (target: {
-    repoId: string | null
-    dirPath: string | null
-    folderId?: string
-  }) => void
+  scopeKey: string
+  onSelectTarget: (target: WorkflowTargetChoice) => void
 }): React.JSX.Element {
   const [open, setOpen] = useState(false)
   const t = useTranslate()
   const repos = useRepos()
   const folderWorkspaces = useAppStore(selectFolderWorkspaces)
 
+  const groups = useAppStore((s) => s.projectGroups)
   const handleBrowseFolder = async (): Promise<void> => {
     setOpen(false)
     const picked = await window.api.shell
@@ -41,8 +45,14 @@ export function WorkflowTargetFolderPicker({
     if (!picked) {
       return
     }
-    const matchedRepo = repos.find((r) => r.path === picked)
-    onSelectTarget({ repoId: matchedRepo?.id ?? null, dirPath: picked })
+    const matchedRepo = repos.find(
+      (r) => r.path === picked && getRepoExecutionHostId(r) === LOCAL_EXECUTION_HOST_ID
+    )
+    onSelectTarget({
+      repoId: matchedRepo?.id ?? null,
+      dirPath: picked,
+      hostId: LOCAL_EXECUTION_HOST_ID
+    })
   }
 
   const buttonLabel =
@@ -53,7 +63,6 @@ export function WorkflowTargetFolderPicker({
       <PopoverTrigger asChild>
         <button
           type="button"
-          disabled={disabled}
           title={
             currentPath ??
             t('auto.components.workbench.flow.targetFolderTitle', '选择工作流运行目录')
@@ -78,13 +87,15 @@ export function WorkflowTargetFolderPicker({
           {repos.length > 0 ? (
             <div className="flex max-h-48 flex-col gap-0.5 overflow-y-auto scrollbar-sleek">
               {repos.map((r) => {
-                const selected = currentPath === r.path
+                const hostId = getRepoExecutionHostId(r)
+                const key = workflowTargetKey(hostId, 'repo', r.id)
+                const selected = key === scopeKey
                 return (
                   <button
-                    key={r.id}
+                    key={key}
                     type="button"
                     onClick={() => {
-                      onSelectTarget({ repoId: r.id, dirPath: r.path })
+                      onSelectTarget({ repoId: r.id, dirPath: r.path, hostId })
                       setOpen(false)
                     }}
                     className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent"
@@ -108,13 +119,20 @@ export function WorkflowTargetFolderPicker({
           {folderWorkspaces.length > 0 ? (
             <div className="mt-1 flex max-h-36 flex-col gap-0.5 overflow-y-auto border-t border-border/60 pt-1 scrollbar-sleek">
               {folderWorkspaces.map((fw) => {
-                const selected = currentPath === fw.folderPath
+                const hostId = getFolderWorkspaceHostId(fw, groups)
+                const key = workflowTargetKey(hostId, 'folder', fw.id)
+                const selected = key === scopeKey
                 return (
                   <button
-                    key={fw.id}
+                    key={key}
                     type="button"
                     onClick={() => {
-                      onSelectTarget({ repoId: null, dirPath: fw.folderPath, folderId: fw.id })
+                      onSelectTarget({
+                        repoId: null,
+                        dirPath: fw.folderPath,
+                        folderId: fw.id,
+                        hostId
+                      })
                       setOpen(false)
                     }}
                     className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent"

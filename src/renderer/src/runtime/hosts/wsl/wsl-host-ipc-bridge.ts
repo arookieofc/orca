@@ -1,4 +1,5 @@
 import { selectWslHostsServing } from '@/runtime/hosts/wsl/use-wsl-hosts-enabled'
+import { isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
 import type {
   WslHostCapability,
   WslHostStatus
@@ -48,13 +49,22 @@ export function selectWslHostsWithVisibleWork(
 
 /** Mirrors WSL host status into the store and tells main which hosts the user has open. */
 export function registerWslHostIpcBridge(unsubs: (() => void)[]): void {
+  // WSL hosts exist only on Windows; other platforms have no service to mirror.
+  if (!isWindowsUserAgent()) {
+    return
+  }
   const api = window.api.runtimeEnvironments?.wslHosts
   // An older preload, or a partial test bridge, lacks the WSL host namespace.
   if (typeof api?.onStatusChanged !== 'function') {
     return
   }
   const apply = (status: WslHostStatus): void => useAppStore.getState().applyWslHostStatus(status)
-  const applyCapability = ({ serverFiles, acceptsNewWork }: WslHostCapability): void => {
+  // A runtime without the wslHosts methods resolves undefined instead of rejecting.
+  const applyCapability = (capability: WslHostCapability | undefined): void => {
+    if (!capability) {
+      return
+    }
+    const { serverFiles, acceptsNewWork } = capability
     const state = useAppStore.getState()
     state.setWslHostServerFiles(serverFiles)
     state.setWslHostsAcceptNewWork(acceptsNewWork !== false)
@@ -76,9 +86,9 @@ export function registerWslHostIpcBridge(unsubs: (() => void)[]): void {
   })
   void api
     .getStatuses()
-    .then((statuses) => {
+    .then((statuses: WslHostStatus[] | undefined) => {
       if (!stopped) {
-        statuses.forEach(apply)
+        statuses?.forEach(apply)
       }
     })
     .catch((error) => console.error('Failed to read WSL host statuses:', error))

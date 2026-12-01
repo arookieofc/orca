@@ -46,21 +46,29 @@ export default function WebConnect({
   const connect = async (): Promise<void> => {
     setError(null)
     if (!parsedOffer) {
-      setError('Enter a valid Orca pairing URL or pairing code.')
+      setError(
+        t(
+          'auto.web.WebConnect.invalidPairingInput',
+          'Enter a valid Orca pairing URL or pairing code.'
+        )
+      )
       return
     }
     if (parsedOffer.scope === 'mobile') {
       setError(
         t(
           'auto.web.WebConnect.mobileScopeRejected',
-          'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this Orca server → New Link.'
+          'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Remote Orca Servers → This computer → Share this computer → Create link.'
         )
       )
       return
     }
     if (isMixedContentWebSocket(parsedOffer.endpoint)) {
       setError(
-        'This HTTPS page cannot connect to a plain ws:// Orca server. Open the web client over HTTP or pair with a wss:// endpoint.'
+        t(
+          'auto.web.WebConnect.mixedContentRejected',
+          'This HTTPS page cannot connect to a plain ws:// Orca server. Open the web client over HTTP or pair with a wss:// endpoint.'
+        )
       )
       return
     }
@@ -82,7 +90,7 @@ export default function WebConnect({
         setError(
           t(
             'auto.web.WebConnect.mobileScopeRejected',
-            'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this Orca server → New Link.'
+            'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Remote Orca Servers → This computer → Share this computer → Create link.'
           )
         )
         return
@@ -169,6 +177,18 @@ export default function WebConnect({
             autoComplete="off"
             spellCheck={false}
           />
+        </div>
+
+        <div className="space-y-1 rounded-md border border-border bg-muted px-3 py-2 text-xs leading-5 text-muted-foreground">
+          <p className="font-medium text-foreground">
+            {t('auto.web.WebConnect.howToGetPairingUrlTitle', 'How to get a pairing URL')}
+          </p>
+          <p className="min-w-0 break-words">
+            {t(
+              'auto.web.WebConnect.howToGetPairingUrl',
+              'On the computer you want to control, open Settings → Remote Orca Servers → This computer → Share this computer, pick an address, then select Create link. Copy the pairing URL it shows and paste it here.'
+            )}
+          </p>
         </div>
 
         {replacedEnvironment && (

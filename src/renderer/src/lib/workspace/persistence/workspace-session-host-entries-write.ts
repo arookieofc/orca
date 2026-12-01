@@ -81,16 +81,17 @@ export function patchHostSlice(
   const { patch, acknowledge } = acknowledged.diff(hostId, slice)
   // Sent even when empty: main's unchanged-save handling still has to see this partition's save.
   return api.patchEntries(patch, target, relays).then(
-    (result): CarriedRelayStatus | void => {
-      if (result.status === 'skipped') {
+    (result: WorkspaceSessionEntriesPatchResult | void): CarriedRelayStatus | void => {
+      // Web's fallback patchEntries resolves undefined; treat it like a skipped write.
+      if (!result || result.status === 'skipped') {
         acknowledged.forget(hostId)
       } else {
         acknowledge()
       }
-      if (result.normalizedFields?.length) {
+      if (result?.normalizedFields?.length) {
         acknowledged.forget(hostId, result.normalizedFields)
       }
-      if (result.normalizedEntries) {
+      if (result?.normalizedEntries) {
         acknowledged.forgetEntries(hostId, result.normalizedEntries)
       }
       return carriedRelayAnswer(hostId, relays, result)

@@ -109,7 +109,7 @@ function FixSteps({
           done={restartState === 'done'}
           label={t(
             'auto.components.shared.MacFolderAccessFixDialog.stepRestart',
-            'Restart Orca’s terminal service'
+            'Restart ADE’s terminal service'
           )}
           helper={
             restartState === 'done'

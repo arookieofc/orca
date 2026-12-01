@@ -134,7 +134,7 @@ export async function prefillFormFromSshConfigHost(
     throw new Error(
       translate(
         'auto.components.sidebar.AddRemoteHostDialog.sshConfigPickerRestartRequired',
-        'Restart Orca to finish applying the SSH config picker update.'
+        'Restart ADE to finish applying the SSH config picker update.'
       )
     )
   }

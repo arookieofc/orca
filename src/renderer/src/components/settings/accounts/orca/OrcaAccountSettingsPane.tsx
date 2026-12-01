@@ -163,7 +163,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
             <OrcaSignInButton size="sm" disabled={!canConnect}>
               {authStatus?.state === 'reconnect-required'
                 ? t('auto.components.settings.orcaAccount.signInAgain', 'Sign in again')
-                : t('auto.components.settings.orcaAccount.signIn', 'Sign in to Orca')}
+                : t('auto.components.settings.orcaAccount.signIn', 'Sign in to ADE')}
             </OrcaSignInButton>
           )}
           {connected ? null : <OrcaSignInWaitNotice className="basis-full" />}
@@ -233,7 +233,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
                 title={t('auto.components.settings.orcaAccount.artifactsTitle', 'Artifact sharing')}
                 description={t(
                   'auto.components.settings.orcaAccount.artifactsDescription',
-                  'Publish HTML and Markdown files, then manage every shared link from Orca.'
+                  'Publish HTML and Markdown files, then manage every shared link from ADE.'
                 )}
               />
               <AccountBenefit
@@ -242,7 +242,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
                 title={t('auto.components.settings.orcaAccount.relayTitle', 'Orca Relay')}
                 description={t(
                   'auto.components.settings.orcaAccount.relayDescription',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
+                  'Connect ADE Mobile to this desktop across cellular or any Wi-Fi.'
                 )}
               />
             </div>

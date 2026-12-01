@@ -84,11 +84,11 @@ const TAURI_MENU_LABEL_BINDINGS: readonly { id: string; i18nKey: string; baseTex
     baseText: 'Check for Updates...'
   },
   { id: 'help-crash-report', i18nKey: 'menu.reportCrash', baseText: 'Report Crash...' },
-  { id: 'help-feature-tour', i18nKey: 'menu.exploreOrca', baseText: 'Explore Orca' },
+  { id: 'help-feature-tour', i18nKey: 'menu.exploreOrca', baseText: 'Explore ADE' },
   {
     id: 'help-setup-guide',
     i18nKey: 'menu.gettingStarted',
-    baseText: 'Getting Started with Orca'
+    baseText: 'Getting Started with ADE'
   },
   { id: 'edit-copy', i18nKey: 'menu.copy', baseText: 'Copy' },
   { id: 'edit-paste', i18nKey: 'menu.paste', baseText: 'Paste' },
@@ -108,7 +108,7 @@ const TAURI_MENU_LABEL_BINDINGS: readonly { id: string; i18nKey: string; baseTex
   {
     id: 'view-appearance-mobile',
     i18nKey: 'menu.showMobileButton',
-    baseText: 'Show Orca Mobile Button'
+    baseText: 'Show ADE Mobile Button'
   },
   {
     id: 'view-appearance-titlebar',

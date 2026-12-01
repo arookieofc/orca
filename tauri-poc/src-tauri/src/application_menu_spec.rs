@@ -213,7 +213,7 @@ fn checked(id: &'static str, text: &'static str) -> CustomItem {
     }
 }
 
-/// Full menu bar: Orca, Edit, View, Window, Help on macOS; File distributes
+/// Full menu bar: ADE, Edit, View, Window, Help on macOS; File distributes
 /// the App-menu entries everywhere else, matching Electron.
 pub fn application_menu_bar() -> Vec<MenuSection> {
     application_menu_bar_for(MenuPlatform::current())
@@ -251,7 +251,7 @@ pub fn application_menu_bar_for(platform: MenuPlatform) -> Vec<MenuSection> {
             id: ids::SECTION_APP,
             label: "ADE",
             entries: vec![
-                MenuEntry::Custom(custom(ids::HELP_ABOUT, "About Orca", "About Orca")),
+                MenuEntry::Custom(custom(ids::HELP_ABOUT, "About ADE", "About ADE")),
                 MenuEntry::Custom(custom(
                     ids::HELP_CHECK_FOR_UPDATES,
                     "Check for Updates...",
@@ -370,7 +370,7 @@ pub fn application_menu_bar_for(platform: MenuPlatform) -> Vec<MenuSection> {
                         )),
                         MenuEntry::Custom(checked(
                             ids::VIEW_APPEARANCE_MOBILE,
-                            "Show Orca Mobile Button",
+                            "Show ADE Mobile Button",
                         )),
                         MenuEntry::Custom(checked(
                             ids::VIEW_APPEARANCE_TITLEBAR,
@@ -409,21 +409,21 @@ pub fn application_menu_bar_for(platform: MenuPlatform) -> Vec<MenuSection> {
         MenuEntry::Separator,
         MenuEntry::Custom(custom(
             ids::HELP_FEATURE_TOUR,
-            "Explore Orca",
-            "Explore Orca",
+            "Explore ADE",
+            "Explore ADE",
         )),
         MenuEntry::Custom(custom(
             ids::HELP_SETUP_GUIDE,
-            "Getting Started with Orca",
-            "Getting Started with Orca",
+            "Getting Started with ADE",
+            "Getting Started with ADE",
         )),
     ];
     if platform == MenuPlatform::Other {
         help_entries.push(MenuEntry::Separator);
         help_entries.push(MenuEntry::Custom(custom(
             ids::HELP_ABOUT,
-            "About Orca",
-            "About Orca",
+            "About ADE",
+            "About ADE",
         )));
         help_entries.push(MenuEntry::Custom(custom(
             ids::HELP_CHECK_FOR_UPDATES,

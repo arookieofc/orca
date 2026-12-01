@@ -232,7 +232,7 @@ export function GitHistoryList({
           <p>
             {t(
               'source-control.history.update-host',
-              'Restart Orca or update the execution host to load older commits.'
+              'Restart ADE or update the execution host to load older commits.'
             )}
           </p>
         ) : (

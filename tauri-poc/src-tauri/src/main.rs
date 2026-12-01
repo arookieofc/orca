@@ -984,7 +984,7 @@ fn append_menu_entry<'a>(
             if item.id == ids::HELP_ABOUT {
                 return Ok(builder.item(&PredefinedMenuItem::about(
                     app,
-                    Some("About Orca"),
+                    Some("About ADE"),
                     None,
                 )?));
             }

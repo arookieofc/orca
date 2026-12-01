@@ -784,7 +784,7 @@
         "restartingAdministrator": "Restarting…",
         "administratorSearchDescription": "See Orca’s Windows permissions or restart with administrator approval.",
         "10aafff216": "Open manage sessions",
-        "confirmOrcaAdministratorRestart": "Restart Orca as administrator?",
+        "confirmOrcaAdministratorRestart": "Restart ADE as administrator?",
         "administratorRestartSummary": "Local terminals and agents will close. Windows will ask you to approve.",
         "orcaCouldNotRestart": "Orca couldn’t restart.",
         "manualAdministratorSteps": "Manual steps",
@@ -1841,7 +1841,7 @@
       "reducedEffects": "Off while Reduce Visual Effects or the system Reduce Transparency setting is on.",
       "needsOpacity": "Lower Background Opacity below 1 to see the desktop through terminals.",
       "linuxCompositor": "Your compositor decides whether to blur it. Requires restart.",
-      "restartDescription": "Restart Orca to apply the window material change.",
+      "restartDescription": "Restart ADE to apply the window material change.",
       "keywords": {
         "acrylic": "acrylic"
       },
@@ -2217,8 +2217,8 @@
   "menu": {
     "checkForUpdates": "Check for Updates...",
     "settings": "Settings",
-    "exploreOrca": "Explore Orca",
-    "gettingStarted": "Getting Started with Orca",
+    "exploreOrca": "Explore ADE",
+    "gettingStarted": "Getting Started with ADE",
     "reportCrash": "Report Crash...",
     "file": "File",
     "exit": "Exit",
@@ -2229,7 +2229,7 @@
     "showStatusBar": "Show Status Bar",
     "showTasksButton": "Show Tasks Button",
     "showAutomationsButton": "Show Automations Button",
-    "showMobileButton": "Show Orca Mobile Button",
+    "showMobileButton": "Show ADE Mobile Button",
     "showTitlebarAppName": "Show Titlebar App Name",
     "view": "View",
     "reload": "Reload",
@@ -2361,8 +2361,8 @@
         "7a566540de": "Pairing URL or code",
         "cb4d287238": "Server name",
         "3affe7de3a": "Paste a pairing URL from an Orca server that this browser can reach.",
-        "e3bcd082ac": "Connect to Orca",
-        "mobileScopeRejected": "This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this Orca server → New Link.",
+        "e3bcd082ac": "Connect to ADE",
+        "mobileScopeRejected": "This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this ADE server → New Link.",
         "replaceSavedServer": "This link connects to a different server than \"{{name}}\" ({{endpoint}}). Connect only if you trust the endpoint below.",
         "keepSavedServer": "Keep saved server"
       },
@@ -7775,7 +7775,7 @@
           "80611a8b10": "Search",
           "0c3395fd32": "Search worktrees and browser tabs",
           "c86d83b5c3": "New",
-          "1b5c41caee": "Orca Mobile",
+          "1b5c41caee": "ADE Mobile",
           "f323383e9a": "Automations",
           "e7ad3c540d": "Open Jira tasks",
           "c39ab10000": "Open Linear tasks",
@@ -7802,7 +7802,7 @@
           "selectedProjects_other": "{{count}} projects"
         },
         "SidebarSettingsHelpMenu": {
-          "ad3d3ed7f1": "Restart Orca",
+          "ad3d3ed7f1": "Restart ADE",
           "29c56f30ee": "Check for Updates",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
@@ -7812,8 +7812,8 @@
           "4cf5b868d7": "Send Feedback",
           "a428c25998": "Settings",
           "2991a0106c": "Help",
-          "4e8f5710d3": "Couldn't restart Orca.",
-          "5161eef55d": "Restarting Orca…",
+          "4e8f5710d3": "Couldn't restart ADE.",
+          "5161eef55d": "Restarting ADE…",
           "f8a2c91d4e": "Milestones",
           "b7e4d2a19c": "Onboarding",
           "c4f8e1b72a": "X"
@@ -8554,7 +8554,7 @@
           "loopbackBlocked": "Enable the SSH tunnel override or create a new link using the other host’s Tailscale or LAN address.",
           "sshConfigPickerLoadFailed": "Failed to read ~/.ssh/config.",
           "sshConfigPickerResolveFailed": "Failed to resolve that SSH config host.",
-          "sshConfigPickerRestartRequired": "Restart Orca to finish applying the SSH config picker update.",
+          "sshConfigPickerRestartRequired": "Restart ADE to finish applying the SSH config picker update.",
           "sshConfigPickerFilled": "Filled from {{value0}}. Review and Save.",
           "sshConfigPickerTitle": "Choose from ~/.ssh/config",
           "sshConfigPickerImportDescription": "Pick a host to fill the form, or add every new host to Orca’s host list.",
@@ -8922,7 +8922,7 @@
         "MacFolderAccessFixDialog": {
           "stepAllow": "Allow Orca under Files and Folders",
           "openSystemSettings": "Open System Settings",
-          "stepRestart": "Restart Orca’s terminal service",
+          "stepRestart": "Restart ADE’s terminal service",
           "restartConsequence": "Open terminals and agents will restart.",
           "restarting": "Restarting…",
           "restart": "Restart",
@@ -9189,7 +9189,7 @@
         "AppearancePane": {
           "b707773a0d": "When enabled, closing the window keeps Orca running in the system tray instead of quitting.",
           "0cd9b8228f": "Choose the app icon shown in the Dock and window switcher.",
-          "61d842eca0": "Show the Orca Mobile shortcut in the sidebar. It remains available from Toolbox.",
+          "61d842eca0": "Show the ADE Mobile shortcut in the sidebar. It remains available from Toolbox.",
           "dc29f3cc0d": "Sidebar",
           "ef89200c1f": "when not in a terminal pane.",
           "fd89b5487c": "Light",
@@ -9223,7 +9223,7 @@
           "3a5d06686d": "Status bar",
           "7be0027489": "Show automations button",
           "8063dd3b6b": "Titlebar app name",
-          "d2b4ddbea0": "Show Orca Mobile button",
+          "d2b4ddbea0": "Show ADE Mobile button",
           "657a7230a2": "IDE font",
           "95a5581f66": "Minimize to tray on close",
           "e90c5d745a": "Window & sidebar"
@@ -9920,12 +9920,12 @@
           "b2c384cfd6": "No interfaces found"
         },
         "MobilePane": {
-          "dd3cd78d04": "Scan with Orca Mobile",
+          "dd3cd78d04": "Scan with ADE Mobile",
           "ee56f1c7e4": "When you leave the mobile app",
           "3939fd062c": "Revoking a device disconnects it immediately.",
           "254a6d09e4": "Paired",
           "e778ecb209": "Or paste this code in the mobile app:",
-          "310924ad2c": "Scan this code with the Orca mobile app. Each code creates a unique device token.",
+          "310924ad2c": "Scan this code with the ADE mobile app. Each code creates a unique device token.",
           "870e1b5ca5": "Failed to revoke device",
           "2e3dd0bc29": "Device revoked",
           "711231348f": "Failed to copy pairing code",
@@ -9938,28 +9938,28 @@
           "aa1263e881": "Keep at phone size (default)",
           "6436e56546": "QR Code for mobile pairing",
           "1b1b70279a": "No devices paired yet.",
-          "1592afcc7a": "No devices paired yet. Scan the QR code with the Orca mobile app.",
-          "pairingQrError": "This pairing code couldn’t be rendered as a QR code. Copy it into Orca Mobile instead.",
+          "1592afcc7a": "No devices paired yet. Scan the QR code with the ADE mobile app.",
+          "pairingQrError": "This pairing code couldn’t be rendered as a QR code. Copy it into ADE Mobile instead.",
           "pairingCodeReady": "Pairing code ready",
           "copyPairingCode": "Copy pairing code",
           "diagnosticsCopied": "Diagnostics copied",
           "diagnosticsCopyFailed": "Failed to copy diagnostics",
-          "5e2c7a1f84": "While you're using a terminal on your phone, Orca shrinks it to fit your phone screen. When you close the app or switch away, this controls whether it stays at phone size (so interactive CLI tools don't reflow) or resizes back to your desktop. You can always use Restore or Restore all on the banner to resize manually.",
+          "5e2c7a1f84": "While you're using a terminal on your phone, ADE shrinks it to fit your phone screen. When you close the app or switch away, this controls whether it stays at phone size (so interactive CLI tools don't reflow) or resizes back to your desktop. You can always use Restore or Restore all on the banner to resize manually.",
           "codeRefreshesAutomatically": "Code refreshes automatically. A copied code works for up to 10 minutes.",
-          "legacyEncryption": "Uses older encryption. Update the Orca app on this device.",
-          "olderPairingMethod": "Uses an older pairing method. Update the Orca app on this phone.",
+          "legacyEncryption": "Uses older encryption. Update the ADE app on this device.",
+          "olderPairingMethod": "Uses an older pairing method. Update the ADE app on this phone.",
           "5f539ff331": "Paired devices"
         },
         "MobileSettingsPane": {
           "b5a2ed83ff": "App Store",
-          "installIntro": "Install Orca Mobile from the",
+          "installIntro": "Install ADE Mobile from the",
           "installOutro": ", then pair below.",
           "androidApkLabel": "Android APK",
           "e7a3ae8c4e": "Mobile",
           "174f4a3c6d": "Control terminals and agents from your phone.",
-          "682293cadf": "Show the Orca Mobile button at the top of the left sidebar.",
-          "d4f2b65f30": "Show the Orca Mobile shortcut in the sidebar.",
-          "49089c92b3": "Show Orca Mobile button"
+          "682293cadf": "Show the ADE Mobile button at the top of the left sidebar.",
+          "d4f2b65f30": "Show the ADE Mobile shortcut in the sidebar.",
+          "49089c92b3": "Show ADE Mobile button"
         },
         "NotificationsPane": {
           "2772d2f257": "Skip notifications when the triggering worktree is already visible.",
@@ -11295,7 +11295,7 @@
             "5bff6a2ef0": "sidebar",
             "5e5b8878bf": "phone",
             "74618577c7": "mobile",
-            "682293cadf": "Show the Orca Mobile button at the top of the left sidebar.",
+            "682293cadf": "Show the ADE Mobile button at the top of the left sidebar.",
             "4c920ab2d1": "schedule",
             "58f4e22fa2": "automation",
             "b186f3cefb": "automations",
@@ -11442,7 +11442,7 @@
             },
             "37e6b58b0e": "UI zoom",
             "931c53cd16": "Claude usage",
-            "1b404ee6ad": "Show Orca Mobile button",
+            "1b404ee6ad": "Show ADE Mobile button",
             "183e6b8ef9": "ZCode usage",
             "d408ece868": "Minimize to tray on close",
             "20e7d30150": "OpenCode Go usage",
@@ -12215,7 +12215,7 @@
               "f213400800": "mobile",
               "671eb4173c": "Control terminals and agents from your phone.",
               "ffd52a96e4": "Mobile",
-              "682293cadf": "Show the Orca Mobile button at the top of the left sidebar.",
+              "682293cadf": "Show the ADE Mobile button at the top of the left sidebar.",
               "e4f4daea0e": "relay",
               "5d5af8e041": "iphone",
               "74618577c7": "mobile",
@@ -12224,7 +12224,7 @@
               "6cf5f54ce1": "button",
               "648eeada79": "hide",
               "ac79fe4a04": "show",
-              "b305668a18": "Show Orca Mobile button"
+              "b305668a18": "Show ADE Mobile button"
             }
           }
         },
@@ -13447,7 +13447,7 @@
         },
         "MobilePairingSetupSection": {
           "title": "Pair a phone",
-          "overview": "Generate a QR code, then scan it in Orca Mobile under Pair Desktop.",
+          "overview": "Generate a QR code, then scan it in ADE Mobile under Pair Desktop.",
           "step1Title": "Connection",
           "step2Title": "This computer’s address",
           "step2LocalDescription": "The phone must be able to reach this address on Tailscale or Wi‑Fi.",
@@ -13972,15 +13972,15 @@
           "account": "Orca account",
           "signOut": "Sign out",
           "signInAgain": "Sign in again",
-          "signIn": "Sign in to Orca",
+          "signIn": "Sign in to ADE",
           "title": "Orca Account",
-          "description": "Share work instantly and reach your desktop from Orca Mobile wherever you are.",
+          "description": "Share work instantly and reach your desktop from ADE Mobile wherever you are.",
           "searchDescription": "Sign in or out of the account used by Artifacts and Orca Relay.",
           "benefitsTitle": "Included with your account",
           "artifactsTitle": "Artifact sharing",
-          "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Orca.",
+          "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from ADE.",
           "relayTitle": "Orca Relay",
-          "relayDescription": "Connect Orca Mobile to this desktop across cellular or any Wi-Fi.",
+          "relayDescription": "Connect ADE Mobile to this desktop across cellular or any Wi-Fi.",
           "skillsTitle": "Skill sharing",
           "skillsDescription": "Share one skill or a whole set behind an unlisted link, and install them on any machine you use.",
           "keywordAccount": "account",
@@ -17206,25 +17206,25 @@
           "aa97420ba4": "Copy install link",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Scan this download QR with your phone's camera. Already have Orca Mobile? Continue to step 2 for the pairing QR.",
+          "e75647ace0": "Scan this download QR with your phone's camera. Already have ADE Mobile? Continue to step 2 for the pairing QR.",
           "0d9b33299e": "Download the app.",
           "92ddfdfa1f": "Step 1 of 2",
           "ff48d9d520": "Pair another device",
           "f9cbf4bb53": "Revoke device",
           "34f878d04f": "Revoke {{value0}}",
           "94829abdb1": "Paired",
-          "266c18c105": "Open Orca Mobile to pick up where you left off, or pair another device.",
-          "5410d55d79": "Orca Mobile",
+          "266c18c105": "Open ADE Mobile to pick up where you left off, or pair another device.",
+          "5410d55d79": "ADE Mobile",
           "10d27b4cba": "Get started",
           "da1d5e5ed0": "Available on",
           "ec0607bf66": "Supported mobile platforms",
-          "b4ccce5cb7": "Control Orca from your phone. Check on agents, review changes, and kick off tasks while you're away from your desk.",
+          "b4ccce5cb7": "Control ADE from your phone. Check on agents, review changes, and kick off tasks while you're away from your desk.",
           "cd4e5e816f": "Your workspaces, in your pocket.",
           "a6cffbbb0b": "Generate code",
           "e59a252eca": "Regenerate code",
           "d0b52871ce": "Your phones are paired.",
           "051978a785": "Your phone is paired.",
-          "pairingQrError": "This pairing code couldn’t be rendered as a QR code. Copy it into Orca Mobile instead.",
+          "pairingQrError": "This pairing code couldn’t be rendered as a QR code. Copy it into ADE Mobile instead.",
           "noRelayCode": "No pairing code available",
           "noPairingCode": "No pairing code available",
           "qrSignInRequired": "Sign in to create a Relay pairing code",
@@ -17239,7 +17239,7 @@
           "androidHelp": {
             "guide": "Install guide"
           },
-          "openAppAndScan": "Open Orca Mobile, tap <strong>Pair Desktop</strong>, and scan the code."
+          "openAppAndScan": "Open ADE Mobile, tap <strong>Pair Desktop</strong>, and scan the code."
         },
         "MobilePage": {
           "e17393c6a3": "Phone preview",
@@ -17256,7 +17256,7 @@
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "Close · Esc",
-          "9883b58693": "Close Orca Mobile",
+          "9883b58693": "Close ADE Mobile",
           "fb5f28330e": "Show in sidebar",
           "c669abcf8f": "Hide from sidebar",
           "e1c7b4a92d": "Configure in Settings > Mobile.",
@@ -17265,7 +17265,7 @@
         "PhoneCarousel": {
           "96d651cb87": "Terminal session",
           "93217b41c1": "Worktree list",
-          "89c7713645": "Orca Mobile home screen"
+          "89c7713645": "ADE Mobile home screen"
         },
         "mobile": {
           "platform": {
@@ -17336,18 +17336,18 @@
           "remove-custom": "Remove {{address}}"
         },
         "WindowsFirewallNotice": {
-          "repair-success": "Windows Firewall now allows Orca Mobile on private networks",
+          "repair-success": "Windows Firewall now allows ADE Mobile on private networks",
           "repair-failed": "Could not update the Windows Firewall rules",
           "public-title": "Windows marks this network as public",
           "missing-title": "Allow phone connections through Windows Firewall",
-          "public-description": "Change this trusted Wi-Fi network to Private before allowing Orca Mobile connections.",
-          "missing-description": "Windows may block the pairing server. Add a rule for this Orca app and TCP port {{port}} on Private networks.",
+          "public-description": "Change this trusted Wi-Fi network to Private before allowing ADE Mobile connections.",
+          "missing-description": "Windows may block the pairing server. Add a rule for this ADE app and TCP port {{port}} on Private networks.",
           "open-settings": "Open network settings",
           "waiting": "Waiting for Windows…",
           "allow": "Allow phone connections",
           "repair-unverified": "Windows Firewall access could not be verified",
-          "blocked-title": "Windows may be blocking Orca Mobile",
-          "blocked-description": "An existing inbound Block rule can override the pairing exception. Repair removes conflicting TCP rules for this Orca app, then allows port {{port}} on Private networks.",
+          "blocked-title": "Windows may be blocking ADE Mobile",
+          "blocked-description": "An existing inbound Block rule can override the pairing exception. Repair removes conflicting TCP rules for this ADE app, then allows port {{port}} on Private networks.",
           "repair": "Repair firewall access",
           "relay-note": "Pairing still works over Orca Relay — allowing this only adds the faster local connection."
         },
@@ -17786,7 +17786,7 @@
             "6e3d62b816": "Open Full Disk Access"
           },
           "FeatureWallTourSurface": {
-            "reopenHint": "Reopen any time from Help > Explore Orca.",
+            "reopenHint": "Reopen any time from Help > Explore ADE.",
             "done": "Done",
             "continue": "Continue"
           }
@@ -20930,12 +20930,12 @@
         "5a1c8d3e6f": "Sign in again to restore Artifact sharing, Orca Relay, and skill sharing.",
         "1f6b2c9d4e": "What you get back",
         "8d2e4f7a1b": "Artifact sharing",
-        "2c9a5b6e8d": "Publish HTML and Markdown files and manage every shared link from Orca.",
+        "2c9a5b6e8d": "Publish HTML and Markdown files and manage every shared link from ADE.",
         "6e3f1a9c5b": "Orca Relay",
-        "4b7d2e8f1a": "Connect Orca Mobile to this desktop across cellular or any Wi-Fi.",
+        "4b7d2e8f1a": "Connect ADE Mobile to this desktop across cellular or any Wi-Fi.",
         "9a4c6b2d7e": "Skill sharing",
         "3d8e5f1b9c": "Share skills behind an unlisted link and install them on any machine you use.",
-        "c5b3e8a17d": "Sign in to Orca"
+        "c5b3e8a17d": "Sign in to ADE"
       },
       "NativeChatResumeFailureGuidance": {
         "fallbackShort": "Couldn’t resume.",
@@ -31679,7 +31679,7 @@
       "loading-more": "Loading more commits…",
       "retry": "Retry loading commits",
       "load-more": "Load more commits",
-      "update-host": "Restart Orca or update the execution host to load older commits.",
+      "update-host": "Restart ADE or update the execution host to load older commits.",
       "all-loaded": "All commits loaded",
       "all-branches": "All branches",
       "current-branch": "Current branch",

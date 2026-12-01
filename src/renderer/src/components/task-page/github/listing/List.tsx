@@ -296,9 +296,24 @@ export function TaskPageGitHubList({
         failedCount === 0 &&
         unresolvedSourceRepos.length === 0 &&
         perRepoSourceState.every((s) => !s.error) ? (
-          <div className="px-4 py-10 text-center">
+          // Why: fill the viewport so an unconfigured Tasks page reads as a real empty state, not a collapsed panel.
+          <div className="flex min-h-[calc(100%-2rem)] flex-col items-center justify-center px-4 py-10 text-center">
             <p className="text-base font-medium text-foreground">{githubEmptyState.title}</p>
             <p className="mt-2 text-sm text-muted-foreground">{githubEmptyState.description}</p>
+            {selectedRepos.length === 0 ? (
+              <Button
+                variant="outline"
+                size="sm"
+                className="mt-4"
+                onClick={() => {
+                  const { openSettingsPage, openSettingsTarget } = useAppStore.getState()
+                  openSettingsPage()
+                  openSettingsTarget({ pane: 'tasks', repoId: null })
+                }}
+              >
+                {t('auto.components.TaskPage.setUpTaskSources', 'Set up task sources')}
+              </Button>
+            ) : null}
           </div>
         ) : null}
 

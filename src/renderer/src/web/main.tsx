@@ -21,6 +21,7 @@ import { initWebDeviceKeySupport } from './runtime/security/web-device-key-suppo
 import { WebPairingSecurityNotice } from './pairing/WebPairingSecurityNotice'
 import { I18nProvider } from '../i18n/I18nProvider'
 import { useTranslate } from '@/i18n/use-translate'
+import { LoadingSpinner } from '../components/ui/LoadingSpinner'
 import { installOsFileDropCancellationGuard } from '../lib/files/drop/os-file-drop-cancellation-guard'
 import { installBodyOverlayAttributes } from '../lib/overlay-interaction/body-overlay-attributes'
 import { installAppKeyboardRouter } from '../lib/keyboard/app-keyboard-router'
@@ -35,6 +36,16 @@ const disposeBodyOverlayAttributes = installBodyOverlayAttributes()
 import.meta.hot?.dispose(disposeBodyOverlayAttributes)
 installAppKeyboardRouter()
 const App = lazy(() => import('../App'))
+
+function WebRootLoadingFallback(): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <div className="flex min-h-dvh items-center justify-center gap-2 bg-background text-muted-foreground">
+      <LoadingSpinner className="size-4 shrink-0" />
+      <span>{t('auto.web.WebRoot.loading', 'Loading…')}</span>
+    </div>
+  )
+}
 
 function WebRoot(): React.JSX.Element {
   const isTauri = isTauriNativeHost()
@@ -108,7 +119,7 @@ function WebRoot(): React.JSX.Element {
   installWebPreloadApi()
   return (
     <>
-      <Suspense fallback={<div className="min-h-dvh bg-background" />}>
+      <Suspense fallback={<WebRootLoadingFallback />}>
         <App />
       </Suspense>
       {!isTauri && <WebPairingSecurityNotice />}

@@ -21,6 +21,7 @@ pub struct ShellAvailability {
     pub host_platform: String,
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn env_any(names: &[&str]) -> Option<std::ffi::OsString> {
     names
         .iter()
@@ -30,6 +31,7 @@ fn env_any(names: &[&str]) -> Option<std::ffi::OsString> {
 /// Matches Electron's `isGitForWindowsBashPath`: the candidate must end in a
 /// `Git|PortableGit` (optionally `usr`) `bin\bash.exe` so a stray MSYS2/Cygwin
 /// bash on PATH does not register as Git Bash.
+#[cfg_attr(not(windows), allow(dead_code))]
 fn is_git_for_windows_bash_path(path: &std::path::Path) -> bool {
     let normalized = path.to_string_lossy().replace('/', "\\").to_lowercase();
     let normalized = normalized.trim_end_matches('\\');
@@ -39,6 +41,7 @@ fn is_git_for_windows_bash_path(path: &std::path::Path) -> bool {
         || normalized.ends_with("\\portablegit\\usr\\bin\\bash.exe")
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn push_git_bash_candidate(
     candidates: &mut Vec<std::path::PathBuf>,
     seen: &mut std::collections::HashSet<String>,
@@ -50,6 +53,7 @@ fn push_git_bash_candidate(
     }
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn candidate_git_bash_paths() -> Vec<std::path::PathBuf> {
     let mut candidates = Vec::new();
     let mut seen = std::collections::HashSet::new();
@@ -120,6 +124,7 @@ fn candidate_git_bash_paths() -> Vec<std::path::PathBuf> {
     candidates
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn git_bash_available() -> bool {
     candidate_git_bash_paths()
         .iter()
@@ -127,6 +132,7 @@ fn git_bash_available() -> bool {
 }
 
 /// Spawn `program args` hidden and report whether it exited 0 within `timeout`.
+#[cfg_attr(not(windows), allow(dead_code))]
 fn probe_exit_zero(
     program: &str,
     args: &[&str],
@@ -152,6 +158,7 @@ fn probe_exit_zero(
     wait_with_timeout(child, timeout).ok().flatten()
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn wait_with_timeout(
     mut child: std::process::Child,
     timeout: std::time::Duration,
@@ -174,6 +181,7 @@ fn wait_with_timeout(
     }
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn pwsh_available() -> bool {
     probe_exit_zero(
         "pwsh.exe",
@@ -185,6 +193,7 @@ fn pwsh_available() -> bool {
     .unwrap_or(false)
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn run_wsl(args: &[&str]) -> Option<std::process::Output> {
     // WSL_UTF8=1 makes wsl.exe emit UTF-8 instead of UTF-16 so no transcoding is needed.
     probe_exit_zero(
@@ -195,6 +204,7 @@ fn run_wsl(args: &[&str]) -> Option<std::process::Output> {
     )
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn parse_wsl_distros(stdout: &[u8]) -> Vec<String> {
     String::from_utf8_lossy(stdout)
         .replace(char::from(0), "")
@@ -205,6 +215,7 @@ fn parse_wsl_distros(stdout: &[u8]) -> Vec<String> {
         .collect()
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn wsl_probe() -> (bool, Vec<String>) {
     // `wsl --status` exits non-zero (incl. 0x1bc missing kernel) when unusable;
     // a failed/absent wsl.exe answers both as unavailable with no distros.

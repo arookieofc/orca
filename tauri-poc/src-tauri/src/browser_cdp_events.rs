@@ -1,10 +1,13 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::Mutex;
-use tauri::{AppHandle, Emitter, State};
+use tauri::{AppHandle, State};
+#[cfg(windows)]
+use tauri::Emitter;
 
 use crate::browser_webview::BrowserWebviewState;
 
+#[cfg(windows)]
 const EVENT_BROWSER_CDP_EVENT: &str = "browser:cdp-event";
 
 // Why allowlist: DevTools event delivery runs page JavaScript-adjacent code
@@ -55,6 +58,7 @@ pub struct BrowserCdpSubscribeArgs {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
+#[cfg_attr(not(windows), allow(dead_code))]
 pub struct BrowserCdpEventPayload {
     pub browser_page_id: String,
     pub event: String,

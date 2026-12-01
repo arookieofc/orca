@@ -325,6 +325,9 @@ fn editor_stem(path: &Path) -> Option<&str> {
     path.file_stem().and_then(|stem| stem.to_str())
 }
 
+// Called only from the windows arm of launch_editor; the non-windows test
+// module still imports it, so gate the lint instead of the function.
+#[cfg_attr(not(windows), allow(dead_code))]
 fn is_windows_script(path: &Path) -> bool {
     #[cfg(windows)]
     {

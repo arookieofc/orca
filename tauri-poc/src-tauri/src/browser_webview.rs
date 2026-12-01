@@ -23,13 +23,19 @@ use crate::doc_preview::{
 };
 
 const EVENT_BROWSER_PAGE: &str = "browser:page-event";
+#[cfg_attr(not(windows), allow(dead_code))]
 const EVENT_GUEST_SHORTCUT: &str = "browser:guest-shortcut";
+#[cfg_attr(not(windows), allow(dead_code))]
 const EVENT_GUEST_CTRL_TAB_COMMIT: &str = "browser:guest-ctrl-tab-commit";
+#[cfg_attr(not(windows), allow(dead_code))]
 const EVENT_GUEST_WHEEL_ZOOM: &str = "browser:guest-wheel-zoom";
 const EVENT_BROWSER_HANDLED_SHORTCUTS: &str = "browser:handled-shortcuts";
+#[cfg_attr(not(windows), allow(dead_code))]
 const GUEST_SHORTCUT_MESSAGE_TAG: &str = "orca-guest-shortcut";
 const EVENT_CERTIFICATE_FAILURE: &str = "browser:certificate-failure-changed";
+#[cfg_attr(not(windows), allow(dead_code))]
 const CERTIFICATE_CHALLENGE_TTL_MS: u64 = 5 * 60 * 1000;
+#[cfg_attr(not(windows), allow(dead_code))]
 const MAX_PENDING_CERTIFICATE_CHALLENGES: usize = 32;
 const MAX_CERTIFICATE_GRANTS: usize = 32;
 
@@ -50,6 +56,7 @@ pub struct BrowserWebviewState {
     certificate_challenges: Mutex<HashMap<String, PendingCertificateChallenge>>,
     accepted_certificates: Mutex<HashMap<String, AcceptedCertificateIdentity>>,
     /// Attachment URLs whose response arrived but native DownloadStarting never fired for (Windows host gap).
+    #[cfg_attr(not(windows), allow(dead_code))]
     pending_attachment_downloads: Mutex<HashMap<String, PendingAttachmentDownload>>,
     navigation_epochs: Mutex<HashMap<String, u64>>,
     navigation_in_flight: Mutex<HashMap<String, String>>,
@@ -60,6 +67,7 @@ pub struct BrowserWebviewState {
     /// focused page instead of bouncing off the unfocused main window.
     last_dom_focused: Mutex<Option<String>>,
     next_download_id: AtomicU64,
+    #[cfg_attr(not(windows), allow(dead_code))]
     next_certificate_id: AtomicU64,
     handled_shortcuts: Mutex<HashSet<String>>,
 }
@@ -69,6 +77,7 @@ impl BrowserWebviewState {
         self.next_download_id.fetch_add(1, Ordering::Relaxed) + 1
     }
 
+    #[cfg_attr(not(windows), allow(dead_code))]
     fn next_certificate_id(&self) -> u64 {
         self.next_certificate_id.fetch_add(1, Ordering::Relaxed) + 1
     }
@@ -81,6 +90,7 @@ struct BrowserDownload {
     save_path: PathBuf,
     canceled: bool,
     total_bytes: Option<u64>,
+    #[cfg_attr(not(windows), allow(dead_code))]
     mime_type: Option<String>,
 }
 
@@ -93,14 +103,18 @@ struct AnnotationBridgeConfig {
 #[derive(Debug, Clone)]
 struct PendingCertificateChallenge {
     challenge_id: String,
+    #[cfg_attr(not(windows), allow(dead_code))]
     browser_page_id: String,
     navigation_url: String,
     secure_endpoint: String,
     leaf_certificate_sha256: String,
     error: String,
     error_code: i32,
+    #[cfg_attr(not(windows), allow(dead_code))]
     origin: String,
+    #[cfg_attr(not(windows), allow(dead_code))]
     display_host: String,
+    #[cfg_attr(not(windows), allow(dead_code))]
     observed_at: u64,
     expires_at: u64,
     navigation_epoch: u64,
@@ -163,6 +177,7 @@ pub struct BrowserPageEvent {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
+#[cfg_attr(not(windows), allow(dead_code))]
 struct BrowserGuestShortcutEvent {
     browser_page_id: String,
     event_type: String,
@@ -442,6 +457,7 @@ fn certificate_now_ms() -> u64 {
         .unwrap_or(0)
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn certificate_error_details(status: i32) -> Option<(i32, &'static str)> {
     // Chromium's certificate codes are the values consumed by the shared
     // renderer overlay. WebView2 exposes a smaller status enum, so preserve
@@ -455,6 +471,7 @@ fn certificate_error_details(status: i32) -> Option<(i32, &'static str)> {
     })
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn navigation_failure_details(status: i32) -> Option<(i32, &'static str)> {
     // Chromium net codes are what the shared renderer overlay renders.
     // None means the caller decides: certificate statuses (1-5) stay silent
@@ -482,6 +499,7 @@ fn navigation_failure_details(status: i32) -> Option<(i32, &'static str)> {
     })
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn is_eligible_certificate_host(host: &str) -> bool {
     // Why matched brackets only: Electron strips one [...] pair, so a stray
     // bracket stays invalid instead of becoming localhost.
@@ -501,6 +519,7 @@ fn is_eligible_certificate_host(host: &str) -> bool {
     address.octets()[0] == 127
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn certificate_endpoint(url: &Url) -> Option<String> {
     if url.scheme() != "https" && url.scheme() != "wss" {
         return None;
@@ -525,10 +544,12 @@ fn certificate_endpoint(url: &Url) -> Option<String> {
     }
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn certificate_origin(url: &Url) -> String {
     url.origin().ascii_serialization()
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn certificate_display_host(url: &Url) -> String {
     match url.port() {
         Some(port) => format!("{}:{port}", url.host_str().unwrap_or_default()),
@@ -536,6 +557,7 @@ fn certificate_display_host(url: &Url) -> String {
     }
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn certificate_leaf_sha256(pem: &str) -> Option<String> {
     let body = pem
         .split_once("-----BEGIN CERTIFICATE-----")?
@@ -577,6 +599,7 @@ fn reset_certificate_page(app: &AppHandle, state: &BrowserWebviewState, page_id:
     }
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn oldest_certificate_challenge_page(
     challenges: &HashMap<String, PendingCertificateChallenge>,
 ) -> Option<String> {
@@ -595,6 +618,7 @@ fn oldest_certificate_grant_key(
         .map(|(key, _)| key.clone())
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn prune_expired_certificate_challenges(app: &AppHandle, state: &BrowserWebviewState) {
     let now = certificate_now_ms();
     let expired: Vec<String> = state
@@ -613,6 +637,7 @@ fn prune_expired_certificate_challenges(app: &AppHandle, state: &BrowserWebviewS
     }
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn enforce_certificate_challenge_bound(app: &AppHandle, state: &BrowserWebviewState) {
     loop {
         let oldest = state
@@ -674,6 +699,7 @@ fn accepted_certificate_key(page_id: &str, endpoint: &str) -> String {
     format!("{page_id}\n{endpoint}")
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn emit_certificate_load_failure(
     app: &AppHandle,
     page_id: &str,
@@ -702,6 +728,7 @@ fn emit_certificate_load_failure(
     );
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn record_certificate_failure(
     app: &AppHandle,
     state: &BrowserWebviewState,
@@ -2116,18 +2143,24 @@ pub struct BrowserDownloadBlobArgs {
 
 // 4 GiB cap keeps a compromised guest from filling the disk unchecked.
 const MAX_FALLBACK_DOWNLOAD_BYTES: u64 = 4 * 1024 * 1024 * 1024;
+#[cfg_attr(not(windows), allow(dead_code))]
 const FALLBACK_FETCH_CHUNK_BYTES: usize = 512 * 1024;
 
 /// Attachment response seen without a native DownloadStarting: the URL that
 /// must still match at abort time plus the server-suggested file name.
 #[derive(Clone, Debug)]
 struct PendingAttachmentDownload {
+    #[cfg_attr(not(windows), allow(dead_code))]
     url: String,
+    #[cfg_attr(not(windows), allow(dead_code))]
     filename: Option<String>,
+    #[cfg_attr(not(windows), allow(dead_code))]
     total_bytes: Option<u64>,
+    #[cfg_attr(not(windows), allow(dead_code))]
     mime_type: Option<String>,
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn sanitize_download_filename(name: &str) -> String {
     let sanitized = name
         .chars()
@@ -2146,6 +2179,7 @@ fn sanitize_download_filename(name: &str) -> String {
     }
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn percent_decode(value: &str) -> Option<String> {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
@@ -2168,6 +2202,7 @@ fn percent_decode(value: &str) -> Option<String> {
 
 // Electron names the download from Content-Disposition when the server sends
 // one; match that instead of always falling back to the URL tail.
+#[cfg_attr(not(windows), allow(dead_code))]
 fn disposition_filename(disposition: &str) -> Option<String> {
     for part in disposition.split(';') {
         let part = part.trim();
@@ -2348,6 +2383,7 @@ fn start_attachment_fallback(app: &AppHandle, page_id: &str, url: &str) {
     });
 }
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn attachment_fetch_script(page_id: &str, download_id: &str, url: &str) -> String {
     let page = serde_json::to_string(page_id).unwrap_or_else(|_| "\"\"".to_string());
     let id = serde_json::to_string(download_id).unwrap_or_else(|_| "\"\"".to_string());
@@ -2565,6 +2601,7 @@ fn start_download_progress_monitor(app: &AppHandle, download: &BrowserDownload) 
     });
 }
 
+#[cfg_attr(not(windows), allow(unused_variables))]
 pub(crate) async fn call_browser_devtools_protocol(
     webview: tauri::Webview<tauri::Wry>,
     method: &str,
@@ -2633,6 +2670,7 @@ pub(crate) async fn call_browser_devtools_protocol(
     .unwrap_or_else(|_| Err("DevTools response task failed".to_string()))
 }
 
+#[cfg_attr(not(windows), allow(unused_variables))]
 pub(crate) async fn call_browser_devtools_protocol_for_session(
     webview: tauri::Webview<tauri::Wry>,
     session_id: &str,
@@ -3354,6 +3392,7 @@ pub fn poc_browser_proceed_certificate(
 }
 
 #[tauri::command]
+#[cfg_attr(not(windows), allow(unused_variables))]
 pub fn poc_browser_cancel_download(
     app: AppHandle,
     state: State<BrowserWebviewState>,
@@ -3600,8 +3639,10 @@ pub fn poc_browser_set_zoom(
 
 // Why: Input.dispatchKeyEvent returns before the page handles the key; the
 // grace covers that lag so an agent chord never leaks into app shortcuts.
+#[cfg_attr(not(windows), allow(dead_code))]
 const AGENT_INPUT_GRACE_MS: u64 = 500;
 
+#[cfg_attr(not(windows), allow(dead_code))]
 fn is_agent_injected_input(state: &BrowserWebviewState, browser_page_id: &str) -> bool {
     let marks = state.agent_input.lock().ok();
     let Some(mark) = marks.as_ref().and_then(|marks| marks.get(browser_page_id)) else {

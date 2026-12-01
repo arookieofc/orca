@@ -28,7 +28,8 @@ const environment = {
   ORCA_TAURI_DEV_SUPERVISED: '1',
   ORCA_TAURI_NODE: process.execPath,
   ORCA_TAURI_RUNTIME_PROFILE:
-    inheritedEnv.ORCA_TAURI_RUNTIME_PROFILE ?? resolve(root, '.cache/tauri-orcad-profile')
+    inheritedEnv.ORCA_TAURI_RUNTIME_PROFILE ?? resolve(root, '.cache/tauri-orcad-profile'),
+  VITE_CONFIG_NATIVE_IGNORE_WARNING: 'true'
 }
 
 const vite = spawnProcess({

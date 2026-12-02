@@ -35,6 +35,7 @@
 ## Fork Highlights (Tauri 2 + Distributed Orchestration)
 
 - **[Tauri 2 + `orcad` Native Desktop](tauri-poc/README.md)**: Electron has been completely removed from the codebase and lockfile. The desktop shell runs on Rust + Tauri 2 (WebView2/WKWebView/WebKitGTK) paired with the bundled Node 24 `orcad` runtime, with local file I/O, search, and Git inspection offloaded to Rust.
+- **Multi-Agent Rooms**: Orchestrate multiple CLI agents in group chat rooms with acceptance workflows.
 - **OpenIDEA DAP / LSP & Pipeline Workbench**: Integrated DAP debugging, LSP / structural code navigation fallback, GitHub/pipeline kanban workbench, and JetBrains-style file explorer ergonomics.
 - **[Niubash Native Shell](NIUBASH.md)**: First-class Windows and POSIX support for `niu` / `niu.exe` alongside Git Bash, PowerShell, WSL, zsh, and fish.
 - **[Project Roadmap](ROADMAP.md)**: Track completed Tauri 2 milestones, ongoing macOS/Linux hardening, and upcoming distributed orchestration work.

@@ -7785,7 +7785,8 @@
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
           "skills": "Skills",
-          "workflow": "Workflow"
+          "workflow": "Workflow",
+          "rooms": "Bots"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Clear",
@@ -21291,6 +21292,116 @@
         "schedule": {
           "placeholder": "Add a schedule item",
           "add": "Add"
+        }
+      },
+      "rooms": {
+        "createRoom": {
+          "nameRequired": "Name is required",
+          "created": "Room \"{{name}}\" created",
+          "failed": "Failed to create room",
+          "newRoom": "New group",
+          "title": "New group",
+          "description": "A leader bot is added automatically. You can also ask Orca Admin to do this in chat.",
+          "namePlaceholder": "Group name",
+          "briefPlaceholder": "What should this group do? (optional)",
+          "advanced": "Advanced",
+          "modelDefault": "(agent default)",
+          "effortDefault": "(default thinking)",
+          "cancel": "Cancel",
+          "create": "Create"
+        },
+        "spawnBot": {
+          "pickWorkspace": "Pick a workspace for the bot",
+          "needsName": "Bot needs a name",
+          "joined": "Bot \"{{name}}\" joined the room",
+          "failed": "Failed to spawn bot",
+          "title": "New bot",
+          "namePlaceholder": "Name (e.g. reviewer, planner)",
+          "instructionsPlaceholder": "What is this bot responsible for? (optional)",
+          "advanced": "Advanced",
+          "noWorkspace": "(no workspace)",
+          "modelDefault": "(agent default)",
+          "effortDefault": "(default thinking)",
+          "cancel": "Cancel",
+          "spawn": "Spawn"
+        },
+        "pool": {
+          "untitledSession": "(untitled session)"
+        },
+        "page": {
+          "backToRoom": "Back to room",
+          "adminRole": "Admin",
+          "directRoomHint": "Focused chat in {{room}}",
+          "homeHint": "Ask in plain language to create bots or group chats",
+          "adminLeads": "{{name}} leads this team",
+          "memberCountOnly": "{{count}} members",
+          "actions": "Room actions",
+          "manageMembers": "Manage members",
+          "deleteRoom": "Delete room",
+          "directPlaceholder": "Message {{name}}…",
+          "composerPlaceholder": "Message the team…",
+          "send": "Send",
+          "noMembers": "No members yet.",
+          "memberFailed": "Failed",
+          "removeMember": "Remove {{name}}",
+          "addMember": "Turn an open session into a bot",
+          "allSessionsAdded": "Every open agent session is already represented here.",
+          "add": "Create",
+          "addAsAdmin": "Admin",
+          "backToApp": "Back to app",
+          "refresh": "Refresh",
+          "loading": "Loading…",
+          "botFailed": "Bot failed",
+          "sendFailed": "Failed to send",
+          "deleted": "Room deleted",
+          "deleteFailed": "Failed to delete",
+          "unsupportedSessionAgent": "Unknown agent type",
+          "memberAdded": "Member added",
+          "addMemberFailed": "Failed to add member",
+          "removeMemberFailed": "Failed to remove member",
+          "pickRoom": "Pick a room, or create one on the left.",
+          "directEmptyTitle": "Message {{name}} in this room",
+          "directEmptyHint": "This is a focused room conversation. Other members do not join it unless mentioned.",
+          "retry": "Retry",
+          "memberWorking": "Working…",
+          "memberWaiting": "Waiting for approval…"
+        },
+        "roster": {
+          "modelUpdated": "Model updated",
+          "modelUpdateFailed": "Model update failed",
+          "modelUnknown": "(unknown)",
+          "title": "Team members",
+          "description": "Create a bot, turn an open session into a fresh bot, or clean up this team.",
+          "current": "Current members"
+        },
+        "sidebar": {
+          "working": "Working…",
+          "waiting": "Waiting approval…",
+          "you": "You",
+          "chiefReady": "Ready — ask it to build a team",
+          "chiefStarting": "Starting the chief…",
+          "emptyTeam": "No members yet",
+          "noMembers": "No members yet",
+          "more": "More actions",
+          "chief": "Chief",
+          "teams": "Teams",
+          "noTeams": "Ask the chief to create one."
+        },
+        "hero": {
+          "adminLeads": "{{name}} is the admin here. ",
+          "subtitle": "Describe the team or task you need. The chief can create bots and start group chats.",
+          "sayHi": "Say hi",
+          "spawnBot": "Create a bot",
+          "howTo": "Build a review team",
+          "docBot": "Create a document bot"
+        },
+        "useRoomLog": {
+          "readFailed": "Failed to read room log"
+        },
+        "useRooms": {
+          "listFailed": "Failed to list rooms",
+          "adminReady": "Orca Admin is ready in Orca HQ",
+          "seatMainBotFailed": "Failed to seat the Main Bot"
         }
       },
       "railPage": {

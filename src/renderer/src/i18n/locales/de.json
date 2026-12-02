@@ -7730,7 +7730,8 @@
           "d599269755": "Aus der Seitenleiste ausblenden",
           "artifacts": "Artefakte",
           "skills": "Skills",
-          "workflow": "Workflow"
+          "workflow": "Workflow",
+          "rooms": "Bots"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Zurücksetzen",

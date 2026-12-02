@@ -33,6 +33,7 @@
 ## 本分支核心特性（Tauri 2 + 分布式编排）
 
 - **[Tauri 2 + `orcad` 原生桌面架构](../../tauri-poc/README.md)**：已彻底移除 Electron 主进程、Preload 与构建依赖；桌面端由 Rust + Tauri 2 驱动，配合内置 Node 24 `orcad` 运行时，并将本地文件 I/O、目录搜索与 Git 检视下沉至 Rust。
+- **多智能体房间 (Rooms)**：编排多个 CLI 智能体，支持群聊房间协作与验收门禁。
 - **OpenIDEA 调试、代码导航与 Pipeline 看板**：集成 DAP 调试器、LSP 代码导航、GitHub/Pipeline 实时看板与 JetBrains 风格文件树体验。
 - **[Niubash 原生 Shell 支持](../../NIUBASH.md)**：在 Windows 与类 Unix 环境下原生支持 `niu` / `niu.exe`。
 - **[完整路线图](../../ROADMAP.md)**：查看已完成迁移里程碑、macOS/Linux 实机打磨事项及后续分布式编排规划。

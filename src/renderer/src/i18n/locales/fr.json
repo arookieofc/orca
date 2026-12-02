@@ -7481,7 +7481,8 @@
           "d599269755": "Masquer de la barre latérale",
           "artifacts": "Artefacts",
           "skills": "Skills",
-          "workflow": "Workflow"
+          "workflow": "Workflow",
+          "rooms": "Bots"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Effacer",

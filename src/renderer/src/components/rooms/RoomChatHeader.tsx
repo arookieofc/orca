@@ -1,0 +1,132 @@
+import { ArrowLeft, EllipsisVertical, Settings2, ShieldCheck, Square, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { useTranslate } from '@/i18n/use-translate'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu'
+import type { Room, RoomMember } from './room-types'
+import { RoomMemberAvatar } from './RoomMemberAvatar'
+
+/** Chat-first header; setup and destructive actions stay in a quiet menu. */
+export function RoomChatHeader(props: {
+  selected: Room
+  adminName: string | null
+  directMember: RoomMember | null
+  hasWorking: boolean
+  onExitDirect: () => void
+  onAbort: () => void
+  onOpenAcceptance?: () => void
+  onOpenMembers: () => void
+  onDelete: () => void
+}) {
+  const t = useTranslate()
+  useTranslation()
+  const { selected, adminName, directMember } = props
+  const isHome = selected.name === 'Orca HQ'
+
+  return (
+    <header className="flex shrink-0 items-center justify-between gap-2 border-b border-border/60 px-4 py-2">
+      <div className="flex min-w-0 items-center gap-2.5">
+        {directMember ? (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={props.onExitDirect}
+            aria-label={t('auto.components.rooms.page.backToRoom', 'Back to room')}
+          >
+            <ArrowLeft />
+          </Button>
+        ) : null}
+        <RoomMemberAvatar
+          member={
+            directMember
+              ? { ...directMember }
+              : {
+                  name: adminName ?? selected.name,
+                  isAdmin: Boolean(adminName)
+                }
+          }
+        />
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 font-semibold">
+            <span className="truncate">
+              {directMember
+                ? directMember.name
+                : isHome
+                  ? (adminName ?? selected.name)
+                  : selected.name}
+            </span>
+            {!directMember && isHome && adminName ? (
+              <span className="rounded-full border border-annotation-highlight/50 bg-annotation-highlight/10 px-1.5 py-px text-2xs text-annotation-highlight dark:text-annotation-highlight">
+                {t('auto.components.rooms.page.adminRole', 'Admin')}
+              </span>
+            ) : null}
+          </div>
+          <div className="truncate text-xs text-muted-foreground">
+            {directMember
+              ? t('auto.components.rooms.page.directRoomHint', 'Focused chat in {{room}}', {
+                  room: selected.name
+                })
+              : isHome
+                ? t(
+                    'auto.components.rooms.page.homeHint',
+                    'Ask in plain language to create bots or group chats'
+                  )
+                : adminName
+                  ? t('auto.components.rooms.page.adminLeads', '{{name}} leads this team', {
+                      name: adminName
+                    })
+                  : t('auto.components.rooms.page.memberCountOnly', '{{count}} members', {
+                      count: selected.members.length
+                    })}
+          </div>
+        </div>
+      </div>
+      <div className="flex items-center gap-1.5">
+        {props.hasWorking ? (
+          <Button variant="destructive" size="xs" onClick={props.onAbort}>
+            <Square className="size-3" />
+            停止本轮
+          </Button>
+        ) : null}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={t('auto.components.rooms.page.actions', 'Room actions')}
+            >
+              <EllipsisVertical />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {props.onOpenAcceptance ? (
+              <DropdownMenuItem onSelect={props.onOpenAcceptance}>
+                <ShieldCheck />
+                运行本机验收
+              </DropdownMenuItem>
+            ) : null}
+            <DropdownMenuItem onSelect={props.onOpenMembers}>
+              <Settings2 />
+              {t('auto.components.rooms.page.manageMembers', 'Manage members')}
+            </DropdownMenuItem>
+            {!isHome ? (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" onSelect={props.onDelete}>
+                  <Trash2 />
+                  {t('auto.components.rooms.page.deleteRoom', 'Delete room')}
+                </DropdownMenuItem>
+              </>
+            ) : null}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </header>
+  )
+}

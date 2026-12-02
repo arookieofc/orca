@@ -17251,7 +17251,8 @@
           "4e1eb5d55c": "Failed to revoke device",
           "255372e6e8": "Device revoked",
           "diagnosticsCopied": "Diagnostics copied",
-          "diagnosticsCopyFailed": "Failed to copy diagnostics"
+          "diagnosticsCopyFailed": "Failed to copy diagnostics",
+          "previewCaption": "Sample preview — not your real worktrees"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "Close · Esc",

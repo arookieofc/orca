@@ -167,6 +167,12 @@ export function MobilePageContent({
           aria-label={t('auto.components.mobile.MobilePage.e17393c6a3', 'Phone preview')}
         >
           <PhoneCarousel />
+          <p className="mp-stage-caption">
+            {t(
+              'auto.components.mobile.MobilePage.previewCaption',
+              'Sample preview — not your real worktrees'
+            )}
+          </p>
         </div>
       </section>
     </div>

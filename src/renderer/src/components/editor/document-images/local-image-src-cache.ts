@@ -8,7 +8,8 @@ import {
   measureLocalImageCacheUsage,
   protectOversizedLocalImage,
   pruneLocalImageCacheEntries,
-  releaseLocalImageCachePin
+  releaseLocalImageCachePin,
+  retireLocalImageUrl
 } from './local-image-cache-pinning'
 import { isCommittedAgentSessionAttachmentPath } from '../../../../../shared/agent-session/agent-session-attachments'
 
@@ -34,11 +35,7 @@ function monotonicNow(): number {
 }
 
 function notifyKeyListeners(key: string): void {
-  const listeners = keyListeners.get(key)
-  if (!listeners) {
-    return
-  }
-  for (const listener of listeners) {
+  for (const listener of keyListeners.get(key) ?? []) {
     listener()
   }
 }
@@ -61,9 +58,7 @@ function pruneImageCache(): void {
     monotonicNow(),
     pruneImageCache
   )
-  if (evictedKeys.length > 0) {
-    notifyKeysListeners(evictedKeys)
-  }
+  notifyKeysListeners(evictedKeys)
 }
 
 /** Whether `cacheLocalImageBlob` would admit this many bytes now, evicting every unpinned entry if it
@@ -121,9 +116,7 @@ export function cacheLocalImageBlob(key: string, url: string, byteLength: number
         : undefined)
     if (candidate === undefined) {
       URL.revokeObjectURL(url)
-      if (evictedKeys.length > 0) {
-        notifyKeysListeners(evictedKeys)
-      }
+      notifyKeysListeners(evictedKeys)
       return false
     }
     const wasProtected = isOversizedLocalImageProtected(candidate, now)
@@ -140,7 +133,7 @@ export function cacheLocalImageBlob(key: string, url: string, byteLength: number
     projectedTotalBytes -= candidateBytes
   }
   if (previousUrl !== undefined && previousUrl !== url) {
-    URL.revokeObjectURL(previousUrl)
+    retireLocalImageUrl(previousUrl)
   }
   blobUrlCacheBytes.delete(key)
   blobUrlCacheBytes.set(key, byteLength)
@@ -157,9 +150,7 @@ export function cacheLocalImageBlob(key: string, url: string, byteLength: number
   } else {
     clearOversizedLocalImageGrace(key)
   }
-  if (evictedKeys.length > 0) {
-    notifyKeysListeners(evictedKeys)
-  }
+  notifyKeysListeners(evictedKeys)
   notifyKeyListeners(key)
   return true
 }
@@ -222,7 +213,7 @@ function revokePendingBlobUrls(forceAll = false): void {
   for (const [url, entry] of pendingBlobUrlRevocations) {
     if (forceAll || entry.revokeAt <= now) {
       pendingBlobUrlRevocations.delete(url)
-      URL.revokeObjectURL(url)
+      retireLocalImageUrl(url)
       revokedKeys.push(entry.key)
     } else if (entry.revokeAt < nextRevokeAt) {
       nextRevokeAt = entry.revokeAt
@@ -261,6 +252,13 @@ export function isPendingLocalImageRevocation(url: string): boolean {
 /** Committed chat attachments never change, so a re-read on focus would only download them again. */
 export function isImmutableLocalImageCacheKey(key: string): boolean {
   return isCommittedAgentSessionAttachmentPath(key.slice(key.lastIndexOf('\0') + 1))
+}
+
+export function discardFailedLocalImage(key: string, url: string): void {
+  if (blobUrlCache.get(key) === url) {
+    evictLocalImageCacheKey(blobUrlCache, blobUrlCacheBytes, key, [])
+    notifyKeyListeners(key)
+  }
 }
 
 export function invalidateLocalImageCache(): void {
